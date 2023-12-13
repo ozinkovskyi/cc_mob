@@ -1,25 +1,29 @@
 import React from 'react'
 import { StatusBar } from 'expo-status-bar'
-import { StyleSheet, Text, View, ViewStyle } from 'react-native'
+import { View } from 'react-native'
+import { Provider as PaperProvider, Text } from 'react-native-paper'
+import styled from 'styled-components/native'
+import theme from './theme'
+
+const StyledContainer = styled(View)`
+   flex: 1;
+   background-color: ${theme.colors.backdrop};
+   align-items: center;
+   justify-content: center;
+`
+
+const StyledText = styled(Text)`
+   font-size: 20px;
+   color: ${theme.colors.text};
+`
 
 export default function App() {
    return (
-      <View style={styles.container}>
-         <Text>BE CLOSER</Text>
-         <StatusBar style="auto" />
-      </View>
+      <PaperProvider theme={theme}>
+         <StyledContainer>
+            <StyledText>BE CLOSER</StyledText>
+            <StatusBar style="auto" />
+         </StyledContainer>
+      </PaperProvider>
    )
 }
-
-interface Styles {
-   container: ViewStyle
-}
-
-const styles = StyleSheet.create<Styles>({
-   container: {
-      flex: 1,
-      backgroundColor: '#fff',
-      alignItems: 'center',
-      justifyContent: 'center',
-   },
-})
