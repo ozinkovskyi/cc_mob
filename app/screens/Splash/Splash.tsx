@@ -6,8 +6,8 @@ import {
    StyleSheet,
 } from 'react-native'
 import styled from 'styled-components/native'
-import theme from '../theme'
-import logo from '../assets/img/logo.png'
+import theme from '../../../theme'
+import logo from '../../../assets/img/logo.png'
 
 const StyledContainer = styled(SafeAreaView)`
    flex: 1;
@@ -20,7 +20,7 @@ const Logo = styled(Image)`
    margin: 0 0 48px 0;
 `
 
-const SplashScreen = () => {
+const Splash = () => {
    return (
       <StyledContainer>
          <Logo source={logo} style={{ width: 200, height: 22 }} />
@@ -41,4 +41,4 @@ const styles = StyleSheet.create({
    },
 })
 
-export default SplashScreen
+export default Splash

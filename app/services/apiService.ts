@@ -1,10 +1,8 @@
 import axios from 'axios'
 import { getAccessToken, setAccessToken } from './authService'
 import { checkAuth } from './api/userApi'
-import Config from 'react-native-config'
 
-const API_URL = Config.API_URL
-
+export const API_URL = 'http://localhost:5000/api'
 const api = axios.create({
    baseURL: API_URL,
 })

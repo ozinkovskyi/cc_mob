@@ -1,8 +1,6 @@
 import { AuthResponse } from '../../models/response/authResponse'
 import axios, { AxiosResponse } from 'axios'
-import api from '../apiService'
-
-const API_URL = process.env.API_URL
+import api, { API_URL } from '../apiService'
 
 export const registration = async (
    email: string,
@@ -24,9 +22,13 @@ export const login = async (
    password: string
 ): Promise<AxiosResponse<AuthResponse>> => {
    try {
-      return await api.post<AuthResponse>('/user/login', {
-         email,
-         password,
+      // return await api.post<AuthResponse>('/user/login', {
+      //    email,
+      //    password,
+      // })
+      return await axios.post('http://localhost:5000/api/user/login', {
+         email: 'vladislav.ozinkovskyi@gmail.com',
+         password: 'A312A312!',
       })
    } catch (e) {
       console.error(e)

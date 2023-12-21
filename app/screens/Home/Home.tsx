@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import { Button, Image, SafeAreaView } from 'react-native'
 import styled from 'styled-components/native'
-import theme from '../theme'
-import logo from '../assets/img/logo.png'
+import theme from '../../../theme'
+import logo from '../../../assets/img/logo.png'
 
 const StyledContainer = styled(SafeAreaView)`
    flex: 1;
@@ -15,7 +15,7 @@ const Logo = styled(Image)`
    margin: 0 0 48px 0;
 `
 
-const HomeScreen = ({ navigation }) => {
+const Home = ({ navigation }) => {
    const [isOpen, setIsOpen] = useState<boolean>(false)
 
    return (
@@ -43,4 +43,4 @@ const HomeScreen = ({ navigation }) => {
    )
 }
 
-export default HomeScreen
+export default Home

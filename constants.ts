@@ -1,0 +1,6 @@
+export const SCREENS_NAME = {
+   LOGIN: 'Login',
+   SIGNUP: 'Signup',
+   HOME: 'Home',
+   MAIN: 'Main',
+}

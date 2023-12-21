@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { Button, TextInput } from 'react-native-paper'
 
-const SignupScreen = ({ navigation }) => {
+const Signup = ({ navigation }) => {
    const [email, setEmail] = useState('')
    const [password, setPassword] = useState('')
 
@@ -48,4 +48,4 @@ const styles = StyleSheet.create({
    },
 })
 
-export default SignupScreen
+export default Signup

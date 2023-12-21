@@ -1,7 +1,7 @@
 import React from 'react'
 import { SafeAreaView, Text } from 'react-native'
 import styled from 'styled-components/native'
-import theme from '../theme'
+import theme from '../../../theme'
 
 const StyledContainer = styled(SafeAreaView)`
    flex: 1;
@@ -15,12 +15,12 @@ const StyledText = styled(Text)`
    color: ${theme.colors.text};
 `
 
-const DetailsScreen = () => {
+const Main = () => {
    return (
       <StyledContainer>
-         <StyledText>Details Screen</StyledText>
+         <StyledText>Main Screen. You are logged in</StyledText>
       </StyledContainer>
    )
 }
 
-export default DetailsScreen
+export default Main
