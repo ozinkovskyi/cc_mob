@@ -1,4 +1,3 @@
-// LoginScreen.tsx
 import React, { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { Button, TextInput } from 'react-native-paper'
@@ -7,10 +6,7 @@ const LoginScreen = ({ navigation }) => {
    const [email, setEmail] = useState('')
    const [password, setPassword] = useState('')
 
-   const handleLogin = () => {
-      // Логика входа
-      // После успешного входа, возможно, перенаправление на главный экран
-   }
+   const handleLogin = () => {}
 
    return (
       <View style={styles.container}>
@@ -29,10 +25,10 @@ const LoginScreen = ({ navigation }) => {
             secureTextEntry
          />
          <Button mode="contained" onPress={handleLogin}>
-            Login
+            Continue
          </Button>
-         <Button onPress={() => navigation.navigate('Register')}>
-            Registration
+         <Button onPress={() => navigation.navigate('Signup')}>
+            Create an account
          </Button>
       </View>
    )

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Button, Image, SafeAreaView } from 'react-native'
 import styled from 'styled-components/native'
 import theme from '../theme'
@@ -16,13 +16,29 @@ const Logo = styled(Image)`
 `
 
 const HomeScreen = ({ navigation }) => {
+   const [isOpen, setIsOpen] = useState<boolean>(false)
+
    return (
       <StyledContainer>
          <Logo source={logo} style={{ width: 200, height: 22 }} />
          <Button
-            title="Go to Details"
-            onPress={() => navigation.navigate('Details')}
+            title="Continue in with Apple"
+            // onPress={() => appleLogin}
          />
+         {isOpen ? (
+            <>
+               <Button
+                  title="Continue in with Google"
+                  // onPress={() => googleLogin)}
+               />
+               <Button
+                  title="Continue in with Email"
+                  onPress={() => navigation.navigate('Signup')}
+               />
+            </>
+         ) : (
+            <Button title="Other options" onPress={() => setIsOpen(true)} />
+         )}
       </StyledContainer>
    )
 }

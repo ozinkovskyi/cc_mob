@@ -2,17 +2,17 @@ import React from 'react'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import HomeScreen from '../screens/Home'
 import DetailsScreen from '../screens/Details'
-import RegisterScreen from '../screens/RegisterScreen'
 import LoginScreen from '../screens/LoginScreen'
 import theme from '../theme'
+import SignupScreen from '../screens/SignupScreen'
 
 const Stack = createNativeStackNavigator()
 
 const AppNavigator = () => {
    return (
-      <Stack.Navigator initialRouteName="Login">
+      <Stack.Navigator initialRouteName="Home">
          <Stack.Screen name="Login" component={LoginScreen} />
-         <Stack.Screen name="Register" component={RegisterScreen} />
+         <Stack.Screen name="Signup" component={SignupScreen} />
          <Stack.Screen
             name="Home"
             component={HomeScreen}

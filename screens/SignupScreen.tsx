@@ -1,9 +1,8 @@
-// RegisterScreen.tsx
 import React, { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { Button, TextInput } from 'react-native-paper'
 
-const RegisterScreen = ({ navigation }) => {
+const SignupScreen = ({ navigation }) => {
    const [email, setEmail] = useState('')
    const [password, setPassword] = useState('')
 
@@ -29,9 +28,9 @@ const RegisterScreen = ({ navigation }) => {
             secureTextEntry
          />
          <Button mode="contained" onPress={handleRegister}>
-            Register
+            Continue
          </Button>
-         <Button onPress={() => navigation.goBack()}>
+         <Button onPress={() => navigation.navigate('Login')}>
             have an account? Login
          </Button>
       </View>
@@ -49,4 +48,4 @@ const styles = StyleSheet.create({
    },
 })
 
-export default RegisterScreen
+export default SignupScreen
