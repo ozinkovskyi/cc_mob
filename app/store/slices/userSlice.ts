@@ -39,7 +39,6 @@ export const loginUser = createAsyncThunk<
 >('user/login', async (payload, { rejectWithValue }) => {
    try {
       const response = await login(payload.email, payload.password)
-      console.log(response,'response<<<')
       await setAccessToken(response.data.accessToken)
       return response.data
    } catch (error: any) {
@@ -117,7 +116,6 @@ const userSlice = createSlice({
             state.error = null
          })
          .addCase(loginUser.rejected, (state, action: any) => {
-            console.log(action,'action!!!!!!!!!!<<<')
             state.loading = false
             state.error = action.payload
          })

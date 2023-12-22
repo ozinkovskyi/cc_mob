@@ -11,9 +11,7 @@ const Login = ({ navigation }) => {
 
    const handleLogin = async () => {
       try {
-         await dispatch(loginUser({ email, password })).then(res =>
-            console.log(res, '<<<<')
-         )
+         await dispatch(loginUser({ email, password })).unwrap()
          navigation.navigate('Main')
       } catch (error) {
          console.error('Failed to login:', error)

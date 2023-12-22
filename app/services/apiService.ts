@@ -9,10 +9,7 @@ const api = axios.create({
 })
 
 api.interceptors.request.use(async config => {
-   console.log('BEFORE getAccessToken')
-   console.log(config, 'config<<<<<')
    const token = await getAccessToken()
-   console.log(token, 'token<<<<<<<')
    if (token) {
       config.headers.Authorization = `Bearer ${token}`
    }
@@ -31,7 +28,6 @@ export const checkAuth = async (): Promise<AxiosResponse<AuthResponse>> => {
 api.interceptors.response.use(
    config => config,
    async error => {
-      console.log(error, 'error<<<<<<<<<<<')
       if (error.response.status === 400) {
          return Promise.reject(error.response)
       }
