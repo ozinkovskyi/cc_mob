@@ -17,6 +17,8 @@ export const registration = async (
    }
 }
 
+
+
 export const login = async (
    email: string,
    password: string
@@ -26,7 +28,7 @@ export const login = async (
       //    email,
       //    password,
       // })
-      return await axios.post('http://localhost:5000/api/user/login', {
+      return await axios.post('http://192.168.1.146:5000/api/user/login', {
          email: 'vladislav.ozinkovskyi@gmail.com',
          password: 'A312A312!',
       })
