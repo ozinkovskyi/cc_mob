@@ -1,7 +1,8 @@
 import { AuthResponse } from '../../models/response/authResponse'
 import axios, { AxiosResponse } from 'axios'
-import api, { API_URL } from '../apiService'
+import api from '../apiService'
 
+const API_URL = 'https://api.becloser.me'
 export const registration = async (
    email: string,
    password: string
@@ -24,11 +25,9 @@ export const login = async (
    password: string
 ): Promise<AxiosResponse<AuthResponse>> => {
    try {
-      // return await api.post<AuthResponse>('/user/login', {
-      //    email,
-      //    password,
-      // })
-      return await axios.post('http://192.168.1.146:5000/api/user/login', {
+      return await api.post<AuthResponse>('/user/login', {
+         // email,
+         // password,
          email: 'vladislav.ozinkovskyi@gmail.com',
          password: 'A312A312!',
       })
@@ -47,16 +46,7 @@ export const logout = async (): Promise<void> => {
    }
 }
 
-export const checkAuth = async (): Promise<AxiosResponse<AuthResponse>> => {
-   try {
-      return await axios.get<AuthResponse>(`${API_URL}/user/refresh`, {
-         withCredentials: true,
-      })
-   } catch (e) {
-      console.error(e)
-      return Promise.reject(e)
-   }
-}
+
 
 export const sendReport = async (description: string, title: string) => {
    try {

@@ -1,5 +1,4 @@
 import {
-   checkAuth,
    deleteUser,
    login,
    logout,
@@ -10,6 +9,7 @@ import { clearTokens, setAccessToken } from '../../services/authService'
 import { AuthResponse } from '../../models/response/authResponse'
 import { IUserState } from '../../models/storeModels/IUser'
 import { IGlobalState } from '../../models/storeModels'
+import { checkAuth } from '../../services/apiService'
 
 const initialState: IUserState = {
    isAuth: false,
@@ -39,6 +39,7 @@ export const loginUser = createAsyncThunk<
 >('user/login', async (payload, { rejectWithValue }) => {
    try {
       const response = await login(payload.email, payload.password)
+      console.log(response,'response<<<')
       await setAccessToken(response.data.accessToken)
       return response.data
    } catch (error: any) {
@@ -116,6 +117,7 @@ const userSlice = createSlice({
             state.error = null
          })
          .addCase(loginUser.rejected, (state, action: any) => {
+            console.log(action,'action!!!!!!!!!!<<<')
             state.loading = false
             state.error = action.payload
          })

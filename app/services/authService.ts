@@ -1,24 +1,26 @@
-import * as Keychain from 'react-native-keychain'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
-const ACCESS_TOKEN = 'token'
+const ACCESS_TOKEN_KEY = 'accessToken'
 
 export const isAuthenticated = async (): Promise<boolean> => {
-   const credentials = await Keychain.getGenericPassword()
-   return credentials && credentials.username === ACCESS_TOKEN
+   const token = await AsyncStorage.getItem(ACCESS_TOKEN_KEY)
+   return token !== null
 }
 
 export const setAccessToken = async (token: string) => {
-   await Keychain.setGenericPassword(ACCESS_TOKEN, token)
+   await AsyncStorage.setItem(ACCESS_TOKEN_KEY, token)
 }
 
 export const getAccessToken = async (): Promise<string | null> => {
-   const credentials = await Keychain.getGenericPassword()
-   if (credentials && credentials.username === ACCESS_TOKEN) {
-      return credentials.password
+   const token = await AsyncStorage.getItem(ACCESS_TOKEN_KEY)
+   if (token !== null) {
+      return token
+   } else {
+      console.log('No token stored')
    }
    return null
 }
 
 export const clearTokens = async () => {
-   await Keychain.resetGenericPassword()
+   await AsyncStorage.removeItem(ACCESS_TOKEN_KEY)
 }
