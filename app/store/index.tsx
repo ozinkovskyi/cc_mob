@@ -1,9 +1,21 @@
 import { AnyAction, combineReducers, configureStore } from '@reduxjs/toolkit'
 import userSlice from './slices/userSlice'
+import profileSlice from './slices/profileSlice'
 import { IGlobalState } from '../models/storeModels'
+import settingsSlice from './slices/settingsSlice'
+import searchSlice from './slices/searchSlice'
+import passSlice from './slices/passSlice'
+import messageSlice from './slices/messageSlice'
+import conversationSlice from './slices/conversationSlice'
 
 const reducers = combineReducers({
    user: userSlice,
+   profile: profileSlice,
+   conversation: conversationSlice,
+   message: messageSlice,
+   password: passSlice,
+   search: searchSlice,
+   settings: settingsSlice,
 })
 
 const rootReducer = (
