@@ -4,10 +4,12 @@ import { IPassState } from './IPass'
 import { ISettingsState } from './ISettings'
 import { ISearchState } from './ISearch'
 import { IMessageState } from './IMessage'
+import { IConversationState } from './IConveration'
 
 export interface IGlobalState {
    user: IUserState
    profile: IProfileState
+   conversation: IConversationState
    message: IMessageState
    search: ISearchState
    settings: ISettingsState

@@ -2,8 +2,10 @@ import React, { useEffect } from 'react'
 import { SafeAreaView, Text } from 'react-native'
 import styled from 'styled-components/native'
 import theme from '../../../theme'
-import { useAppDispatch, useAppSelector } from '../../hooks'
-import { fetchProfile, selectProfile } from '../../store/slices/profileSlice'
+import { useAppDispatch } from '../../hooks'
+import { fetchProfile } from '../../store/slices/profileSlice'
+import { fetchConversations } from '../../store/slices/conversationSlice'
+import ConversationsList from '../../components/ConversationList/ConversationList'
 
 const StyledContainer = styled(SafeAreaView)`
    flex: 1;
@@ -20,18 +22,16 @@ const StyledText = styled(Text)`
 `
 
 const Main = () => {
-   const { username, avatar } = useAppSelector(selectProfile)
    const dispatch = useAppDispatch()
 
    useEffect(() => {
       dispatch(fetchProfile())
+      dispatch(fetchConversations())
    }, [])
 
    return (
       <StyledContainer>
-         <StyledText>
-            <Text>Believe in yourself {username}</Text>
-         </StyledText>
+            <ConversationsList/>
       </StyledContainer>
    )
 }

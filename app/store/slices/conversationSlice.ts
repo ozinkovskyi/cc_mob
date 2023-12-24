@@ -1,13 +1,13 @@
 import {
    ConversationLoadingStatus,
+   FAILED,
    IConversation,
    IConversationState,
-   FAILED,
    IDLE,
-   LOADING,
-   SUCCEEDED,
    IInterlocutorOption,
    IInterlocutorOptionResponse,
+   LOADING,
+   SUCCEEDED,
 } from '../../models/storeModels/IConveration'
 import {
    createConversation,
@@ -222,6 +222,11 @@ export const {
    setPrevConversationId,
    removeInterlocutorsOptions,
 } = conversationSlice.actions
+
+export const getConversationsList = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.conversation.list
+)
 export const selectedConversation = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.conversation.selectedConversation
