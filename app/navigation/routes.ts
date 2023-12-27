@@ -10,10 +10,12 @@ export const routes: IRoute[] = [
    {
       name: SCREENS_NAME.LOGIN,
       component: Login,
+      options: { headerShown: false },
    },
    {
       name: SCREENS_NAME.SIGNUP,
       component: Signup,
+      options: { headerShown: false },
    },
    {
       name: SCREENS_NAME.HOME,

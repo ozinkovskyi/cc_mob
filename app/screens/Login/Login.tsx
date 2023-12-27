@@ -1,58 +1,121 @@
 import React, { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
-import { Button, TextInput } from 'react-native-paper'
+import {
+   Button as PaperButton,
+   TextInput as PaperTextInput,
+} from 'react-native-paper'
+import styled from 'styled-components/native'
+import { Controller, useForm } from 'react-hook-form'
+import { yupResolver } from '@hookform/resolvers/yup'
+import * as Yup from 'yup'
 import { loginUser } from '../../store/slices/userSlice'
 import { useAppDispatch } from '../../hooks'
+import theme from '../../../theme'
+import { Button } from 'react-native'
+import { SubmitBtn } from '../../components/common/submitBtn'
+
+const Container = styled.View`
+   flex: 1;
+   justify-content: center;
+   padding: 20px;
+   background-color: ${theme.colors.background};
+`
+
+const Title = styled.Text`
+   font-size: 24px;
+    font-weight: 700;
+   text-align: center; 
+   color: ${theme.colors.text};
+    margin: 0 0 40px 0;
+`
+
+const StyledTextInput = styled(PaperTextInput)`
+    
+  margin-bottom: 10px;
+`;
+
+const ErrorText = styled.Text`
+  color: ${theme.colors.error};
+  margin-bottom: 5px;
+`;
+
+export const StyledButton = styled(Button)``
 
 const Login = ({ navigation }) => {
-   const [email, setEmail] = useState('')
-   const [password, setPassword] = useState('')
-   const dispatch = useAppDispatch()
+   const [showPassword, setShowPassword] = useState<boolean>(false);
+   const dispatch = useAppDispatch();
 
-   const handleLogin = async () => {
+   // Validation schema using Yup
+   const validationSchema = Yup.object().shape({
+      email: Yup.string().email('Invalid email format').required('Email is required'),
+      password: Yup.string().min(8, 'Password must be at least 8 characters').required('Password is required'),
+   });
+
+   const { control, handleSubmit, formState: { errors } } = useForm({
+      resolver: yupResolver(validationSchema),
+      mode: 'onBlur',
+   });
+
+   const handleShowPassword = () => setShowPassword(!showPassword);
+
+   const onSubmit = async (data) => {
       try {
-         await dispatch(loginUser({ email, password })).unwrap()
-         navigation.navigate('Main')
+         const { email, password } = data;
+         await dispatch(loginUser({ email, password })).unwrap();
+         navigation.navigate('Main');
       } catch (error) {
-         console.error('Failed to login:', error)
+         console.error('Failed to login:', error);
       }
-   }
+   };
 
    return (
-      <View style={styles.container}>
-         <TextInput
-            label="Email"
-            value={email}
-            onChangeText={setEmail}
-            style={styles.input}
-            autoCapitalize="none"
+      <Container>
+         <Title>Sign in</Title>
+         <Controller
+            name="email"
+            control={control}
+            defaultValue=""
+            render={({ field: { onChange, onBlur, value } }) => (
+               <StyledTextInput
+                  label="Email"
+                  value={value}
+                  onBlur={onBlur}
+                  onChangeText={onChange}
+                  autoCapitalize="none"
+                  error={!!errors.email}
+               />
+            )}
          />
-         <TextInput
-            label="Password"
-            value={password}
-            onChangeText={setPassword}
-            style={styles.input}
-            secureTextEntry
+         {errors.email && <ErrorText>{errors.email.message}</ErrorText>}
+
+         <Controller
+            name="password"
+            control={control}
+            defaultValue=""
+            render={({ field: { onChange, onBlur, value } }) => (
+               <StyledTextInput
+                  label="Password"
+                  value={value}
+                  onBlur={onBlur}
+                  onChangeText={onChange}
+                  secureTextEntry={!showPassword}
+                  error={!!errors.password}
+               />
+            )}
          />
-         <Button mode="contained" onPress={handleLogin}>
+         {errors.password && <ErrorText>{errors.password.message}</ErrorText>}
+
+         <PaperButton onPress={handleShowPassword}>
+            {showPassword ? "Hide Password" : "Show Password"}
+         </PaperButton>
+
+         <SubmitBtn mode="contained" onPress={handleSubmit(onSubmit)}>
             Continue
-         </Button>
-         <Button onPress={() => navigation.navigate('Signup')}>
+         </SubmitBtn>
+         <PaperButton onPress={() => navigation.navigate('Signup')}>
             Create an account
-         </Button>
-      </View>
-   )
-}
+         </PaperButton>
+      </Container>
+   );
+};
 
-const styles = StyleSheet.create({
-   container: {
-      flex: 1,
-      justifyContent: 'center',
-      padding: 20,
-   },
-   input: {
-      marginBottom: 10,
-   },
-})
-
-export default Login
+export default Login;
