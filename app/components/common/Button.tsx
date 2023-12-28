@@ -1,18 +1,18 @@
 import React from 'react'
-import { Button } from 'react-native-paper'
+import { Button as ParerButton } from 'react-native-paper'
 import styled from 'styled-components/native'
 import { BlurView } from 'expo-blur'
 import { Text } from 'react-native'
 import theme from '../../../theme'
 
-const SignBtnWrapper = styled(BlurView)`
+const BtnWrapper = styled(BlurView)`
    width: 100%;
    border-radius: 24px;
    overflow: hidden;
    margin: 6px 0;
 `
 
-const SignButton = styled(Button).attrs({
+const Btn = styled(ParerButton).attrs({
    contentStyle: {
       backgroundColor: 'rgba(255, 255, 255, 0.2)',
       height: 48,
@@ -25,10 +25,10 @@ export const SignButtonText = styled(Text)`
     ${theme.typography.body1};
     ${theme.fonts.bold};
 `
-const SignBtn = ({ onPress, title, icon = '' }) => (
-   <SignBtnWrapper intensity={80}>
-      <SignButton onPress={onPress} icon={icon}><SignButtonText>{title}</SignButtonText></SignButton>
-   </SignBtnWrapper>
+const Button = ({ onPress, title, icon = '' }) => (
+   <BtnWrapper intensity={80}>
+      <Btn onPress={onPress} icon={icon}><SignButtonText>{title}</SignButtonText></Btn>
+   </BtnWrapper>
 )
 
-export default SignBtn
+export default Button

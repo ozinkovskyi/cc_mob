@@ -9,6 +9,7 @@ const colors = {
    background: '#121212',
    surface: '#222222',
    surfaceSecondary: '#302F2F',
+   onSurface: '#DF2B26',
    text: '#FFFFFF',
    textSecondary: '#A8A8A8',
    disabled: '#A8A8A8',
@@ -53,37 +54,31 @@ const typography = {
    headline1: {
       fontFamily: 'Manrope-Bold',
       fontSize: 28,
-      lineHeight: 35,
       color: colors.text,
    },
    headline2: {
       fontFamily: 'Manrope-Bold',
-      fontSize: 28,
-      lineHeight: 36,
+      fontSize: 22,
       color: colors.text,
    },
    body1: {
       fontFamily: 'Manrope-Regular',
       fontSize: 17,
-      lineHeight: 24,
       color: colors.text,
    },
    body2: {
       fontFamily: 'Manrope-Regular',
       fontSize: 14,
-      lineHeight: 22,
       color: colors.text,
    },
    body3: {
       fontFamily: 'Manrope-Regular',
       fontSize: 14,
-      lineHeight: 22,
       color: colors.text,
    },
    body4: {
       fontFamily: 'Manrope-Regular',
       fontSize: 14,
-      lineHeight: 22,
       color: colors.textSecondary,
    }
 }
@@ -91,10 +86,10 @@ const typography = {
 
 const theme = {
    ...DefaultTheme,
-   roundness: 4, // Roundness for elements like buttons and cards
+   roundness: 24, // Roundness for elements like buttons and cards
    colors,
    fonts,
-   typography
+   typography,
 }
 
 export default theme

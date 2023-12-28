@@ -1,12 +1,13 @@
 import React, { useState } from 'react'
-import { Image, Linking, Text, View } from 'react-native'
+import { Image, Text, View } from 'react-native'
 import styled from 'styled-components/native'
 import theme from '../../../theme'
 import logo from '../../../assets/img/logo.png'
-import SignBtn from '../../components/common/SignBtn'
+import Button from '../../components/common/Button'
+import PrivacyPolicy from '../../components/PrivacyPolicy/PrivacyPolicy'
 
 const HomeContainer = styled(View)`
-   padding: 40px 20px;
+   padding: 40px 20px 48px 20px;
    flex: 1;
    background-color: ${theme.colors.background};
    align-items: center;
@@ -34,20 +35,6 @@ export const HomeSubtitle = styled(Text)`
    text-align: center;
 `
 
-export const HomeContentFooter = styled(View)``
-
-export const HomeContentFooterText = styled(Text)`
-   ${theme.typography.body2};
-   ${theme.fonts.bold};
-   color: ${theme.colors.textSecondary};
-   text-align: center;
-`
-
-export const LinkText = styled(Text)`
-   ${theme.fonts.bold};
-   color: ${theme.colors.text};
-`
-
 const Home = ({ navigation }) => {
    const [isOpen, setIsOpen] = useState(false)
 
@@ -70,16 +57,6 @@ const Home = ({ navigation }) => {
       },
    ]
 
-   const openURL = url => {
-      Linking.canOpenURL(url).then(supported => {
-         if (supported) {
-            Linking.openURL(url).catch(e => console.error(e))
-         } else {
-            console.log("Don't know how to open URI: " + url)
-         }
-      })
-   }
-
    return (
       <HomeContainer>
          <Logo source={logo} />
@@ -88,7 +65,7 @@ const Home = ({ navigation }) => {
             <HomeSubtitle>
                Create account or log in with options below
             </HomeSubtitle>
-            <SignBtn
+            <Button
                title={btnData[0].title}
                icon={btnData[0].icon}
                onPress={btnData[0].onPress}
@@ -99,7 +76,7 @@ const Home = ({ navigation }) => {
                      (item, i) =>
                         i > 1 && (
                            <React.Fragment key={i}>
-                              <SignBtn
+                              <Button
                                  title={item.title}
                                  icon={item.icon}
                                  onPress={item.onPress}
@@ -109,32 +86,13 @@ const Home = ({ navigation }) => {
                   )}
                </>
             ) : (
-               <SignBtn
+               <Button
                   title={btnData[1].title}
                   icon={btnData[1].icon}
                   onPress={btnData[1].onPress}
                />
             )}
-            <HomeContentFooter>
-               <HomeContentFooterText>
-                  By signing up, you agree to our{' '}
-                  <LinkText
-                     onPress={() =>
-                        openURL('https://becloser.me/terms-and-conditions')
-                     }
-                  >
-                     Terms of use
-                  </LinkText>{' '}
-                  and{' '}
-                  <LinkText
-                     onPress={() =>
-                        openURL('https://becloser.me/privacy-policy')
-                     }
-                  >
-                     Privacy policy
-                  </LinkText>
-               </HomeContentFooterText>
-            </HomeContentFooter>
+            <PrivacyPolicy />
          </HomeContentContainer>
       </HomeContainer>
    )

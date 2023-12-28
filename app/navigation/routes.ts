@@ -10,12 +10,30 @@ export const routes: IRoute[] = [
    {
       name: SCREENS_NAME.LOGIN,
       component: Login,
-      options: { headerShown: false },
+      options: {
+         title: 'Log in',
+         headerStyle: {
+            backgroundColor: theme.colors.background,
+         },
+         headerTintColor: '#fff',
+         headerTitleStyle: {
+            fontWeight: 'bold',
+         },
+      },
    },
    {
       name: SCREENS_NAME.SIGNUP,
       component: Signup,
-      options: { headerShown: false },
+      options: {
+         title: 'Sign up',
+         headerStyle: {
+            backgroundColor: theme.colors.background,
+         },
+         headerTintColor: '#fff',
+         headerTitleStyle: {
+            fontWeight: 'bold',
+         },
+      },
    },
    {
       name: SCREENS_NAME.HOME,

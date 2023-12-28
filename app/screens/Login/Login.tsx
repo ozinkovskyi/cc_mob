@@ -10,14 +10,22 @@ import * as Yup from 'yup'
 import { loginUser } from '../../store/slices/userSlice'
 import { useAppDispatch } from '../../hooks'
 import theme from '../../../theme'
-import { Button } from 'react-native'
-import { SubmitBtn } from '../../components/common/submitBtn'
+import { View } from 'react-native'
+import Button from '../../components/common/Button'
 
-const Container = styled.View`
+const LoginContainer = styled(View)`
+   padding: 40px 20px;
    flex: 1;
-   justify-content: center;
-   padding: 20px;
    background-color: ${theme.colors.background};
+   align-items: center;
+   justify-content: space-between;
+`
+
+const LoginFormContainer = styled(View)`
+   width: 100%;
+`
+const LoginFooterContainer = styled(View)`
+   width: 100%;
 `
 
 const Title = styled.Text`
@@ -29,6 +37,7 @@ const Title = styled.Text`
 `
 
 const StyledTextInput = styled(PaperTextInput)`
+   width: 100%;
    margin-bottom: 10px;
 `
 
@@ -36,8 +45,6 @@ const ErrorText = styled.Text`
    color: ${theme.colors.error};
    margin-bottom: 5px;
 `
-
-export const StyledButton = styled(Button)``
 
 const Login = ({ navigation }) => {
    const [showPassword, setShowPassword] = useState<boolean>(false)
@@ -74,53 +81,57 @@ const Login = ({ navigation }) => {
    }
 
    return (
-      <Container>
-         <Title>Sign in</Title>
-         <Controller
-            name="email"
-            control={control}
-            defaultValue=""
-            render={({ field: { onChange, onBlur, value } }) => (
-               <StyledTextInput
-                  label="Email"
-                  value={value}
-                  onBlur={onBlur}
-                  onChangeText={onChange}
-                  autoCapitalize="none"
-                  error={!!errors.email}
-               />
+      <LoginContainer>
+         <LoginFormContainer>
+            <Controller
+               name="email"
+               control={control}
+               defaultValue=""
+               render={({ field: { onChange, onBlur, value } }) => (
+                  <StyledTextInput
+                     label="Email"
+                     value={value}
+                     onBlur={onBlur}
+                     onChangeText={onChange}
+                     autoCapitalize="none"
+                     error={!!errors.email}
+                  />
+               )}
+            />
+            {errors.email && <ErrorText>{errors.email.message}</ErrorText>}
+
+            <Controller
+               name="password"
+               control={control}
+               defaultValue=""
+               render={({ field: { onChange, onBlur, value } }) => (
+                  <StyledTextInput
+                     label="Password"
+                     value={value}
+                     onBlur={onBlur}
+                     onChangeText={onChange}
+                     secureTextEntry={!showPassword}
+                     error={!!errors.password}
+                  />
+               )}
+            />
+            {errors.password && (
+               <ErrorText>{errors.password.message}</ErrorText>
             )}
-         />
-         {errors.email && <ErrorText>{errors.email.message}</ErrorText>}
 
-         <Controller
-            name="password"
-            control={control}
-            defaultValue=""
-            render={({ field: { onChange, onBlur, value } }) => (
-               <StyledTextInput
-                  label="Password"
-                  value={value}
-                  onBlur={onBlur}
-                  onChangeText={onChange}
-                  secureTextEntry={!showPassword}
-                  error={!!errors.password}
-               />
-            )}
-         />
-         {errors.password && <ErrorText>{errors.password.message}</ErrorText>}
+            <PaperButton onPress={handleShowPassword}>
+               {showPassword ? 'Hide Password' : 'Show Password'}
+            </PaperButton>
 
-         <PaperButton onPress={handleShowPassword}>
-            {showPassword ? 'Hide Password' : 'Show Password'}
-         </PaperButton>
+            <PaperButton onPress={() => navigation.navigate('Signup')}>
+               Create an account
+            </PaperButton>
+         </LoginFormContainer>
 
-         <SubmitBtn mode="contained" onPress={handleSubmit(onSubmit)}>
-            Continue
-         </SubmitBtn>
-         <PaperButton onPress={() => navigation.navigate('Signup')}>
-            Create an account
-         </PaperButton>
-      </Container>
+         <LoginFooterContainer>
+            <Button onPress={() => handleSubmit(onSubmit)} title={'Continue'}/>
+         </LoginFooterContainer>
+      </LoginContainer>
    )
 }
 
