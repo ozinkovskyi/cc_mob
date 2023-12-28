@@ -1,45 +1,95 @@
 import React, { useState } from 'react'
-import { Button, Image, SafeAreaView } from 'react-native'
+import { Image, SafeAreaView, Text } from 'react-native'
 import styled from 'styled-components/native'
 import theme from '../../../theme'
 import logo from '../../../assets/img/logo.png'
+import SignBtn from '../../components/common/SignBtn'
 
-const StyledContainer = styled(SafeAreaView)`
+const HomeContainer = styled(SafeAreaView)`
    flex: 1;
-   background-color: ${theme.colors.backdrop};
+   background-color: ${theme.colors.background};
    align-items: center;
    justify-content: center;
 `
 
 const Logo = styled(Image)`
-   margin: 0 0 48px 0;
+   margin-bottom: 148px;
+`
+
+export const HomeTitle = styled(Text)`
+   text-align: center;
+   ${theme.typography.headline1};
+`
+export const HomeSubtitle = styled(Text)`
+    ${theme.fonts.bold};
+`
+
+export const HomeFooter = styled(Text)`
+    ${theme.fonts.bold};
+    ${theme.typography.body1};
+   
 `
 
 const Home = ({ navigation }) => {
-   const [isOpen, setIsOpen] = useState<boolean>(false)
+   const [isOpen, setIsOpen] = useState(false)
+
+   const btnData = [
+      {
+         title: 'Continue in with Apple',
+         icon: 'apple',
+         onPress: () => {},
+      },
+      { title: 'Other options', icon: '', onPress: () => setIsOpen(true) },
+      {
+         title: 'Continue in with Google',
+         icon: 'google',
+         onPress: () => {},
+      },
+      {
+         title: 'Continue in with Email',
+         icon: 'email',
+         onPress: () => navigation.navigate('Signup'),
+      },
+   ]
 
    return (
-      <StyledContainer>
+      <HomeContainer>
          <Logo source={logo} style={{ width: 200, height: 22 }} />
-         <Button
-            title="Continue in with Apple"
-            // onPress={() => appleLogin}
+         <HomeTitle> The AI chathub for engagement with your idol</HomeTitle>
+         <HomeSubtitle>
+            Create account or log in with options below
+         </HomeSubtitle>
+         <SignBtn
+            title={btnData[0].title}
+            icon={btnData[0].icon}
+            onPress={btnData[0].onPress}
          />
          {isOpen ? (
             <>
-               <Button
-                  title="Continue in with Google"
-                  // onPress={() => googleLogin)}
-               />
-               <Button
-                  title="Continue in with Email"
-                  onPress={() => navigation.navigate('Signup')}
-               />
+               {btnData.map(
+                  (item, i) =>
+                     i > 1 && (
+                        <React.Fragment key={i}>
+                           <SignBtn
+                              title={item.title}
+                              icon={item.icon}
+                              onPress={item.onPress}
+                           />
+                        </React.Fragment>
+                     )
+               )}
             </>
          ) : (
-            <Button title="Other options" onPress={() => setIsOpen(true)} />
+            <SignBtn
+               title={btnData[1].title}
+               icon={btnData[1].icon}
+               onPress={btnData[1].onPress}
+            />
          )}
-      </StyledContainer>
+         <HomeFooter>
+            By signing up, you agree to our Terms of use and Privacy policy
+         </HomeFooter>
+      </HomeContainer>
    )
 }
 

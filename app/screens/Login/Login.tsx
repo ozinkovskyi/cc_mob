@@ -22,50 +22,56 @@ const Container = styled.View`
 
 const Title = styled.Text`
    font-size: 24px;
-    font-weight: 700;
-   text-align: center; 
+   font-weight: 700;
+   text-align: center;
    color: ${theme.colors.text};
-    margin: 0 0 40px 0;
+   margin: 0 0 40px 0;
 `
 
 const StyledTextInput = styled(PaperTextInput)`
-    
-  margin-bottom: 10px;
-`;
+   margin-bottom: 10px;
+`
 
 const ErrorText = styled.Text`
-  color: ${theme.colors.error};
-  margin-bottom: 5px;
-`;
+   color: ${theme.colors.error};
+   margin-bottom: 5px;
+`
 
 export const StyledButton = styled(Button)``
 
 const Login = ({ navigation }) => {
-   const [showPassword, setShowPassword] = useState<boolean>(false);
-   const dispatch = useAppDispatch();
+   const [showPassword, setShowPassword] = useState<boolean>(false)
+   const dispatch = useAppDispatch()
 
-   // Validation schema using Yup
    const validationSchema = Yup.object().shape({
-      email: Yup.string().email('Invalid email format').required('Email is required'),
-      password: Yup.string().min(8, 'Password must be at least 8 characters').required('Password is required'),
-   });
+      email: Yup.string()
+         .email('Invalid email format')
+         .required('Email is required'),
+      password: Yup.string()
+         .min(8, 'Password must be at least 8 characters')
+         .required('Password is required'),
+   })
 
-   const { control, handleSubmit, formState: { errors } } = useForm({
+   const {
+      control,
+      handleSubmit,
+      formState: { errors },
+   } = useForm({
       resolver: yupResolver(validationSchema),
       mode: 'onBlur',
-   });
+   })
 
-   const handleShowPassword = () => setShowPassword(!showPassword);
+   const handleShowPassword = () => setShowPassword(!showPassword)
 
-   const onSubmit = async (data) => {
+   const onSubmit = async data => {
       try {
-         const { email, password } = data;
-         await dispatch(loginUser({ email, password })).unwrap();
-         navigation.navigate('Main');
+         const { email, password } = data
+         await dispatch(loginUser({ email, password })).unwrap()
+         navigation.navigate('Main')
       } catch (error) {
-         console.error('Failed to login:', error);
+         console.error('Failed to login:', error)
       }
-   };
+   }
 
    return (
       <Container>
@@ -105,7 +111,7 @@ const Login = ({ navigation }) => {
          {errors.password && <ErrorText>{errors.password.message}</ErrorText>}
 
          <PaperButton onPress={handleShowPassword}>
-            {showPassword ? "Hide Password" : "Show Password"}
+            {showPassword ? 'Hide Password' : 'Show Password'}
          </PaperButton>
 
          <SubmitBtn mode="contained" onPress={handleSubmit(onSubmit)}>
@@ -115,7 +121,7 @@ const Login = ({ navigation }) => {
             Create an account
          </PaperButton>
       </Container>
-   );
-};
+   )
+}
 
-export default Login;
+export default Login

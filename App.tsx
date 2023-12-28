@@ -7,19 +7,25 @@ import { Provider } from 'react-redux'
 import theme from './theme'
 import store from './app/store'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { useFonts } from 'expo-font'
 import Splash from './app/screens/Splash/Splash'
 
 export default function App() {
    const [isLoading, setIsLoading] = useState<boolean>(true)
+   const [fontsLoaded] = useFonts({
+      'Manrope-Regular': require('./assets/fonts/Manrope-Regular.ttf'),
+      'Manrope-Medium': require('./assets/fonts/Manrope-Medium.ttf'),
+      'Manrope-SemiBold': require('./assets/fonts/Manrope-SemiBold.ttf'),
+      'Manrope-Bold': require('./assets/fonts/Manrope-Bold.ttf'),
+   })
 
    useEffect(() => {
-      // here initialization code
-      setTimeout(() => {
+      if (fontsLoaded) {
          setIsLoading(false)
-      }, 2000) // use real logic instead
-   }, [])
+      }
+   }, [fontsLoaded])
 
-   if (isLoading) {
+   if (isLoading || !fontsLoaded) {
       return <Splash />
    }
 
@@ -29,6 +35,7 @@ export default function App() {
             <NavigationContainer>
                <SafeAreaProvider>
                   <AppNavigator />
+                  <StatusBar style="auto" />
                </SafeAreaProvider>
             </NavigationContainer>
             <StatusBar style="auto" />
