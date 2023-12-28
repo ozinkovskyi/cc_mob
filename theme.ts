@@ -2,51 +2,50 @@ import { DefaultTheme } from 'react-native-paper'
 
 const colors = {
    ...DefaultTheme.colors,
-   black: { primary: '#121212', secondary: '#222222' },
-   gray: { primary: '#302F2F', secondary: '#363636' },
-   white: { primary: '#FFFFFF', secondary: '#A8A8A8' },
-   primary: '#FFFFFF', // Your primary color
-   error: '#E65447',
-   accent: '#63455D', // Your accent color
-   background: '#121212', // Background color
-   surface: '#222222', // Surface color for elements like cards
-   text: '#FFFFFF', // Main text color
-   disabled: '#A8A8A8', // Color for disabled or inactive elements
-   placeholder: '#A8A8A8', // Placeholder text color
-   backdrop: '#121212', // Backdrop color
+   primary: '#FFFFFF',
+   secondary: '#A8A8A8',
+   error: '#DF2B26',
+   accent: '#63455D',
+   background: '#121212',
+   surface: '#222222',
+   surfaceSecondary: '#302F2F',
+   text: '#FFFFFF',
+   textSecondary: '#A8A8A8',
+   disabled: '#A8A8A8',
+   placeholder: '#363636',
+   backdrop: '#121212', // ::TODO:: change to relevant color
 }
 
 const fonts = {
    ...DefaultTheme.fonts,
-   regular: {
+   thin: {
       fontFamily: 'Manrope-Regular',
       color: colors.text,
-      
-   },
-   medium: {
-      fontFamily: 'Manrope-Medium',
-      color: colors.text,
-
    },
    light: {
       fontFamily: 'Manrope-Regular',
       color: colors.text,
-
    },
-   thin: {
+   regular: {
       fontFamily: 'Manrope-Regular',
       color: colors.text,
+      fontWeight: 400,
 
    },
-   bold: {
-      fontFamily: 'Manrope-Bold',
+   medium: {
+      fontFamily: 'Manrope-Medium',
       color: colors.text,
-
+      fontWeight: 500,
    },
    semiBold: {
       fontFamily: 'Manrope-SemiBold',
+      fontWeight: 600,
       color: colors.text,
-
+   },
+   bold: {
+      fontFamily: 'Manrope-Bold',
+      fontWeight: 700,
+      color: colors.text,
    },
 }
 
@@ -65,7 +64,7 @@ const typography = {
    },
    body1: {
       fontFamily: 'Manrope-Regular',
-      fontSize: 16,
+      fontSize: 17,
       lineHeight: 24,
       color: colors.text,
    },
@@ -75,6 +74,18 @@ const typography = {
       lineHeight: 22,
       color: colors.text,
    },
+   body3: {
+      fontFamily: 'Manrope-Regular',
+      fontSize: 14,
+      lineHeight: 22,
+      color: colors.text,
+   },
+   body4: {
+      fontFamily: 'Manrope-Regular',
+      fontSize: 14,
+      lineHeight: 22,
+      color: colors.textSecondary,
+   }
 }
 
 

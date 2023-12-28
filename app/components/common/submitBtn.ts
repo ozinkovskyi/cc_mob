@@ -7,10 +7,10 @@ export const SubmitBtn = styled(Button)`
    align-items: center;
    border-radius: 24px;
    color: ${({ disabled }) =>
-      disabled ? theme.colors.gray.secondary : theme.colors.text};
+      disabled ? theme.colors.disabled : theme.colors.text};
    background-color: ${({ disabled }) =>
-      disabled ? 'transparent' : theme.colors.white.secondary};
+      disabled ? 'transparent' : theme.colors.textSecondary};
    padding: 0;
    border: ${({ disabled }) =>
-      disabled ? '1px solid' + theme.colors.white.secondary : 'none'};
+      disabled ? '1px solid' + theme.colors.textSecondary : 'none'};
 `
