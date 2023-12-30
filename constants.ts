@@ -3,4 +3,7 @@ export const SCREENS_NAME = {
    SIGNUP: 'Signup',
    HOME: 'Home',
    MAIN: 'Main',
+   CHATS: 'Chats',
+   SETTINGS: 'Settings',
+   FAVOURITES: 'Favorites',
 }

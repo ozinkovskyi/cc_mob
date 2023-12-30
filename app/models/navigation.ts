@@ -6,3 +6,9 @@ export interface IRoute {
    component: ComponentType<any>
    options?: NativeStackNavigationOptions
 }
+
+export interface ITab {
+   name: string
+   component: ComponentType<any>
+   options?: any
+}

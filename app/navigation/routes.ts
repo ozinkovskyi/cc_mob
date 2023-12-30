@@ -29,7 +29,6 @@ export const routes: IRoute[] = [
          title: 'Sign up',
          headerStyle: {
             backgroundColor: theme.colors.background,
-            padding: 20,
          },
          headerTintColor: theme.colors.text,
          headerTitleStyle: {
@@ -46,15 +45,6 @@ export const routes: IRoute[] = [
    {
       name: SCREENS_NAME.MAIN,
       component: Main,
-      options: {
-         title: 'Main',
-         headerStyle: {
-            backgroundColor: theme.colors.backdrop,
-         },
-         headerTintColor: '#fff',
-         headerTitleStyle: {
-            fontWeight: 'bold',
-         },
-      },
+      options: { headerShown: false },
    },
 ]

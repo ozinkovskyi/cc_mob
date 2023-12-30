@@ -5,6 +5,9 @@ import theme from '../../../theme'
 import logo from '../../../assets/img/logo.png'
 import Button from '../../components/common/Button'
 import PrivacyPolicy from '../../components/PrivacyPolicy/PrivacyPolicy'
+import { useAppSelector } from '../../hooks'
+import { selectIsAuth } from '../../store/slices/userSlice'
+import Main from '../Main/Main'
 
 const HomeContainer = styled(View)`
    padding: 40px 20px 48px 20px;
@@ -37,6 +40,7 @@ export const HomeSubtitle = styled(Text)`
 
 const Home = ({ navigation }) => {
    const [isOpen, setIsOpen] = useState(false)
+   const isAuth = useAppSelector(selectIsAuth)
 
    const btnData = [
       {
@@ -56,6 +60,10 @@ const Home = ({ navigation }) => {
          onPress: () => navigation.navigate('Signup'),
       },
    ]
+
+   if (isAuth){
+      return <Main/>
+   }
 
    return (
       <HomeContainer>

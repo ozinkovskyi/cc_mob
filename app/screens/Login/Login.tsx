@@ -69,11 +69,9 @@ const Signup = ({ navigation }) => {
       resolver: yupResolver(validationSchema),
       mode: 'onSubmit',
    })
-   console.log(loading,'loading<<')
-   
+
    const onSubmit = async data => {
       try {
-         console.log(data,"<<<<<<")
          const { email, password } = data
          await dispatch(loginUser({ email, password })).unwrap()
          navigation.navigate('Main')
