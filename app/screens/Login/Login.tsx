@@ -1,20 +1,30 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
-   Button as PaperButton,
-   TextInput as PaperTextInput,
-} from 'react-native-paper'
+   Keyboard,
+   KeyboardAvoidingView,
+   Platform,
+   Text,
+   TouchableWithoutFeedback,
+   View,
+} from 'react-native'
+import { useAppDispatch, useAppSelector } from '../../hooks'
+import { loginUser, selectLoading } from '../../store/slices/userSlice'
 import styled from 'styled-components/native'
-import { Controller, useForm } from 'react-hook-form'
-import { yupResolver } from '@hookform/resolvers/yup'
-import * as Yup from 'yup'
-import { loginUser } from '../../store/slices/userSlice'
-import { useAppDispatch } from '../../hooks'
 import theme from '../../../theme'
-import { View } from 'react-native'
 import Button from '../../components/common/Button'
+import { Controller, useForm } from 'react-hook-form'
+import * as Yup from 'yup'
+import { yupResolver } from '@hookform/resolvers/yup'
+import { FormInput } from '../../components/common/Form/FormInput'
+import { ErrorFormText } from '../../components/common/Form/ErrorFormText'
+import { Link, LinkText } from '../../components/common/Form/Link'
 
-const LoginContainer = styled(View)`
-   padding: 40px 20px;
+const LoginContainer = styled(KeyboardAvoidingView).attrs({
+   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
+   keyboardVerticalOffset: Platform.OS === 'ios' ? 120 : 0,
+   enabled: true,
+})`
+   padding: 0 20px 20px 20px;
    flex: 1;
    background-color: ${theme.colors.background};
    align-items: center;
@@ -24,30 +34,22 @@ const LoginContainer = styled(View)`
 const LoginFormContainer = styled(View)`
    width: 100%;
 `
-const LoginFooterContainer = styled(View)`
-   width: 100%;
+
+const ForgotPassContainer = styled(Text)`
+    margin: 6px 0 6px 16px;
+   ${theme.typography.body3};
+   ${theme.fonts.bold};
 `
 
-const Title = styled.Text`
-   font-size: 24px;
-   font-weight: 700;
-   text-align: center;
-   color: ${theme.colors.text};
-   margin: 0 0 40px 0;
+const BtnWrapper = styled(View)`
+    width: 100%;
+    margin: 0 0 3% 0;
+    
 `
-
-const StyledTextInput = styled(PaperTextInput)`
-   width: 100%;
-   margin-bottom: 10px;
-`
-
-const ErrorText = styled.Text`
-   color: ${theme.colors.error};
-   margin-bottom: 5px;
-`
-
-const Login = ({ navigation }) => {
+const Signup = ({ navigation }) => {
    const [showPassword, setShowPassword] = useState<boolean>(false)
+   const focusRef = useRef(null);
+   const loading = useAppSelector(selectLoading)
    const dispatch = useAppDispatch()
 
    const validationSchema = Yup.object().shape({
@@ -65,13 +67,13 @@ const Login = ({ navigation }) => {
       formState: { errors },
    } = useForm({
       resolver: yupResolver(validationSchema),
-      mode: 'onBlur',
+      mode: 'onSubmit',
    })
-
-   const handleShowPassword = () => setShowPassword(!showPassword)
-
+   console.log(loading,'loading<<')
+   
    const onSubmit = async data => {
       try {
+         console.log(data,"<<<<<<")
          const { email, password } = data
          await dispatch(loginUser({ email, password })).unwrap()
          navigation.navigate('Main')
@@ -80,59 +82,87 @@ const Login = ({ navigation }) => {
       }
    }
 
+   useEffect(() => {
+      if (focusRef.current) {
+         focusRef.current.focus();
+      }
+   }, []);
+
    return (
-      <LoginContainer>
-         <LoginFormContainer>
-            <Controller
-               name="email"
-               control={control}
-               defaultValue=""
-               render={({ field: { onChange, onBlur, value } }) => (
-                  <StyledTextInput
-                     label="Email"
-                     value={value}
-                     onBlur={onBlur}
-                     onChangeText={onChange}
-                     autoCapitalize="none"
-                     error={!!errors.email}
-                  />
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+         <LoginContainer>
+            <LoginFormContainer>
+               <Controller
+                  name="email"
+                  control={control}
+                  defaultValue=""
+                  render={({ field: { onChange, onBlur, value } }) => (
+                     <FormInput
+                        mode={'outlined'}
+                        label="Email"
+                        value={value}
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        autoCapitalize="none"
+                        error={!!errors.email}
+                        activeOutlineColor={theme.colors.accent}
+                        textColor={theme.colors.text}
+                        outlineColor={'transparent'}
+                        ref={focusRef}
+                     />
+                  )}
+               />
+               {errors.email && (
+                  <ErrorFormText>{errors.email.message}</ErrorFormText>
                )}
-            />
-            {errors.email && <ErrorText>{errors.email.message}</ErrorText>}
-
-            <Controller
-               name="password"
-               control={control}
-               defaultValue=""
-               render={({ field: { onChange, onBlur, value } }) => (
-                  <StyledTextInput
-                     label="Password"
-                     value={value}
-                     onBlur={onBlur}
-                     onChangeText={onChange}
-                     secureTextEntry={!showPassword}
-                     error={!!errors.password}
-                  />
+               <Controller
+                  name="password"
+                  control={control}
+                  defaultValue=""
+                  render={({ field: { onChange, onBlur, value } }) => (
+                     <FormInput
+                        mode={'outlined'}
+                        label="Password"
+                        value={value}
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        secureTextEntry={!showPassword}
+                        error={!!errors.password}
+                        activeOutlineColor={theme.colors.accent}
+                        outlineColor={'transparent'}
+                        right={
+                           <FormInput.Icon
+                              icon={showPassword ? 'eye-off' : 'eye'}
+                              onPress={() => setShowPassword(!showPassword)}
+                           />
+                        }
+                     />
+                  )}
+               />
+               {errors.password && (
+                  <ErrorFormText>{errors.password.message}</ErrorFormText>
                )}
-            />
-            {errors.password && (
-               <ErrorText>{errors.password.message}</ErrorText>
-            )}
-
-            <PaperButton onPress={handleShowPassword}>
-               {showPassword ? 'Hide Password' : 'Show Password'}
-            </PaperButton>
-
-            <PaperButton onPress={() => navigation.navigate('Signup')}>
-               Create an account
-            </PaperButton>
-         </LoginFormContainer>
-
-         <LoginFooterContainer>
-            <Button onPress={() => handleSubmit(onSubmit)} title={'Continue'}/>
-         </LoginFooterContainer>
-      </LoginContainer>
+               <ForgotPassContainer>
+                  Forgot your password?
+               </ForgotPassContainer>
+               <Link>
+                  How to Be {'>'} Closer?{'  '}
+                  <LinkText onPress={() => navigation.navigate('Signup')}>
+                     Create an account
+                  </LinkText>
+               </Link>
+            </LoginFormContainer>
+            <BtnWrapper>
+               <Button
+                  onPress={handleSubmit(onSubmit)}
+                  title={'Continue'}
+                  loading={loading}
+               />
+            </BtnWrapper>
+         </LoginContainer>
+      </TouchableWithoutFeedback>
    )
 }
 
-export default Login
+
+export default Signup

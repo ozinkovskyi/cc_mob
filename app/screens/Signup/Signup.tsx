@@ -69,7 +69,7 @@ const Signup = ({ navigation }) => {
       formState: { errors },
    } = useForm({
       resolver: yupResolver(validationSchema),
-      mode: 'onChange',
+      mode: 'onSubmit',
    })
    const onSubmit = async data => {
       try {
@@ -90,7 +90,6 @@ const Signup = ({ navigation }) => {
 
    return (
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-
       <SignupContainer>
          <SignupFormContainer>
             <Controller
@@ -155,7 +154,7 @@ const Signup = ({ navigation }) => {
             <PrivacyPolicy />
          </SignupFormContainer>
          <BtnWrapper>
-         <Button onPress={() => handleSubmit(onSubmit)} title={'Continue'} loading={loading}/>
+         <Button onPress={handleSubmit(onSubmit)} title={'Continue'} loading={loading}/>
          </BtnWrapper>
       </SignupContainer>
       </TouchableWithoutFeedback>

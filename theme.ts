@@ -9,7 +9,7 @@ const colors = {
    background: '#121212',
    surface: '#222222',
    surfaceSecondary: '#302F2F',
-   onSurface: '#DF2B26',
+   onSurface: '#fff',
    text: '#FFFFFF',
    textSecondary: '#A8A8A8',
    disabled: '#A8A8A8',
