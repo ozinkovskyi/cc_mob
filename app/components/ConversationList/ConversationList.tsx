@@ -17,7 +17,7 @@ const ConversationsListItem = styled(Text)`
 const ConversationsList = () => {
    const list = useAppSelector(getConversationsList)
 
-console.log(list,'list<<<<')
+
    return (
       <ConversationListContainer>
          {list.map((conversation: IConversation) => (

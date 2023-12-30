@@ -1,4 +1,4 @@
-import { DefaultTheme } from 'react-native-paper'
+import { MD3LightTheme as DefaultTheme } from 'react-native-paper'
 
 const colors = {
    ...DefaultTheme.colors,
@@ -86,7 +86,7 @@ const typography = {
 
 const theme = {
    ...DefaultTheme,
-   roundness: 24, // Roundness for elements like buttons and cards
+   roundness: 24,
    colors,
    fonts,
    typography,

@@ -15,10 +15,11 @@ export const routes: IRoute[] = [
          headerStyle: {
             backgroundColor: theme.colors.background,
          },
-         headerTintColor: '#fff',
+         headerTintColor: theme.colors.text,
          headerTitleStyle: {
             fontWeight: 'bold',
          },
+         headerShadowVisible: false,
       },
    },
    {
@@ -28,11 +29,13 @@ export const routes: IRoute[] = [
          title: 'Sign up',
          headerStyle: {
             backgroundColor: theme.colors.background,
+            padding: 20,
          },
-         headerTintColor: '#fff',
+         headerTintColor: theme.colors.text,
          headerTitleStyle: {
             fontWeight: 'bold',
          },
+         headerShadowVisible: false,
       },
    },
    {
