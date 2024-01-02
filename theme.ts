@@ -80,7 +80,12 @@ const typography = {
       fontFamily: 'Manrope-Regular',
       fontSize: 14,
       color: colors.textSecondary,
-   }
+   },
+   body5: {
+      fontFamily: 'Manrope-Regular',
+      fontSize: 16,
+      color: colors.text,
+   },
 }
 
 

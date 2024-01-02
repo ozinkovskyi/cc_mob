@@ -17,7 +17,7 @@ const tabScreens: ITab[] = [
       name: SCREENS_NAME.FAVOURITES,
       component: Favorites,
       options: {
-         headerBlurEffect: 'dark', // use 'light', 'dark' or 'extraLight'.  iOS only
+         headerBlurEffect: 'dark',
          title: 'Favorites',
          headerStyle: {
             backgroundColor: theme.colors.surface,
@@ -43,7 +43,6 @@ const tabScreens: ITab[] = [
          headerRight: () => (
             <IconButton
                icon="chat-plus-outline"
-               // icon="square-edit-outline"
                size={24}
                iconColor={theme.colors.text}
             />
@@ -64,19 +63,25 @@ const tabScreens: ITab[] = [
          },
       },
    },
-]
+];
 
 const getTabBarIcon = (route, focused) => {
-   let iconName
-   if (route.name === 'Favorites') {
-      iconName = focused ? 'heart' : 'heart-outline'
-   } else if (route.name === 'Chats') {
-      iconName = focused ? 'message' : 'message-outline'
-   } else if (route.name === 'Settings') {
-      iconName = 'cog'
+   let iconName;
+   switch (route.name) {
+      case SCREENS_NAME.FAVOURITES:
+         iconName = focused ? 'heart' : 'heart-outline';
+         break;
+      case SCREENS_NAME.CHATS:
+         iconName = focused ? 'message' : 'message-outline';
+         break;
+      case SCREENS_NAME.SETTINGS:
+         iconName = 'cog';
+         break;
+      default:
+         iconName = '';
    }
-   return iconName
-}
+   return iconName;
+};
 
 const screenOptions = ({ route }) => ({
    tabBarIcon: ({ focused, color, size }) => (
@@ -98,24 +103,24 @@ const screenOptions = ({ route }) => ({
 });
 
 const BlurWrapper = styled(BlurView)`
-   flex: 1;
-`
+    flex: 1;
+`;
 
 const BottomNavigationBar = () => {
    return (
       <BlurWrapper intensity={120} tint={'light'}>
-      <Tab.Navigator screenOptions={screenOptions}>
-         {tabScreens.map(({ name, component,options }) => (
-            <Tab.Screen
-               key={name}
-               name={name}
-               component={component}
-               options={options}
-            />
-         ))}
-      </Tab.Navigator>
-       </BlurWrapper>
-   )
-}
+         <Tab.Navigator screenOptions={screenOptions} initialRouteName={SCREENS_NAME.SETTINGS}>
+            {tabScreens.map(({ name, component, options }) => (
+               <Tab.Screen
+                  key={name}
+                  name={name}
+                  component={component}
+                  options={options}
+               />
+            ))}
+         </Tab.Navigator>
+      </BlurWrapper>
+   );
+};
 
-export default BottomNavigationBar
+export default BottomNavigationBar;
