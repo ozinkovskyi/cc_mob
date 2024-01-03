@@ -18,6 +18,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { FormInput } from '../../components/common/Form/FormInput'
 import { ErrorFormText } from '../../components/common/Form/ErrorFormText'
 import { Link, LinkText } from '../../components/common/Form/Link'
+import { SCREENS_NAME } from '../../../constants'
 
 const LoginContainer = styled(KeyboardAvoidingView).attrs({
    behavior: Platform.OS === 'ios' ? 'padding' : 'height',
@@ -74,7 +75,7 @@ const Signup = ({ navigation }) => {
       try {
          const { email, password } = data
          await dispatch(loginUser({ email, password })).unwrap()
-         navigation.navigate('Main')
+         navigation.navigate(SCREENS_NAME.MAIN)
       } catch (error) {
          console.error('Failed to login:', error)
       }
@@ -145,7 +146,7 @@ const Signup = ({ navigation }) => {
                </ForgotPassContainer>
                <Link>
                   How to Be {'>'} Closer?{'  '}
-                  <LinkText onPress={() => navigation.navigate('Signup')}>
+                  <LinkText onPress={() => navigation.navigate(SCREENS_NAME.SIGNUP)}>
                      Create an account
                   </LinkText>
                </Link>

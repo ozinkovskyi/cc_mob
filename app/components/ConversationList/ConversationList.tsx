@@ -16,7 +16,7 @@ const ConversationsList = () => {
    return (
       <ConversationListContainer>
          {list.map((conversation: IConversation) => (
-            <ConversationListItem {...conversation} />
+            <ConversationListItem key={conversation.id} {...conversation} />
          ))}
 
       </ConversationListContainer>

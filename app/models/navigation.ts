@@ -12,3 +12,12 @@ export interface ITab {
    component: ComponentType<any>
    options?: any
 }
+
+
+export type RootStackParamList = {
+   Home: undefined;
+   Main: undefined;
+   Login: undefined;
+   Signup: undefined;
+   Conversation: { conversationId: string };
+};

@@ -16,7 +16,7 @@ const FavoritesText = styled(Text)`
 const Favorites = () => {
    return (
       <FavoritesContainer >
-         <FavoritesText>Settings</FavoritesText>
+         <FavoritesText>Favorites</FavoritesText>
       </FavoritesContainer>
    )
 }

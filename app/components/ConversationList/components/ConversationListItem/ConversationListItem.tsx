@@ -1,9 +1,11 @@
 import React from 'react'
 import styled from 'styled-components/native'
-import { Avatar, Text } from 'react-native-paper'
+import { Avatar, Text, TouchableRipple } from 'react-native-paper'
 import theme from '../../../../../theme'
 import { View } from 'react-native'
 import { formattedDate } from '../../../../utils'
+import { useNavigation } from '@react-navigation/native'
+import { SCREENS_NAME } from '../../../../../constants'
 
 const ConversationListItemContainer = styled(View)`
    flex-direction: row;
@@ -44,28 +46,40 @@ const DateText = styled(Text)`
 `
 
 const ConversationListItem = ({
+   id,
    interlocutor: { name, img },
    latestMessage: { text: lastMsgText, createdAt: date },
 }) => {
-   return (
-      <ConversationListItemContainer>
-         <AvatarContainer>
-            <Avatar.Image
-               size={50}
-               source={{
-                  uri: img || 'https://via.placeholder.com/150',
-               }}
-            />
-         </AvatarContainer>
+   const navigation = useNavigation()
 
-         <ConversationListItemContent>
-            <LastMessageContainer>
-               <MessageTitleText>{name}</MessageTitleText>
-               <DateText>{formattedDate(date)}</DateText>
-            </LastMessageContainer>
-            <LastMessageText numberOfLines={2}>{lastMsgText}</LastMessageText>
-         </ConversationListItemContent>
-      </ConversationListItemContainer>
+   const handlePress = () => {
+      // @ts-ignore
+      navigation.navigate(SCREENS_NAME.CONVERSATION,{ conversationId: id })
+   }
+
+   return (
+      <TouchableRipple onPress={handlePress}>
+         <ConversationListItemContainer>
+            <AvatarContainer>
+               <Avatar.Image
+                  size={50}
+                  source={{
+                     uri: img || 'https://via.placeholder.com/150',
+                  }}
+               />
+            </AvatarContainer>
+
+            <ConversationListItemContent>
+               <LastMessageContainer>
+                  <MessageTitleText>{name}</MessageTitleText>
+                  <DateText>{formattedDate(date)}</DateText>
+               </LastMessageContainer>
+               <LastMessageText numberOfLines={2}>
+                  {lastMsgText}
+               </LastMessageText>
+            </ConversationListItemContent>
+         </ConversationListItemContainer>
+      </TouchableRipple>
    )
 }
 

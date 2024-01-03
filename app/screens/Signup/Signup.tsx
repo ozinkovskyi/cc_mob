@@ -19,6 +19,7 @@ import { FormInput } from '../../components/common/Form/FormInput'
 import { ErrorFormText } from '../../components/common/Form/ErrorFormText'
 import { Link, LinkText } from '../../components/common/Form/Link'
 import PrivacyPolicy from '../../components/PrivacyPolicy/PrivacyPolicy'
+import { SCREENS_NAME } from '../../../constants'
 
 const SignupContainer = styled(KeyboardAvoidingView).attrs({
    behavior: Platform.OS === 'ios' ? 'padding' : 'height',
@@ -75,7 +76,7 @@ const Signup = ({ navigation }) => {
       try {
          const { email, password } = data
          await dispatch(registerUser({ email, password })).unwrap()
-         navigation.navigate('Main')
+         navigation.navigate(SCREENS_NAME.MAIN)
       } catch (error) {
          console.error('Failed to login:', error)
       }
@@ -147,7 +148,7 @@ const Signup = ({ navigation }) => {
             </HintContainer>
             <Link>
                Already have an account?{' '}
-               <LinkText onPress={() => navigation.navigate('Login')}>
+               <LinkText onPress={() => navigation.navigate(SCREENS_NAME.LOGIN)}>
                   Login
                </LinkText>
             </Link>

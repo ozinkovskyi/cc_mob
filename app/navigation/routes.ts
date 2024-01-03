@@ -5,6 +5,7 @@ import Login from '../screens/Login/Login'
 import Signup from '../screens/Signup/Signup'
 import theme from '../../theme'
 import { SCREENS_NAME } from '../../constants'
+import Conversation from '../screens/Conversation/Conversation'
 
 export const routes: IRoute[] = [
    {
@@ -47,4 +48,20 @@ export const routes: IRoute[] = [
       component: Main,
       options: { headerShown: false },
    },
+   {
+      name: SCREENS_NAME.CONVERSATION,
+      component: Conversation,
+      options: {
+         title: 'Conversation',
+         headerStyle: {
+            backgroundColor: theme.colors.surface,
+         },
+         headerTintColor: theme.colors.text,
+         headerTitleStyle: {
+            fontWeight: 'bold',
+         },
+         headerShadowVisible: false,
+      },
+   },
 ]
+
