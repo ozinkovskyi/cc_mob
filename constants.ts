@@ -6,5 +6,6 @@ export const SCREENS_NAME = {
    CHATS: 'Chats',
    SETTINGS: 'Settings',
    FAVOURITES: 'Favorites',
-   CONVERSATION:'Conversation'
+   CONVERSATION:'Conversation',
+   CREATE_CONVERSATION:'Create_Conversation'
 }

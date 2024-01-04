@@ -26,10 +26,8 @@ export const login = async (
 ): Promise<AxiosResponse<AuthResponse>> => {
    try {
       return await api.post<AuthResponse>('/user/login', {
-         // email,
-         // password,
-         email: 'vladislav.ozinkovskyi@gmail.com',
-         password: 'A312A312!',
+         email,
+         password,
       })
    } catch (e) {
       console.error(e)

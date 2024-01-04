@@ -1,6 +1,6 @@
 import React from 'react'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import { Icon, IconButton } from 'react-native-paper'
+import { Icon } from 'react-native-paper'
 import { SCREENS_NAME } from '../../../constants'
 import theme from '../../../theme'
 import Favorites from '../../screens/Favorites/Favorites'
@@ -9,6 +9,7 @@ import Chats from '../../screens/Chats/Chats'
 import { ITab } from '../../models/navigation'
 import { BlurView } from 'expo-blur'
 import styled from 'styled-components/native'
+import CreateButton from '../../components/Header/CreateButton/CreateButton'
 
 const Tab = createBottomTabNavigator()
 
@@ -41,11 +42,7 @@ const tabScreens: ITab[] = [
             fontWeight: 'bold',
          },
          headerRight: () => (
-            <IconButton
-               icon="chat-plus-outline"
-               size={24}
-               iconColor={theme.colors.text}
-            />
+          <CreateButton/>
          ),
       },
    },
@@ -99,8 +96,10 @@ const screenOptions = ({ route }) => ({
    ),
    tabBarStyle: {
       backgroundColor: theme.colors.surface,
+      borderTopColor: theme.colors.placeholder,
+      borderTopWidth: 1,
    },
-});
+})
 
 const BlurWrapper = styled(BlurView)`
     flex: 1;
@@ -109,7 +108,10 @@ const BlurWrapper = styled(BlurView)`
 const BottomNavigationBar = () => {
    return (
       <BlurWrapper intensity={120} tint={'light'}>
-         <Tab.Navigator screenOptions={screenOptions} initialRouteName={SCREENS_NAME.SETTINGS}>
+         <Tab.Navigator
+            screenOptions={screenOptions}
+            initialRouteName={SCREENS_NAME.SETTINGS}
+         >
             {tabScreens.map(({ name, component, options }) => (
                <Tab.Screen
                   key={name}
@@ -120,7 +122,7 @@ const BottomNavigationBar = () => {
             ))}
          </Tab.Navigator>
       </BlurWrapper>
-   );
+   )
 };
 
 export default BottomNavigationBar;

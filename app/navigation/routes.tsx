@@ -6,6 +6,8 @@ import Signup from '../screens/Signup/Signup'
 import theme from '../../theme'
 import { SCREENS_NAME } from '../../constants'
 import Conversation from '../screens/Conversation/Conversation'
+import CreateConversation from '../screens/CreateConversation/CreateConversation'
+import CancelButton from '../components/Header/CancelButton/CancelButton'
 
 export const routes: IRoute[] = [
    {
@@ -61,6 +63,23 @@ export const routes: IRoute[] = [
             fontWeight: 'bold',
          },
          headerShadowVisible: false,
+      },
+   },
+   {
+      name: SCREENS_NAME.CREATE_CONVERSATION,
+      component: CreateConversation,
+      options: {
+         presentation: 'modal',
+         title: 'New Chat',
+         headerStyle: {
+            backgroundColor: theme.colors.surface,
+         },
+         headerTintColor: theme.colors.text,
+         headerTitleStyle: {
+            fontWeight: 'bold',
+         },
+         headerShadowVisible: false,
+         headerLeft: () => <CancelButton />,
       },
    },
 ]
