@@ -8,6 +8,7 @@ import PrivacyPolicy from '../../components/PrivacyPolicy/PrivacyPolicy'
 import { useAppSelector } from '../../hooks'
 import { selectIsAuth } from '../../store/slices/userSlice'
 import Main from '../Main/Main'
+import { SCREENS_NAME } from '../../../constants'
 
 const HomeContainer = styled(View)`
    padding: 40px 20px 48px 20px;
@@ -57,7 +58,7 @@ const Home = ({ navigation }) => {
       {
          title: 'Continue with Email',
          icon: 'email',
-         onPress: () => navigation.navigate('Signup'),
+         onPress: () => navigation.navigate(SCREENS_NAME.SIGNUP),
       },
    ]
 

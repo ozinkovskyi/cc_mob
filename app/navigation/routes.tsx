@@ -7,7 +7,8 @@ import theme from '../../theme'
 import { SCREENS_NAME } from '../../constants'
 import Conversation from '../screens/Conversation/Conversation'
 import CreateConversation from '../screens/CreateConversation/CreateConversation'
-import CancelButton from '../components/Header/CancelButton/CancelButton'
+import NameSearch from '../screens/NameSearch/NameSearch'
+import BackButton from '../components/Header/BackButton/BackButton'
 
 export const routes: IRoute[] = [
    {
@@ -79,7 +80,25 @@ export const routes: IRoute[] = [
             fontWeight: 'bold',
          },
          headerShadowVisible: false,
-         headerLeft: () => <CancelButton />,
+         headerLeft: () => <BackButton label={'Cancel'} />,
+      },
+   },
+   {
+      name: SCREENS_NAME.CREATE_CONVERSATION_BY_NAME_SEARCH,
+      component: NameSearch,
+      options: {
+         presentation: 'modal',
+
+         title: 'Name Search',
+         headerStyle: {
+            backgroundColor: theme.colors.surface,
+         },
+         headerTintColor: theme.colors.text,
+         headerTitleStyle: {
+            fontWeight: 'bold',
+         },
+         headerShadowVisible: false,
+         headerLeft: () => <BackButton label={'Back'} />,
       },
    },
 ]

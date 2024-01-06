@@ -8,13 +8,13 @@ export const CancelButtonText = styled(Text)`
    ${theme.typography.body5};
    ${theme.fonts.semiBold};
 `
-const CancelButton = () => {
-   const navigation = useNavigation();
+const BackButton = ({ label }) => {
+   const navigation = useNavigation()
    return (
       <TouchableOpacity onPress={() => navigation.goBack()}>
-         <CancelButtonText>Cancel</CancelButtonText>
+         <CancelButtonText>{label}</CancelButtonText>
       </TouchableOpacity>
    )
 }
 
-export default CancelButton
+export default BackButton
