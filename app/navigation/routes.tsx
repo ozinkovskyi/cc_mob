@@ -6,9 +6,7 @@ import Signup from '../screens/Signup/Signup'
 import theme from '../../theme'
 import { SCREENS_NAME } from '../../constants'
 import Conversation from '../screens/Conversation/Conversation'
-import CreateConversation from '../screens/CreateConversation/CreateConversation'
-import NameSearch from '../screens/NameSearch/NameSearch'
-import BackButton from '../components/Header/BackButton/BackButton'
+import CreateConversationNavigator from './CreateConversationNavigator/CreateConversationNavigator'
 
 export const routes: IRoute[] = [
    {
@@ -67,39 +65,9 @@ export const routes: IRoute[] = [
       },
    },
    {
-      name: SCREENS_NAME.CREATE_CONVERSATION,
-      component: CreateConversation,
-      options: {
-         presentation: 'modal',
-         title: 'New Chat',
-         headerStyle: {
-            backgroundColor: theme.colors.surface,
-         },
-         headerTintColor: theme.colors.text,
-         headerTitleStyle: {
-            fontWeight: 'bold',
-         },
-         headerShadowVisible: false,
-         headerLeft: () => <BackButton label={'Cancel'} />,
-      },
-   },
-   {
-      name: SCREENS_NAME.CREATE_CONVERSATION_BY_NAME_SEARCH,
-      component: NameSearch,
-      options: {
-         presentation: 'modal',
-
-         title: 'Name Search',
-         headerStyle: {
-            backgroundColor: theme.colors.surface,
-         },
-         headerTintColor: theme.colors.text,
-         headerTitleStyle: {
-            fontWeight: 'bold',
-         },
-         headerShadowVisible: false,
-         headerLeft: () => <BackButton label={'Back'} />,
-      },
+      name: SCREENS_NAME.CREATE_CONVERSATION_NAVIGATOR,
+      component: CreateConversationNavigator,
+      options: { headerShown: false, presentation: 'modal' },
    },
 ]
 

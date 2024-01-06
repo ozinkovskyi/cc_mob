@@ -12,8 +12,10 @@ const CreateButton = () => {
          icon="chat-plus-outline"
          size={24}
          iconColor={theme.colors.text}
-         // @ts-ignore
-         onPress={() => navigation.navigate(SCREENS_NAME.CREATE_CONVERSATION)}
+         onPress={() =>
+            // @ts-ignore
+            navigation.navigate(SCREENS_NAME.CREATE_CONVERSATION_NAVIGATOR)
+         }
       />
    )
 }
