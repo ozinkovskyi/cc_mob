@@ -71,7 +71,7 @@ const CreateConversation = () => {
                   console.log('test<<<')
                   navigation.navigate(
                      // @ts-ignore
-                     SCREENS_NAME.CREATE_CONVERSATION_BY_NAME_SEARCH
+                     SCREENS_NAME.CREATE_CONVERSATION.STEP_2.BY_NAME
                   )
                }
                }
