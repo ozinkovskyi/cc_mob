@@ -14,7 +14,7 @@ const CreateButton = () => {
          iconColor={theme.colors.text}
          onPress={() =>
             // @ts-ignore
-            navigation.navigate(SCREENS_NAME.CREATE_CONVERSATION_NAVIGATOR)
+            navigation.navigate(SCREENS_NAME.CREATE_CONVERSATION)
          }
       />
    )

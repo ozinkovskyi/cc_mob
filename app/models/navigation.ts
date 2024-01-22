@@ -14,9 +14,16 @@ export interface ITab {
 }
 
 export type RootStackParamList = {
-   Home: undefined
-   Main: undefined
-   Login: undefined
-   Signup: undefined
-   Conversation: { conversationId: string }
+   HOME: undefined
+   MAIN: undefined
+   LOGIN: undefined
+   SIGNUP: undefined
+   CHATS: undefined
+   SETTINGS: undefined
+   FAVOURITES: undefined
+   CONVERSATION: { conversationId: string }
+   CREATE_CONVERSATION: undefined
+   CREATE_CONVERSATION_STEP_2_BY_NAME: undefined
+   CREATE_CONVERSATION_STEP_2_BY_DESCRIPTION: undefined
+   CREATE_CONVERSATION_STEP_3: undefined
 }

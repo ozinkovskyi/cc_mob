@@ -60,6 +60,11 @@ const typography = {
       fontSize: 22,
       color: colors.text,
    },
+   headline3: {
+      fontFamily: 'Manrope-Bold',
+      fontSize: 20,
+      color: colors.text,
+   },
    body1: {
       fontFamily: 'Manrope-Regular',
       fontSize: 17,

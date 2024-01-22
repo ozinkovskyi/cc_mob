@@ -65,7 +65,7 @@ export const routes: IRoute[] = [
       },
    },
    {
-      name: SCREENS_NAME.CREATE_CONVERSATION_NAVIGATOR,
+      name: SCREENS_NAME.CREATE_CONVERSATION,
       component: CreateConversationNavigator,
       options: { headerShown: false, presentation: 'modal' },
    },

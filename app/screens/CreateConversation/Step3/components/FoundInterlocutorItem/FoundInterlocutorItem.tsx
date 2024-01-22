@@ -54,7 +54,9 @@ const FoundInterlocutorItem = ({ id, name, description }) => {
          navigation.goBack()
          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
          // @ts-expect-error
-         navigation.navigate(SCREENS_NAME.CONVERSATION, { conversationId: res.id, })
+         navigation.navigate(SCREENS_NAME.CONVERSATION, {
+            conversationId: res.id,
+         })
       } catch (error) {
          console.error('Error adding conversation:', error)
       }

@@ -9,7 +9,7 @@ import Step3 from '../../screens/CreateConversation/Step3/Step3'
 
 export const routes: IRoute[] = [
    {
-      name: SCREENS_NAME.CREATE_CONVERSATION.STEP_1,
+      name: SCREENS_NAME.CREATE_CONVERSATION_STEP_1,
       component: Step1,
       options: {
          title: 'New Chat',
@@ -25,7 +25,7 @@ export const routes: IRoute[] = [
       },
    },
    {
-      name: SCREENS_NAME.CREATE_CONVERSATION.STEP_2.BY_NAME,
+      name: SCREENS_NAME.CREATE_CONVERSATION_STEP_2_BY_NAME,
       component: NameSearch,
       options: {
          title: 'Name Search',
@@ -39,12 +39,12 @@ export const routes: IRoute[] = [
          headerShadowVisible: false,
          headerLeft: () => <BackButton label={'Back'} />,
          headerRight: () => (
-            <NextButton moveTo={SCREENS_NAME.CREATE_CONVERSATION.STEP_3} />
+            <NextButton moveTo={SCREENS_NAME.CREATE_CONVERSATION_STEP_3} />
          ),
       },
    },
    {
-      name: SCREENS_NAME.CREATE_CONVERSATION.STEP_3,
+      name: SCREENS_NAME.CREATE_CONVERSATION_STEP_3,
       component: Step3,
       options: {
          title: 'Found Results',
