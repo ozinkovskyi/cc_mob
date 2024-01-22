@@ -9,7 +9,7 @@ import { RootStackParamList } from '../../models/navigation'
 import Message from '../../components/Message/Message'
 import ConversationInput from '../../components/ConversationInput/ConversationInput'
 
-type ConversationScreenRouteProp = RouteProp<RootStackParamList, 'Conversation'>
+type ConversationScreenRouteProp = RouteProp<RootStackParamList, 'CONVERSATION'>
 
 const KeyboardAvoidingContainer = styled(KeyboardAvoidingView)`
    flex: 1;

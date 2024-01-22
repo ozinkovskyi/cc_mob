@@ -48,11 +48,11 @@ const tabScreens: ITab[] = [
       name: SCREENS_NAME.SETTINGS,
       component: Settings,
       options: {
-         title: 'Settings',
+         title: '',
          headerStyle: {
-            backgroundColor: theme.colors.surface,
+            backgroundColor: theme.colors.background,
          },
-         headerTintColor: theme.colors.text,
+         headerTintColor: theme.colors.background,
          headerTitleStyle: {
             fontWeight: 'bold',
          },

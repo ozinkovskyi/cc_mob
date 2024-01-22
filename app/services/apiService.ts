@@ -38,7 +38,7 @@ api.interceptors.response.use(
             await checkAuth().then(res => setAccessToken(res.data.accessToken))
             return api.request(originalRequest)
          } catch (e) {
-            console.log(e)
+            console.error(e)
          }
       }
       return Promise.reject(error)

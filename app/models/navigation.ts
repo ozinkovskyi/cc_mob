@@ -23,6 +23,7 @@ export type RootStackParamList = {
    FAVOURITES: undefined
    CONVERSATION: { conversationId: string }
    CREATE_CONVERSATION: undefined
+   CREATE_CONVERSATION_STEP_1: undefined
    CREATE_CONVERSATION_STEP_2_BY_NAME: undefined
    CREATE_CONVERSATION_STEP_2_BY_DESCRIPTION: undefined
    CREATE_CONVERSATION_STEP_3: undefined

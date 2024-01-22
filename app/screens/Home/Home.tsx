@@ -8,6 +8,7 @@ import { useAppSelector } from '../../hooks'
 import { selectIsAuth } from '../../store/slices/userSlice'
 import Main from '../Main/Main'
 import HomeButtons from './components/HomeButtons/HomeButtons'
+import AnimatedHomeBtn from './components/AnimatedHomeBtn/AnimatedHomeBtn'
 
 const HomeContainer = styled(View)`
    padding: 40px 20px 48px 20px;
@@ -29,11 +30,18 @@ const Logo = styled(Image)`
    object-fit: contain;
 `
 
+export const HomeTitleContainer = styled(View)`
+   flex: 1;
+   align-items: center;
+   justify-content: flex-end;
+   padding: 0 0 116px 0;
+`
 export const HomeTitle = styled(Text)`
    width: 100%;
    ${theme.typography.headline3};
    ${theme.fonts.semiBold};
    color: ${theme.colors.textSecondary};
+   margin: 0 0 16px 0;
 `
 export const HomeSubtitle = styled(Text)`
    ${theme.fonts.bold};
@@ -50,7 +58,10 @@ const Home = () => {
    return (
       <HomeContainer>
          <Logo source={logo} />
-         <HomeTitle> The AI chathub for engagement with</HomeTitle>
+         <HomeTitleContainer>
+            <HomeTitle> The AI chathub for engagement with</HomeTitle>
+            <AnimatedHomeBtn />
+         </HomeTitleContainer>
          <HomeContentContainer>
             <HomeSubtitle>
                Create account or log in with options below

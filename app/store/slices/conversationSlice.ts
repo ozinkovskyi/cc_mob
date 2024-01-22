@@ -86,7 +86,6 @@ export const addConversation = createAsyncThunk(
    async (interlocutor: IInterlocutorOption, { rejectWithValue }) => {
       try {
          const response = await createConversation(interlocutor)
-         console.log(response, 'response<<<')
          return response.data
       } catch (e: any) {
          if (e.status === 400) {
