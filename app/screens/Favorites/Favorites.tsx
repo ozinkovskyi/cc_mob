@@ -10,16 +10,15 @@ const FavoritesContainer = styled(View)`
 `
 
 const FavoritesText = styled(Text)`
-    ${theme.typography.body1};
-    ${theme.fonts.bold};
+   ${theme.typography.body1};
+   ${theme.fonts.bold};
 `
 const Favorites = () => {
    return (
-      <FavoritesContainer >
+      <FavoritesContainer>
          <FavoritesText>Favorites</FavoritesText>
       </FavoritesContainer>
    )
 }
 
-
-export default Favorites;
+export default Favorites

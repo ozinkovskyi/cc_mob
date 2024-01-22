@@ -28,9 +28,9 @@ const Dot = ({ animation }) => {
 }
 
 const TypingIndicator = () => {
-   const dot1 = useRef(new Animated.Value(0)).current;
-   const dot2 = useRef(new Animated.Value(0)).current;
-   const dot3 = useRef(new Animated.Value(0)).current;
+   const dot1 = useRef(new Animated.Value(0)).current
+   const dot2 = useRef(new Animated.Value(0)).current
+   const dot3 = useRef(new Animated.Value(0)).current
 
    const startBouncing = (dot, delay) => {
       Animated.loop(
@@ -46,15 +46,15 @@ const TypingIndicator = () => {
                duration: 300,
                useNativeDriver: true,
             }),
-         ]),
-      ).start();
-   };
+         ])
+      ).start()
+   }
 
    useEffect(() => {
-      startBouncing(dot1, 0);
-      startBouncing(dot2, 300);
-      startBouncing(dot3, 600);
-   }, []);
+      startBouncing(dot1, 0)
+      startBouncing(dot2, 300)
+      startBouncing(dot3, 600)
+   }, [])
 
    return (
       <View style={{ flexDirection: 'row' }}>
@@ -62,7 +62,7 @@ const TypingIndicator = () => {
          <Dot animation={dot2} />
          <Dot animation={dot3} />
       </View>
-   );
-};
+   )
+}
 
-export default TypingIndicator;
+export default TypingIndicator

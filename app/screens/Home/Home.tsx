@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Image, Text, View } from 'react-native'
 import styled from 'styled-components/native'
 import theme from '../../../theme'
-import logo from '../../../assets/img/logo.png'
+import logo from '../../assets/img/logo.png'
 import Button from '../../components/common/Button'
 import PrivacyPolicy from '../../components/PrivacyPolicy/PrivacyPolicy'
 import { useAppSelector } from '../../hooks'
@@ -62,8 +62,8 @@ const Home = ({ navigation }) => {
       },
    ]
 
-   if (isAuth){
-      return <Main/>
+   if (isAuth) {
+      return <Main />
    }
 
    return (

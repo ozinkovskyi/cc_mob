@@ -19,14 +19,14 @@ const ConversationInputContainer = styled(View)`
 `
 
 const Input = styled(TextInput)`
-    flex: 1;
-    min-height: 44px; 
-    max-height: 180px;
-`;
+   flex: 1;
+   min-height: 44px;
+   max-height: 180px;
+`
 
 const ConversationInput = ({ onSend, conversationId }) => {
    const [messageContent, setMessageContent] = useState('')
-const dispatch = useAppDispatch()
+   const dispatch = useAppDispatch()
    const handleSend = () => {
       if (messageContent.trim()) {
          onSend(messageContent.trim())
@@ -46,9 +46,9 @@ const dispatch = useAppDispatch()
                   })
                )
             })
-            
+
             .then(() => dispatch(fetchConversations()))
-            .catch((error) => {
+            .catch(error => {
                console.error('Error occurred:', error)
             })
       }
@@ -66,7 +66,11 @@ const dispatch = useAppDispatch()
             scrollEnabled
             autoFocus
          />
-         <IconButton icon="send" onPress={handleMessageSubmit} iconColor={theme.colors.text} />
+         <IconButton
+            icon="send"
+            onPress={handleMessageSubmit}
+            iconColor={theme.colors.text}
+         />
       </ConversationInputContainer>
    )
 }

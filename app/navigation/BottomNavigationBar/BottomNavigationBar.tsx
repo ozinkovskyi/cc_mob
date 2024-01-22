@@ -41,9 +41,7 @@ const tabScreens: ITab[] = [
          headerTitleStyle: {
             fontWeight: 'bold',
          },
-         headerRight: () => (
-          <CreateButton/>
-         ),
+         headerRight: () => <CreateButton />,
       },
    },
    {
@@ -60,25 +58,25 @@ const tabScreens: ITab[] = [
          },
       },
    },
-];
+]
 
 const getTabBarIcon = (route, focused) => {
-   let iconName;
+   let iconName
    switch (route.name) {
       case SCREENS_NAME.FAVOURITES:
-         iconName = focused ? 'heart' : 'heart-outline';
-         break;
+         iconName = focused ? 'heart' : 'heart-outline'
+         break
       case SCREENS_NAME.CHATS:
-         iconName = focused ? 'message' : 'message-outline';
-         break;
+         iconName = focused ? 'message' : 'message-outline'
+         break
       case SCREENS_NAME.SETTINGS:
-         iconName = 'cog';
-         break;
+         iconName = 'cog'
+         break
       default:
-         iconName = '';
+         iconName = ''
    }
-   return iconName;
-};
+   return iconName
+}
 
 const screenOptions = ({ route }) => ({
    tabBarIcon: ({ focused, color, size }) => (
@@ -102,15 +100,15 @@ const screenOptions = ({ route }) => ({
 })
 
 const BlurWrapper = styled(BlurView)`
-    flex: 1;
-`;
+   flex: 1;
+`
 
 const BottomNavigationBar = () => {
    return (
       <BlurWrapper intensity={120} tint={'light'}>
          <Tab.Navigator
             screenOptions={screenOptions}
-            initialRouteName={SCREENS_NAME.SETTINGS}
+            initialRouteName={SCREENS_NAME.CHATS}
          >
             {tabScreens.map(({ name, component, options }) => (
                <Tab.Screen
@@ -123,6 +121,6 @@ const BottomNavigationBar = () => {
          </Tab.Navigator>
       </BlurWrapper>
    )
-};
+}
 
-export default BottomNavigationBar;
+export default BottomNavigationBar

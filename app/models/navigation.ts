@@ -13,11 +13,10 @@ export interface ITab {
    options?: any
 }
 
-
 export type RootStackParamList = {
-   Home: undefined;
-   Main: undefined;
-   Login: undefined;
-   Signup: undefined;
-   Conversation: { conversationId: string };
-};
+   Home: undefined
+   Main: undefined
+   Login: undefined
+   Signup: undefined
+   Conversation: { conversationId: string }
+}

@@ -21,8 +21,7 @@ const MessageText = styled(Text)`
    color: ${theme.colors.text};
 `
 
-const DateWrapper = styled(View)`
-`
+const DateWrapper = styled(View)``
 const DateText = styled(Text)`
    color: ${theme.colors.textSecondary};
    font-size: 12px;
@@ -41,7 +40,7 @@ const Message = ({
    return (
       <MessageContainer role={role} shiftDate={true}>
          <MessageText>{text}</MessageText>
-            <DateText>{formattedDate(date)}</DateText>
+         <DateText>{formattedDate(date)}</DateText>
       </MessageContainer>
    )
 }

@@ -55,7 +55,7 @@ export const getIsSearchBar = createSelector(
 )
 export const selectSearchText = createSelector(
    (state: IGlobalState) => state,
-   (state) => state.search.messageSearchText
+   state => state.search.messageSearchText
 )
 
 export const getConversationSearchText = createSelector(

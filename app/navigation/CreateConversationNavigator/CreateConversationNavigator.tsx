@@ -8,7 +8,8 @@ const Stack = createNativeStackNavigator()
 const CreateConversationNavigator = () => {
    return (
       <Stack.Navigator
-         initialRouteName={SCREENS_NAME.CREATE_CONVERSATION.STEP_1}>
+         initialRouteName={SCREENS_NAME.CREATE_CONVERSATION.STEP_1}
+      >
          {routes.map(route => (
             <Stack.Screen
                key={route.name}
@@ -18,7 +19,7 @@ const CreateConversationNavigator = () => {
             />
          ))}
       </Stack.Navigator>
-   );
-};
+   )
+}
 
-export default CreateConversationNavigator;
+export default CreateConversationNavigator

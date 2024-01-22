@@ -7,7 +7,7 @@ import {
 } from 'react-native'
 import styled from 'styled-components/native'
 import theme from '../../../theme'
-import logo from '../../../assets/img/logo.png'
+import logo from '../../assets/img/logo.png'
 
 const StyledContainer = styled(SafeAreaView)`
    flex: 1;

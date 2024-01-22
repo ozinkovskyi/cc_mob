@@ -54,7 +54,7 @@ const ConversationListItem = ({
 
    const handlePress = () => {
       // @ts-ignore
-      navigation.navigate(SCREENS_NAME.CONVERSATION,{ conversationId: id })
+      navigation.navigate(SCREENS_NAME.CONVERSATION, { conversationId: id })
    }
 
    return (
@@ -72,7 +72,7 @@ const ConversationListItem = ({
             <ConversationListItemContent>
                <LastMessageContainer>
                   <MessageTitleText>{name}</MessageTitleText>
-                  <DateText>{formattedDate(date)}</DateText>
+                  <DateText>{date ? formattedDate(date) : ''}</DateText>
                </LastMessageContainer>
                <LastMessageText numberOfLines={2}>
                   {lastMsgText}

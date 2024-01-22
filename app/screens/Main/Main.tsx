@@ -10,7 +10,7 @@ const Main = () => {
    useEffect(() => {
       dispatch(fetchProfile())
       dispatch(fetchConversations())
-   }, [])
+   }, [dispatch])
 
    return <BottomNavigationBar />
 }

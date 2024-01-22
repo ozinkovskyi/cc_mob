@@ -5,7 +5,7 @@ const colors = {
    primary: '#FFFFFF',
    secondary: '#A8A8A8',
    error: '#DF2B26',
-   accent: '#63455D',
+   accent: '#4C5578',
    background: '#121212',
    surface: '#222222',
    surfaceSecondary: '#302F2F',
@@ -31,7 +31,6 @@ const fonts = {
       fontFamily: 'Manrope-Regular',
       color: colors.text,
       fontWeight: 400,
-
    },
    medium: {
       fontFamily: 'Manrope-Medium',
@@ -87,7 +86,6 @@ const typography = {
       color: colors.text,
    },
 }
-
 
 const theme = {
    ...DefaultTheme,

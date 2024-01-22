@@ -37,19 +37,18 @@ const LoginFormContainer = styled(View)`
 `
 
 const ForgotPassContainer = styled(Text)`
-    margin: 6px 0 6px 16px;
+   margin: 6px 0 6px 16px;
    ${theme.typography.body3};
    ${theme.fonts.bold};
 `
 
 const BtnWrapper = styled(View)`
-    width: 100%;
-    margin: 0 0 3% 0;
-    
+   width: 100%;
+   margin: 0 0 3% 0;
 `
 const Signup = ({ navigation }) => {
    const [showPassword, setShowPassword] = useState<boolean>(false)
-   const focusRef = useRef(null);
+   const focusRef = useRef(null)
    const loading = useAppSelector(selectLoading)
    const dispatch = useAppDispatch()
 
@@ -83,9 +82,9 @@ const Signup = ({ navigation }) => {
 
    useEffect(() => {
       if (focusRef.current) {
-         focusRef.current.focus();
+         focusRef.current.focus()
       }
-   }, []);
+   }, [])
 
    return (
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -141,12 +140,12 @@ const Signup = ({ navigation }) => {
                {errors.password && (
                   <ErrorFormText>{errors.password.message}</ErrorFormText>
                )}
-               <ForgotPassContainer>
-                  Forgot your password?
-               </ForgotPassContainer>
+               <ForgotPassContainer>Forgot your password?</ForgotPassContainer>
                <Link>
                   How to Be {'>'} Closer?{'  '}
-                  <LinkText onPress={() => navigation.navigate(SCREENS_NAME.SIGNUP)}>
+                  <LinkText
+                     onPress={() => navigation.navigate(SCREENS_NAME.SIGNUP)}
+                  >
                      Create an account
                   </LinkText>
                </Link>
@@ -162,6 +161,5 @@ const Signup = ({ navigation }) => {
       </TouchableWithoutFeedback>
    )
 }
-
 
 export default Signup

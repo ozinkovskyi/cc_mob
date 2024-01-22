@@ -18,8 +18,6 @@ export const registration = async (
    }
 }
 
-
-
 export const login = async (
    email: string,
    password: string
@@ -43,8 +41,6 @@ export const logout = async (): Promise<void> => {
       return Promise.reject(e)
    }
 }
-
-
 
 export const sendReport = async (description: string, title: string) => {
    try {

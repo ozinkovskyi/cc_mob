@@ -1,7 +1,8 @@
 import React from 'react'
-import theme from '../../../theme'
-import { Text, View } from 'react-native'
+import theme from '../../../../theme'
+import { View } from 'react-native'
 import styled from 'styled-components/native'
+import FoundInterlocutorsList from './components/FoundInterlocutorsList/FoundInterlocutorsList'
 
 const CreateConversationListContainer = styled(View)`
    flex: 1;
@@ -9,17 +10,13 @@ const CreateConversationListContainer = styled(View)`
    align-items: center;
    justify-content: space-around;
 `
-const CreateConversationTitle = styled(Text)`
-   ${theme.fonts.bold};
-   text-align: center;
-   margin: 0 0 24px 0;
-`
-const CreateConversationList = () => {
+
+const Step3 = () => {
    return (
       <CreateConversationListContainer>
-         <CreateConversationTitle>TEST</CreateConversationTitle>
+         <FoundInterlocutorsList />
       </CreateConversationListContainer>
    )
 }
 
-export default CreateConversationList
+export default Step3

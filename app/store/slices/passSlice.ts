@@ -40,9 +40,9 @@ const passSlice = createSlice({
    name: 'password',
    initialState,
    reducers: {},
-   extraReducers: (builder) => {
+   extraReducers: builder => {
       builder
-         .addCase(checkPassword.pending, (state) => {
+         .addCase(checkPassword.pending, state => {
             state.isMatched = false
             state.loading = true
             state.error = null
@@ -57,7 +57,7 @@ const passSlice = createSlice({
             state.isMatched = false
             state.error = action.payload
          })
-         .addCase(changePassword.pending, (state) => {
+         .addCase(changePassword.pending, state => {
             state.loading = true
             state.error = null
          })

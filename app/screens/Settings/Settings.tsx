@@ -10,16 +10,15 @@ const SettingsContainer = styled(View)`
 `
 
 const SettingsText = styled(Text)`
-    ${theme.typography.body1};
-    ${theme.fonts.bold};
+   ${theme.typography.body1};
+   ${theme.fonts.bold};
 `
 const Settings = () => {
    return (
-      <SettingsContainer >
+      <SettingsContainer>
          <SettingsText>Settings</SettingsText>
       </SettingsContainer>
    )
 }
 
-
-export default Settings;
+export default Settings

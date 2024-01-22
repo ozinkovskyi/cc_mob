@@ -86,6 +86,7 @@ export const addConversation = createAsyncThunk(
    async (interlocutor: IInterlocutorOption, { rejectWithValue }) => {
       try {
          const response = await createConversation(interlocutor)
+         console.log(response, 'response<<<')
          return response.data
       } catch (e: any) {
          if (e.status === 400) {
@@ -135,9 +136,9 @@ const conversationSlice = createSlice({
          state.prevConversationId = action.payload
       },
    },
-   extraReducers: (builder) => {
+   extraReducers: builder => {
       builder
-         .addCase(fetchConversations.pending, (state) => {
+         .addCase(fetchConversations.pending, state => {
             state.fetchStatus = LOADING
          })
          .addCase(
@@ -155,7 +156,7 @@ const conversationSlice = createSlice({
             }
          )
 
-         .addCase(addConversation.pending, (state) => {
+         .addCase(addConversation.pending, state => {
             state.addStatus = LOADING
          })
          .addCase(
@@ -172,7 +173,7 @@ const conversationSlice = createSlice({
                state.error = action.payload
             }
          )
-         .addCase(getConversationsOptions.pending, (state) => {
+         .addCase(getConversationsOptions.pending, state => {
             state.addStatus = LOADING
          })
          .addCase(
@@ -190,7 +191,7 @@ const conversationSlice = createSlice({
                state.options = []
             }
          )
-         .addCase(removeConversation.pending, (state) => {
+         .addCase(removeConversation.pending, state => {
             state.deleteStatus = LOADING
          })
          .addCase(
@@ -198,7 +199,7 @@ const conversationSlice = createSlice({
             (state, action: PayloadAction<any>) => {
                state.deleteStatus = SUCCEEDED
                const index = state.list.findIndex(
-                  (item) => item.id === action.payload
+                  item => item.id === action.payload
                )
                if (index !== -1) {
                   state.list.splice(index, 1)
@@ -226,6 +227,11 @@ export const {
 export const getConversationsList = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.conversation.list
+)
+
+export const getOptionsList = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.conversation.options
 )
 export const selectedConversation = createSelector(
    (state: IGlobalState) => state,

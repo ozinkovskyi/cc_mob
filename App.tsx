@@ -13,10 +13,10 @@ import Splash from './app/screens/Splash/Splash'
 export default function App() {
    const [isLoading, setIsLoading] = useState<boolean>(true)
    const [fontsLoaded] = useFonts({
-      'Manrope-Regular': require('./assets/fonts/Manrope-Regular.ttf'),
-      'Manrope-Medium': require('./assets/fonts/Manrope-Medium.ttf'),
-      'Manrope-SemiBold': require('./assets/fonts/Manrope-SemiBold.ttf'),
-      'Manrope-Bold': require('./assets/fonts/Manrope-Bold.ttf'),
+      'Manrope-Regular': require('./app/assets/fonts/Manrope-Regular.ttf'),
+      'Manrope-Medium': require('./app/assets/fonts/Manrope-Medium.ttf'),
+      'Manrope-SemiBold': require('./app/assets/fonts/Manrope-SemiBold.ttf'),
+      'Manrope-Bold': require('./app/assets/fonts/Manrope-Bold.ttf'),
    })
 
    useEffect(() => {

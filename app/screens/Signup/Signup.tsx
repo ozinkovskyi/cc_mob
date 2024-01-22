@@ -38,21 +38,20 @@ const SignupFormContainer = styled(View)`
 `
 
 const HintContainer = styled(Text)`
-    margin: 6px 0 6px 16px;
+   margin: 6px 0 6px 16px;
    ${theme.typography.body2};
    ${theme.fonts.bold};
    color: ${theme.colors.textSecondary};
 `
 
 const BtnWrapper = styled(View)`
-    width: 100%;
-    margin: 0 0 3% 0;
-    
+   width: 100%;
+   margin: 0 0 3% 0;
 `
 const Signup = ({ navigation }) => {
    const dispatch = useAppDispatch()
    const [showPassword, setShowPassword] = useState<boolean>(false)
-   const focusRef = useRef(null);
+   const focusRef = useRef(null)
    const loading = useAppSelector(selectLoading)
 
    const validationSchema = Yup.object().shape({
@@ -84,84 +83,87 @@ const Signup = ({ navigation }) => {
 
    useEffect(() => {
       if (focusRef.current) {
-         focusRef.current.focus();
+         focusRef.current.focus()
       }
-   }, []);
-
+   }, [])
 
    return (
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-      <SignupContainer>
-         <SignupFormContainer>
-            <Controller
-               name="email"
-               control={control}
-               defaultValue=""
-               render={({ field: { onChange, onBlur, value } }) => (
-                  <FormInput
-                     mode={'outlined'}
-                     label="Email"
-                     value={value}
-                     onBlur={onBlur}
-                     onChangeText={onChange}
-                     autoCapitalize="none"
-                     error={!!errors.email}
-                     activeOutlineColor={theme.colors.accent}
-                     textColor={theme.colors.text}
-                     outlineColor={'transparent'}
-                     ref={focusRef}
-                  />
+         <SignupContainer>
+            <SignupFormContainer>
+               <Controller
+                  name="email"
+                  control={control}
+                  defaultValue=""
+                  render={({ field: { onChange, onBlur, value } }) => (
+                     <FormInput
+                        mode={'outlined'}
+                        label="Email"
+                        value={value}
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        autoCapitalize="none"
+                        error={!!errors.email}
+                        activeOutlineColor={theme.colors.accent}
+                        textColor={theme.colors.text}
+                        outlineColor={'transparent'}
+                        ref={focusRef}
+                     />
+                  )}
+               />
+               {errors.email && (
+                  <ErrorFormText>{errors.email.message}</ErrorFormText>
                )}
-            />
-            {errors.email && (
-               <ErrorFormText>{errors.email.message}</ErrorFormText>
-            )}
-            <Controller
-               name="password"
-               control={control}
-               defaultValue=""
-               render={({ field: { onChange, onBlur, value } }) => (
-                  <FormInput
-                     mode={'outlined'}
-                     label="Password"
-                     value={value}
-                     onBlur={onBlur}
-                     onChangeText={onChange}
-                     secureTextEntry={!showPassword}
-                     error={!!errors.password}
-                     activeOutlineColor={theme.colors.accent}
-                     outlineColor={'transparent'}
-                     right={
-                        <FormInput.Icon
-                           icon={showPassword ? 'eye-off' : 'eye'}
-                           onPress={() => setShowPassword(!showPassword)}
-                        />
-                     }
-                  />
+               <Controller
+                  name="password"
+                  control={control}
+                  defaultValue=""
+                  render={({ field: { onChange, onBlur, value } }) => (
+                     <FormInput
+                        mode={'outlined'}
+                        label="Password"
+                        value={value}
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        secureTextEntry={!showPassword}
+                        error={!!errors.password}
+                        activeOutlineColor={theme.colors.accent}
+                        outlineColor={'transparent'}
+                        right={
+                           <FormInput.Icon
+                              icon={showPassword ? 'eye-off' : 'eye'}
+                              onPress={() => setShowPassword(!showPassword)}
+                           />
+                        }
+                     />
+                  )}
+               />
+               {errors.password && (
+                  <ErrorFormText>{errors.password.message}</ErrorFormText>
                )}
-            />
-            {errors.password && (
-               <ErrorFormText>{errors.password.message}</ErrorFormText>
-            )}
-            <HintContainer>
-               Password must contain at least 8 characters
-            </HintContainer>
-            <Link>
-               Already have an account?{' '}
-               <LinkText onPress={() => navigation.navigate(SCREENS_NAME.LOGIN)}>
-                  Login
-               </LinkText>
-            </Link>
-            <PrivacyPolicy />
-         </SignupFormContainer>
-         <BtnWrapper>
-         <Button onPress={handleSubmit(onSubmit)} title={'Continue'} loading={loading}/>
-         </BtnWrapper>
-      </SignupContainer>
+               <HintContainer>
+                  Password must contain at least 8 characters
+               </HintContainer>
+               <Link>
+                  Already have an account?{' '}
+                  <LinkText
+                     onPress={() => navigation.navigate(SCREENS_NAME.LOGIN)}
+                  >
+                     Login
+                  </LinkText>
+               </Link>
+               <PrivacyPolicy />
+            </SignupFormContainer>
+            <BtnWrapper>
+               <Button
+                  onPress={handleSubmit(onSubmit)}
+                  title={'Continue'}
+                  loading={loading}
+               />
+            </BtnWrapper>
+         </SignupContainer>
       </TouchableWithoutFeedback>
-         
    )
 }
-
 
 export default Signup

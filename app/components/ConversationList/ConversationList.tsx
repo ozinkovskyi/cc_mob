@@ -9,7 +9,6 @@ import ScrollView = Animated.ScrollView
 
 export const ConversationListContainer = styled(ScrollView)``
 
-
 const ConversationsList = () => {
    const list = useAppSelector(getConversationsList)
 
@@ -18,7 +17,6 @@ const ConversationsList = () => {
          {list.map((conversation: IConversation) => (
             <ConversationListItem key={conversation.id} {...conversation} />
          ))}
-
       </ConversationListContainer>
    )
 }

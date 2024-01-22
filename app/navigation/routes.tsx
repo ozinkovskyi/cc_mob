@@ -70,4 +70,3 @@ export const routes: IRoute[] = [
       options: { headerShown: false, presentation: 'modal' },
    },
 ]
-

@@ -38,9 +38,9 @@ const profileSlice = createSlice({
    name: 'profile',
    initialState,
    reducers: {},
-   extraReducers: (builder) => {
+   extraReducers: builder => {
       builder
-         .addCase(fetchProfile.pending, (state) => {
+         .addCase(fetchProfile.pending, state => {
             state.loading = true
             state.error = null
          })
@@ -54,7 +54,7 @@ const profileSlice = createSlice({
             state.loading = false
             state.error = action.error.message || 'Failed to fetch profile'
          })
-         .addCase(updateProfile.pending, (state) => {
+         .addCase(updateProfile.pending, state => {
             state.loading = true
             state.error = null
          })

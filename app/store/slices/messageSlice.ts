@@ -86,9 +86,9 @@ const messageSlice = createSlice({
          state.loading = action.payload
       },
    },
-   extraReducers: (builder) => {
+   extraReducers: builder => {
       builder
-         .addCase(fetchMessages.pending, (state) => {
+         .addCase(fetchMessages.pending, state => {
             state.loading = true
             state.error = null
          })
@@ -107,7 +107,7 @@ const messageSlice = createSlice({
                state.error = action.payload
             }
          )
-         .addCase(addMessage.pending, (state) => {
+         .addCase(addMessage.pending, state => {
             state.loading = true
             state.error = null
          })
@@ -123,7 +123,7 @@ const messageSlice = createSlice({
             state.loading = false
             state.error = action.payload
          })
-         .addCase(removeMessage.pending, (state) => {
+         .addCase(removeMessage.pending, state => {
             state.loading = true
             state.error = null
          })
@@ -133,7 +133,7 @@ const messageSlice = createSlice({
                state.loading = false
                state.error = null
                state.messages = state.messages.filter(
-                  (message) => message.id !== action.payload.messageId
+                  message => message.id !== action.payload.messageId
                )
             }
          )
@@ -144,7 +144,7 @@ const messageSlice = createSlice({
                state.error = action.payload
             }
          )
-         .addCase(getInterlocutorResponse.pending, (state) => {
+         .addCase(getInterlocutorResponse.pending, state => {
             state.interlocutorLoading = true
             state.error = null
          })

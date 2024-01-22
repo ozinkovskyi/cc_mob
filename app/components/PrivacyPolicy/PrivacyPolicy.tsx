@@ -12,15 +12,14 @@ export const PrivacyPolicyText = styled(Text)`
 
 export const LinkText = styled(Text)`
    color: ${theme.colors.text};
-    ${theme.fonts.bold};
+   ${theme.fonts.bold};
 `
 export const PrivacyPolicyContainer = styled(View)`
-    margin: 12px 0 0 0 ;
-    padding: 0 16px;
+   margin: 12px 0 0 0;
+   padding: 0 16px;
 `
 
 const PrivacyPolicy = () => {
-
    const openURL = url => {
       Linking.canOpenURL(url).then(supported => {
          if (supported) {

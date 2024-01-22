@@ -22,12 +22,14 @@ const Btn = styled(ParerButton).attrs({
 `
 
 export const SignButtonText = styled(Text)`
-    ${theme.typography.body1};
-    ${theme.fonts.bold};
+   ${theme.typography.body1};
+   ${theme.fonts.bold};
 `
-const Button = ({ onPress, title, icon = '' , loading = false}) => (
+const Button = ({ onPress, title, icon = '', loading = false }) => (
    <BtnWrapper intensity={80}>
-      <Btn onPress={onPress} icon={icon} loading={loading}><SignButtonText>{title}</SignButtonText></Btn>
+      <Btn onPress={onPress} icon={icon} loading={loading}>
+         <SignButtonText>{title}</SignButtonText>
+      </Btn>
    </BtnWrapper>
 )
 
