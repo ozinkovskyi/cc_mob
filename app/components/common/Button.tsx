@@ -14,7 +14,7 @@ const BtnWrapper = styled(BlurView)`
 
 const Btn = styled(ParerButton).attrs({
    contentStyle: {
-      backgroundColor: 'rgba(255, 255, 255, 0.2)',
+      backgroundColor: 'rgba(54, 54, 54, 0.50)',
       height: 48,
    },
 })`
@@ -26,7 +26,7 @@ export const SignButtonText = styled(Text)`
    ${theme.fonts.bold};
 `
 const Button = ({ onPress, title, icon = '', loading = false }) => (
-   <BtnWrapper intensity={80}>
+   <BtnWrapper intensity={20}>
       <Btn onPress={onPress} icon={icon} loading={loading}>
          <SignButtonText>{title}</SignButtonText>
       </Btn>
