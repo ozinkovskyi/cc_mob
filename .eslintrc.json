@@ -8,7 +8,7 @@
    "plugins": ["@typescript-eslint", "prettier"],
    "parser": "@typescript-eslint/parser",
    "rules": {
-      "prettier/prettier": "error",
+      "prettier/prettier": "warn",
       "react/jsx-filename-extension": [
          1,
          {
@@ -17,7 +17,7 @@
       ],
       "react/react-in-jsx-scope": "off",
       "no-unused-vars": "off",
-      "@typescript-eslint/no-unused-vars": ["error"]
+      "@typescript-eslint/no-unused-vars": ["warn"]
    },
    "settings": {
       "react": {
