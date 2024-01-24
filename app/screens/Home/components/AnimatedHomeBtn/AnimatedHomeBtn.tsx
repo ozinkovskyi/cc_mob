@@ -67,6 +67,7 @@ const AnimatedHomeBtn = () => {
 
    useEffect(() => {
       updateContainerWidth()
+      // eslint-disable-next-line
    }, [])
 
    useEffect(() => {
@@ -96,6 +97,7 @@ const AnimatedHomeBtn = () => {
       }, 2500) // Change the label every 5 seconds
       updateContainerWidth()
       return () => clearInterval(interval)
+      // eslint-disable-next-line
    }, [currIndex, fadeAnim, scaleAnim])
 
    return (
