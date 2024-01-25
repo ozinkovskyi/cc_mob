@@ -28,7 +28,6 @@ const AnimatedHomeBtnContainer = styled(Animated.View)`
 `
 
 const GlowEffect = styled(Animated.View)`
-   background-color: transparent;
    padding: 10px 8px;
    border-radius: 24px;
    border-color: rgba(76, 86, 120, 0.8);

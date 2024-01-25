@@ -39,11 +39,12 @@ export const HomeTitleContainer = styled(View)`
 `
 
 export const HomeTitle = styled(Text)`
-   width: 100%;
-   ${theme.typography.headline3};
-   ${theme.fonts.semiBold};
-   color: ${theme.colors.textSecondary};
-   margin: 0 0 16px 0;
+    height: 30px;
+    width: 100%;
+    ${theme.typography.headline3};
+    ${theme.fonts.semiBold};
+    color: ${theme.colors.textSecondary};
+    margin: 0 0 16px 0;
 `
 
 export const HomeSubtitle = styled(Text)`
