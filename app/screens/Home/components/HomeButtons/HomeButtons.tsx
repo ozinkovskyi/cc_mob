@@ -3,6 +3,7 @@ import Button from '../../../../components/common/Button'
 import { SCREENS_NAME } from '../../../../../constants'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../../../models/navigation'
+import theme from '../../../../../theme'
 
 const HomeButtons = () => {
    const [isOpen, setIsOpen] = useState(false)
@@ -26,12 +27,16 @@ const HomeButtons = () => {
       },
    ]
 
+   const appleButtonStyle = isOpen
+      ? {}
+      : { backgroundColor: theme.colors.accent }
    return (
       <>
          <Button
             title={btnData[0].title}
             icon={btnData[0].icon}
             onPress={btnData[0].onPress}
+            style={appleButtonStyle}
          />
          {isOpen ? (
             <>
