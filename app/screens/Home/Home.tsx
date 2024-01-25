@@ -1,8 +1,9 @@
 import React from 'react'
-import { Image, Text, View } from 'react-native'
+import { Image, ImageBackground, Text, View } from 'react-native'
 import styled from 'styled-components/native'
 import theme from '../../../theme'
 import logo from '../../assets/img/logo_beta.png'
+import bgImg from '../../assets/img/bg1.png'
 import PrivacyPolicy from '../../components/PrivacyPolicy/PrivacyPolicy'
 import { useAppSelector } from '../../hooks'
 import { selectIsAuth } from '../../store/slices/userSlice'
@@ -10,10 +11,10 @@ import Main from '../Main/Main'
 import HomeButtons from './components/HomeButtons/HomeButtons'
 import AnimatedHomeBtn from './components/AnimatedHomeBtn/AnimatedHomeBtn'
 
-const HomeContainer = styled(View)`
+const HomeContainer = styled(ImageBackground)`
+   background-color: ${theme.colors.background};
    padding: 40px 20px 48px 20px;
    flex: 1;
-   background-color: ${theme.colors.background};
    align-items: center;
    justify-content: space-between;
 `
@@ -36,6 +37,7 @@ export const HomeTitleContainer = styled(View)`
    justify-content: flex-end;
    padding: 0 0 116px 0;
 `
+
 export const HomeTitle = styled(Text)`
    width: 100%;
    ${theme.typography.headline3};
@@ -43,6 +45,7 @@ export const HomeTitle = styled(Text)`
    color: ${theme.colors.textSecondary};
    margin: 0 0 16px 0;
 `
+
 export const HomeSubtitle = styled(Text)`
    ${theme.fonts.bold};
    text-align: center;
@@ -50,13 +53,12 @@ export const HomeSubtitle = styled(Text)`
 
 const Home = () => {
    const isAuth = useAppSelector(selectIsAuth)
-
    if (isAuth) {
       return <Main />
    }
 
    return (
-      <HomeContainer>
+      <HomeContainer source={bgImg}>
          <Logo source={logo} />
          <HomeTitleContainer>
             <HomeTitle> The AI chathub for engagement with</HomeTitle>
