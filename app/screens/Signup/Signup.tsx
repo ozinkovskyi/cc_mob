@@ -1,12 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import {
-   Keyboard,
-   KeyboardAvoidingView,
-   Platform,
-   Text,
-   TouchableWithoutFeedback,
-   View,
-} from 'react-native'
+import { KeyboardAvoidingView, Text, View } from 'react-native'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { registerUser, selectLoading } from '../../store/slices/userSlice'
 import styled from 'styled-components/native'
@@ -21,16 +14,11 @@ import { Link, LinkText } from '../../components/common/Form/Link'
 import PrivacyPolicy from '../../components/PrivacyPolicy/PrivacyPolicy'
 import { SCREENS_NAME } from '../../../constants'
 
-const SignupContainer = styled(KeyboardAvoidingView).attrs({
-   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
-   keyboardVerticalOffset: Platform.OS === 'ios' ? 120 : 0,
-   enabled: true,
-})`
+const SignupContainer = styled(KeyboardAvoidingView)`
    padding: 0 20px 20px 20px;
    flex: 1;
    background-color: ${theme.colors.background};
    align-items: center;
-   justify-content: space-between;
 `
 
 const SignupFormContainer = styled(View)`
@@ -46,7 +34,7 @@ const HintContainer = styled(Text)`
 
 const BtnWrapper = styled(View)`
    width: 100%;
-   margin: 0 0 3% 0;
+   margin: 32px 0 0 0;
 `
 const Signup = ({ navigation }) => {
    const dispatch = useAppDispatch()
@@ -88,81 +76,80 @@ const Signup = ({ navigation }) => {
    }, [])
 
    return (
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-         <SignupContainer>
-            <SignupFormContainer>
-               <Controller
-                  name="email"
-                  control={control}
-                  defaultValue=""
-                  render={({ field: { onChange, onBlur, value } }) => (
-                     <FormInput
-                        mode={'outlined'}
-                        label="Email"
-                        value={value}
-                        onBlur={onBlur}
-                        onChangeText={onChange}
-                        autoCapitalize="none"
-                        error={!!errors.email}
-                        activeOutlineColor={theme.colors.accent}
-                        textColor={theme.colors.text}
-                        outlineColor={'transparent'}
-                        ref={focusRef}
-                     />
-                  )}
-               />
-               {errors.email && (
-                  <ErrorFormText>{errors.email.message}</ErrorFormText>
+      <SignupContainer>
+         <SignupFormContainer>
+            <Controller
+               name="email"
+               control={control}
+               defaultValue=""
+               render={({ field: { onChange, onBlur, value } }) => (
+                  <FormInput
+                     mode={'outlined'}
+                     label="Email"
+                     value={value}
+                     onBlur={onBlur}
+                     onChangeText={onChange}
+                     autoCapitalize="none"
+                     error={!!errors.email}
+                     activeOutlineColor={theme.colors.accent}
+                     textColor={theme.colors.text}
+                     outlineColor={'transparent'}
+                     ref={focusRef}
+                  />
                )}
-               <Controller
-                  name="password"
-                  control={control}
-                  defaultValue=""
-                  render={({ field: { onChange, onBlur, value } }) => (
-                     <FormInput
-                        mode={'outlined'}
-                        label="Password"
-                        value={value}
-                        onBlur={onBlur}
-                        onChangeText={onChange}
-                        secureTextEntry={!showPassword}
-                        error={!!errors.password}
-                        activeOutlineColor={theme.colors.accent}
-                        outlineColor={'transparent'}
-                        right={
-                           <FormInput.Icon
-                              icon={showPassword ? 'eye-off' : 'eye'}
-                              onPress={() => setShowPassword(!showPassword)}
-                           />
-                        }
-                     />
-                  )}
-               />
-               {errors.password && (
-                  <ErrorFormText>{errors.password.message}</ErrorFormText>
+            />
+            {errors.email && (
+               <ErrorFormText>{errors.email.message}</ErrorFormText>
+            )}
+            <Controller
+               name="password"
+               control={control}
+               defaultValue=""
+               render={({ field: { onChange, onBlur, value } }) => (
+                  <FormInput
+                     mode={'outlined'}
+                     label="Password"
+                     value={value}
+                     onBlur={onBlur}
+                     onChangeText={onChange}
+                     error={!!errors.password}
+                     activeOutlineColor={theme.colors.accent}
+                     outlineColor={'transparent'}
+                     secureTextEntry={!showPassword}
+                     multiline={false}
+                     right={
+                        <FormInput.Icon
+                           icon={showPassword ? 'eye-off' : 'eye'}
+                           onPress={() => setShowPassword(!showPassword)}
+                        />
+                     }
+                  />
                )}
-               <HintContainer>
-                  Password must contain at least 8 characters
-               </HintContainer>
-               <Link>
-                  Already have an account?{' '}
-                  <LinkText
-                     onPress={() => navigation.navigate(SCREENS_NAME.LOGIN)}
-                  >
-                     Login
-                  </LinkText>
-               </Link>
-               <PrivacyPolicy />
-            </SignupFormContainer>
-            <BtnWrapper>
-               <Button
-                  onPress={handleSubmit(onSubmit)}
-                  title={'Continue'}
-                  loading={loading}
-               />
-            </BtnWrapper>
-         </SignupContainer>
-      </TouchableWithoutFeedback>
+            />
+            {errors.password && (
+               <ErrorFormText>{errors.password.message}</ErrorFormText>
+            )}
+            <HintContainer>
+               Password must contain at least 8 characters
+            </HintContainer>
+            <Link>
+               Already have an account?{' '}
+               <LinkText
+                  onPress={() => navigation.navigate(SCREENS_NAME.LOGIN)}
+               >
+                  Login
+               </LinkText>
+            </Link>
+            <PrivacyPolicy />
+         </SignupFormContainer>
+         <BtnWrapper>
+            <Button
+               onPress={handleSubmit(onSubmit)}
+               title={'Continue'}
+               loading={loading}
+            />
+         </BtnWrapper>
+      </SignupContainer>
    )
 }
 
