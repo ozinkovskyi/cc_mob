@@ -94,7 +94,7 @@ const typography = {
 
 const theme = {
    ...DefaultTheme,
-   roundness: 24,
+   roundness: 14,
    colors,
    fonts,
    typography,

@@ -2,8 +2,7 @@ import axios, { AxiosResponse } from 'axios'
 import { getAccessToken, setAccessToken } from './authService'
 import { AuthResponse } from '../models/response/authResponse'
 
-// const API_URL = 'https://api.becloser.me/api'
-const API_URL = 'http://localhost:5000/api'
+const API_URL = 'https://api.becloser.me/api'
 const api = axios.create({
    baseURL: API_URL,
 })
