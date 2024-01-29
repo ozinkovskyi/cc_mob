@@ -164,13 +164,6 @@ const NameSearch = ({ navigation }) => {
                      <ErrorFormText>{errors.description.message}</ErrorFormText>
                   )}
                </NameSearchFormContainer>
-               {/*<BtnWrapper>*/}
-               {/*   <Button*/}
-               {/*      onPress={handleSubmit(onSubmit)}*/}
-               {/*      title={'Continue'}*/}
-               {/*      loading={loading}*/}
-               {/*   />*/}
-               {/*</BtnWrapper>*/}
             </NameSearchContainer>
          </ImageContainer>
       </TouchableWithoutFeedback>
