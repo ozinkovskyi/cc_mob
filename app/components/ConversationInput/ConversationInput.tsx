@@ -20,8 +20,9 @@ const ConversationInputContainer = styled(View)`
 
 const Input = styled(TextInput)`
    flex: 1;
-   min-height: 44px;
+   min-height: 36px;
    max-height: 180px;
+   border-radius: 18px;
 `
 
 const ConversationInput = ({ onSend, conversationId }) => {
@@ -63,6 +64,8 @@ const ConversationInput = ({ onSend, conversationId }) => {
             onChangeText={setMessageContent}
             multiline
             numberOfLines={1}
+            outlineColor={'transparent'}
+            activeOutlineColor={theme.colors.surfaceSecondary}
             scrollEnabled
             autoFocus
          />
