@@ -47,21 +47,6 @@ const FoundInterlocutorsList = () => {
             {options.map((conversation: IInterlocutorOption) => (
                <FoundInterlocutorItem key={conversation.id} {...conversation} />
             ))}
-            {options.map((conversation: IInterlocutorOption) => (
-               <FoundInterlocutorItem key={conversation.id} {...conversation} />
-            ))}
-            {options.map((conversation: IInterlocutorOption) => (
-               <FoundInterlocutorItem key={conversation.id} {...conversation} />
-            ))}
-            {options.map((conversation: IInterlocutorOption) => (
-               <FoundInterlocutorItem key={conversation.id} {...conversation} />
-            ))}
-            {options.map((conversation: IInterlocutorOption) => (
-               <FoundInterlocutorItem key={conversation.id} {...conversation} />
-            ))}
-            {options.map((conversation: IInterlocutorOption) => (
-               <FoundInterlocutorItem key={conversation.id} {...conversation} />
-            ))}
          </InterlocutorsListContainer>
          <LinkText
             onPress={() => navigation.navigate(SCREENS_NAME.CREATE_CONVERSATION_STEP_1)
