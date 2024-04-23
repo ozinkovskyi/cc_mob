@@ -4,6 +4,7 @@ import {
    Keyboard,
    KeyboardAvoidingView,
    Platform,
+   Text,
    TouchableWithoutFeedback,
    View,
 } from 'react-native'
@@ -38,7 +39,12 @@ const NameSearchContainer = styled(KeyboardAvoidingView).attrs({
 const NameSearchFormContainer = styled(View)`
    width: 100%;
 `
-
+const InputTitleContainer = styled(Text)`
+   padding: 0 0 4px 0;
+   ${theme.typography.body2};
+   ${theme.fonts.regular};
+   color: ${theme.colors.text};
+`
 const NameSearch = ({ navigation }) => {
    const focusRef = useRef(null)
    const dispatch = useAppDispatch()
@@ -140,8 +146,13 @@ const NameSearch = ({ navigation }) => {
                         />
                      )}
                   />
-                  {errors.name && (
+                  {errors.name ? (
                      <ErrorFormText>{errors.name.message}</ErrorFormText>
+                  ) : (
+                     <InputTitleContainer>
+                        Enter the first and last name or nickname of the person
+                        you want to communicate with.
+                     </InputTitleContainer>
                   )}
                   <Controller
                      name="description"
@@ -160,8 +171,12 @@ const NameSearch = ({ navigation }) => {
                         />
                      )}
                   />
-                  {errors.description && (
+                  {errors.description ? (
                      <ErrorFormText>{errors.description.message}</ErrorFormText>
+                  ) : (
+                     <InputTitleContainer>
+                        For optimal search results, please provide a description
+                     </InputTitleContainer>
                   )}
                </NameSearchFormContainer>
             </NameSearchContainer>
