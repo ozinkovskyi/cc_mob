@@ -4,8 +4,9 @@ import { Avatar, Text, TouchableRipple } from 'react-native-paper'
 import theme from '../../../../../theme'
 import { View } from 'react-native'
 import { formattedDate } from '../../../../utils'
-import { useNavigation } from '@react-navigation/native'
+import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { SCREENS_NAME } from '../../../../../constants'
+import { RootStackParamList } from '../../../../models/navigation'
 
 const ConversationListItemContainer = styled(View)`
    flex-direction: row;
@@ -50,10 +51,9 @@ const ConversationListItem = ({
    interlocutor: { name, img },
    latestMessage: { text: lastMsgText, createdAt: date },
 }) => {
-   const navigation = useNavigation()
+   const navigation = useNavigation<NavigationProp<RootStackParamList>>()
 
    const handlePress = () => {
-      // @ts-ignore
       navigation.navigate(SCREENS_NAME.CONVERSATION, { conversationId: id })
    }
 
