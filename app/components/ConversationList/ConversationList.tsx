@@ -13,7 +13,7 @@ export const ConversationListContainer = styled(ScrollView)``
 const ConversationsList = () => {
    const list = useAppSelector(getConversationsList)
 
-   if (list.length) {
+   if (!list.length) {
       return <ConversationEmptyState />
    }
 

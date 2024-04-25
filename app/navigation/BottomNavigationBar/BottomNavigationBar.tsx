@@ -10,6 +10,7 @@ import { ITab } from '../../models/navigation'
 import { BlurView } from 'expo-blur'
 import styled from 'styled-components/native'
 import CreateButton from '../../components/Header/CreateButton/CreateButton'
+import { getSvgIco } from './BottomNavigationBarIcons'
 
 const Tab = createBottomTabNavigator()
 
@@ -19,9 +20,9 @@ const tabScreens: ITab[] = [
       component: Favorites,
       options: {
          headerBlurEffect: 'dark',
-         title: 'Favorites',
+         title: 'Liked',
          headerStyle: {
-            backgroundColor: theme.colors.surface,
+            backgroundColor: theme.colors.background,
          },
          headerTintColor: theme.colors.text,
          headerTitleStyle: {
@@ -35,7 +36,7 @@ const tabScreens: ITab[] = [
       options: {
          title: 'Chats',
          headerStyle: {
-            backgroundColor: theme.colors.surface,
+            backgroundColor: theme.colors.background,
          },
          headerTintColor: theme.colors.text,
          headerTitleStyle: {
@@ -48,7 +49,7 @@ const tabScreens: ITab[] = [
       name: SCREENS_NAME.SETTINGS,
       component: Settings,
       options: {
-         title: '',
+         title: 'Settings',
          headerStyle: {
             backgroundColor: theme.colors.background,
          },
@@ -60,22 +61,21 @@ const tabScreens: ITab[] = [
    },
 ]
 
-const getTabBarIcon = (route, focused) => {
-   let iconName
-   switch (route.name) {
-      case SCREENS_NAME.FAVOURITES:
-         iconName = focused ? 'heart' : 'heart-outline'
-         break
-      case SCREENS_NAME.CHATS:
-         iconName = focused ? 'message' : 'message-outline'
-         break
-      case SCREENS_NAME.SETTINGS:
-         iconName = 'cog'
-         break
-      default:
-         iconName = ''
-   }
-   return iconName
+const ICON_NAV_NAMES = {
+   [SCREENS_NAME.FAVOURITES]: {
+      default: 'heartIco',
+      focused: 'heartOutlineIco',
+   },
+   [SCREENS_NAME.CHATS]: { default: 'chatIco', focused: 'chatOutlineIco' },
+   [SCREENS_NAME.SETTINGS]: {
+      default: 'settingsOutlineIco',
+      focused: 'settingsIco',
+   },
+}
+
+const getTabBarIcon = ({ name }, isFocused = false) => {
+   const iconName = ICON_NAV_NAMES[name] || { default: '', focused: '' }
+   return () => getSvgIco(isFocused ? iconName.focused : iconName.default)
 }
 
 const screenOptions = ({ route }) => ({
@@ -92,9 +92,11 @@ const screenOptions = ({ route }) => ({
          color={color}
       />
    ),
+   tabBarActiveTintColor: '#8B91CD',
+   tabBarInactiveTintColor: theme.colors.textSecondary,
    tabBarStyle: {
-      backgroundColor: theme.colors.surface,
-      borderTopColor: theme.colors.placeholder,
+      backgroundColor: theme.colors.background,
+      borderTopColor: theme.colors.surface,
       borderTopWidth: 1,
    },
 })
