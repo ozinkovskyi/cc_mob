@@ -1,12 +1,13 @@
 import React from 'react'
 import styled from 'styled-components/native'
-import { Avatar, Text, TouchableRipple } from 'react-native-paper'
+import { Text, TouchableRipple } from 'react-native-paper'
 import theme from '../../../../../theme'
 import { View } from 'react-native'
-import { formattedDate } from '../../../../utils'
+import { formattedDate, stringAvatar } from '../../../../utils'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { SCREENS_NAME } from '../../../../../constants'
 import { RootStackParamList } from '../../../../models/navigation'
+import InterlocutorAvatar from '../../../Avatar/Avatar'
 
 const ConversationListItemContainer = styled(View)`
    flex-direction: row;
@@ -57,18 +58,12 @@ const ConversationListItem = ({
       navigation.navigate(SCREENS_NAME.CONVERSATION, { conversationId: id })
    }
 
+   const { label } = { ...stringAvatar(name) }
+
    return (
       <TouchableRipple onPress={handlePress}>
          <ConversationListItemContainer>
-            <AvatarContainer>
-               <Avatar.Image
-                  size={50}
-                  source={{
-                     uri: img || 'https://via.placeholder.com/150',
-                  }}
-               />
-            </AvatarContainer>
-
+          <InterlocutorAvatar label={label} img={img}/>
             <ConversationListItemContent>
                <LastMessageContainer>
                   <MessageTitleText>{name}</MessageTitleText>
