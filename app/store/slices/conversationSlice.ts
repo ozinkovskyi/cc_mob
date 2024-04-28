@@ -36,6 +36,7 @@ const initialState: IConversationState & ConversationLoadingStatus = {
    fetchStatus: IDLE,
    addStatus: IDLE,
    deleteStatus: IDLE,
+   loading: false,
    error: null,
    selectedConversation: {
       id: '',
@@ -138,11 +139,13 @@ const conversationSlice = createSlice({
    extraReducers: builder => {
       builder
          .addCase(fetchConversations.pending, state => {
+            state.loading = true
             state.fetchStatus = LOADING
          })
          .addCase(
             fetchConversations.fulfilled,
             (state, action: PayloadAction<any>) => {
+               state.loading = false
                state.fetchStatus = SUCCEEDED
                state.list = action.payload
             }
@@ -150,17 +153,20 @@ const conversationSlice = createSlice({
          .addCase(
             fetchConversations.rejected,
             (state, action: PayloadAction<any>) => {
+               state.loading = false
                state.fetchStatus = FAILED
                state.error = action.payload
             }
          )
 
          .addCase(addConversation.pending, state => {
+            state.loading = true
             state.addStatus = LOADING
          })
          .addCase(
             addConversation.fulfilled,
             (state, action: PayloadAction<any>) => {
+               state.loading = false
                state.addStatus = SUCCEEDED
                state.list.push(action.payload)
             }
@@ -168,16 +174,19 @@ const conversationSlice = createSlice({
          .addCase(
             addConversation.rejected,
             (state, action: PayloadAction<any>) => {
+               state.loading = false
                state.addStatus = FAILED
                state.error = action.payload
             }
          )
          .addCase(getConversationsOptions.pending, state => {
+            state.loading = true
             state.addStatus = LOADING
          })
          .addCase(
             getConversationsOptions.fulfilled,
             (state, action: PayloadAction<any>) => {
+               state.loading = false
                state.addStatus = SUCCEEDED
                state.options = [...action.payload]
             }
@@ -185,17 +194,20 @@ const conversationSlice = createSlice({
          .addCase(
             getConversationsOptions.rejected,
             (state, action: PayloadAction<any>) => {
+               state.loading = false
                state.addStatus = FAILED
                state.error = action.payload
                state.options = []
             }
          )
          .addCase(removeConversation.pending, state => {
+            state.loading = true
             state.deleteStatus = LOADING
          })
          .addCase(
             removeConversation.fulfilled,
             (state, action: PayloadAction<any>) => {
+               state.loading = false
                state.deleteStatus = SUCCEEDED
                const index = state.list.findIndex(
                   item => item.id === action.payload
@@ -208,6 +220,7 @@ const conversationSlice = createSlice({
          .addCase(
             removeConversation.rejected,
             (state, action: PayloadAction<any>) => {
+               state.loading = false
                state.deleteStatus = FAILED
                state.error = action.payload
             }
@@ -269,4 +282,7 @@ export const getSelectedInterlocutorId = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.conversation.selectedInterlocutor.id
 )
+
+export const selectConversationLoading = (state: IGlobalState) => state.conversation.loading
+
 export default conversationSlice.reducer

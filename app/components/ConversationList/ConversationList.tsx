@@ -2,24 +2,39 @@ import { IConversation } from '../../models/storeModels/IConveration'
 import { useAppSelector } from '../../hooks'
 import React from 'react'
 import styled from 'styled-components/native'
-import { Animated } from 'react-native'
-import { getConversationsList } from '../../store/slices/conversationSlice'
+import { Animated, Text } from 'react-native'
 import ConversationListItem from './components/ConversationListItem/ConversationListItem'
 import ConversationEmptyState from './components/ConversationEmptyState/ConversationEmptyState'
+import {
+   getConversationFilteredList,
+   getConversationSearchText,
+} from '../../store/slices/searchSlice'
+import { selectConversationLoading } from '../../store/slices/conversationSlice'
+import theme from '../../../theme'
 import ScrollView = Animated.ScrollView
 
 export const ConversationListContainer = styled(ScrollView)``
 
+export const SearchEmptyState = styled(Text)`
+   padding: 8px 16px;
+   ${theme.typography.body2};
+`
 const ConversationsList = () => {
-   const list = useAppSelector(getConversationsList)
+   const filteredList = useAppSelector(getConversationFilteredList)
+   const loading = useAppSelector(selectConversationLoading)
+   const searchText = useAppSelector(getConversationSearchText)
 
-   if (!list.length) {
+   if (searchText && !filteredList.length) {
+      return <SearchEmptyState>No search results found</SearchEmptyState>
+   }
+
+   if (!loading && !filteredList.length) {
       return <ConversationEmptyState />
    }
 
    return (
       <ConversationListContainer>
-         {list.map((conversation: IConversation) => (
+         {filteredList.map((conversation: IConversation) => (
             <ConversationListItem key={conversation.id} {...conversation} />
          ))}
       </ConversationListContainer>

@@ -15,11 +15,6 @@ const ConversationListItemContainer = styled(View)`
    padding: 10px 10px 0 10px;
 `
 
-const AvatarContainer = styled(View)`
-   padding: 6px 0 0 0;
-   margin-right: 10px;
-`
-
 const ConversationListItemContent = styled(View)`
    flex: 1;
    border-bottom-width: 1px;

@@ -51,6 +51,7 @@ export interface IConversationState {
    fetchStatus: LoadingStatus
    addStatus: LoadingStatus
    deleteStatus: LoadingStatus
+   loading: boolean
    error: string | null
    selectedConversation: IConversation
    prevConversationId: string

@@ -9,8 +9,8 @@ import Chats from '../../screens/Chats/Chats'
 import { ITab } from '../../models/navigation'
 import { BlurView } from 'expo-blur'
 import styled from 'styled-components/native'
-import CreateButton from '../../components/Header/CreateButton/CreateButton'
 import { getSvgIco } from './BottomNavigationBarIcons'
+import ChatHeader from '../../components/Header/ChatHeader/ChatHeader'
 
 const Tab = createBottomTabNavigator()
 
@@ -34,15 +34,13 @@ const tabScreens: ITab[] = [
       name: SCREENS_NAME.CHATS,
       component: Chats,
       options: {
-         title: 'Chats',
+         headerTitle: ()=> <ChatHeader/>,
+
          headerStyle: {
             backgroundColor: theme.colors.background,
+            height: 155,
          },
-         headerTintColor: theme.colors.text,
-         headerTitleStyle: {
-            fontWeight: 'bold',
-         },
-         headerRight: () => <CreateButton />,
+         headerShadowVisible: false,
       },
    },
    {
