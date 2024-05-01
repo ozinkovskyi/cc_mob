@@ -1,6 +1,5 @@
-import { IConversation } from '../../models/storeModels/IConveration'
 import { useAppSelector } from '../../hooks'
-import React from 'react'
+import React, { memo, useCallback, useState } from 'react'
 import styled from 'styled-components/native'
 import { Animated, Text } from 'react-native'
 import ConversationListItem from './components/ConversationListItem/ConversationListItem'
@@ -19,10 +18,21 @@ export const SearchEmptyState = styled(Text)`
    padding: 8px 16px;
    ${theme.typography.body2};
 `
-const ConversationsList = () => {
+
+const ConversationsList = memo(() => {
    const filteredList = useAppSelector(getConversationFilteredList)
    const loading = useAppSelector(selectConversationLoading)
    const searchText = useAppSelector(getConversationSearchText)
+   const [openSwipeableId, setOpenSwipeableId] = useState(null)
+
+   const handleSwipeableOpen = useCallback(
+      id => {
+         if (openSwipeableId !== id) {
+            setOpenSwipeableId(id)
+         }
+      },
+      [openSwipeableId]
+   )
 
    if (searchText && !filteredList.length) {
       return <SearchEmptyState>No search results found</SearchEmptyState>
@@ -34,11 +44,17 @@ const ConversationsList = () => {
 
    return (
       <ConversationListContainer>
-         {filteredList.map((conversation: IConversation) => (
-            <ConversationListItem key={conversation.id} {...conversation} />
+         {filteredList.map(conversation => (
+            <ConversationListItem
+               key={conversation.id}
+               {...conversation}
+               onSwipeableOpen={() => handleSwipeableOpen(conversation.id)}
+               isOpen={openSwipeableId === conversation.id}
+            />
          ))}
       </ConversationListContainer>
    )
-}
+})
+
 
 export default ConversationsList

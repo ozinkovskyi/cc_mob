@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import styled from 'styled-components/native'
 import { Text, TouchableRipple } from 'react-native-paper'
 import theme from '../../../../../theme'
@@ -9,6 +9,7 @@ import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../../../models/navigation'
 import InterlocutorAvatar from '../../../Avatar/Avatar'
 import RightActions from './RightActions/RightActions'
+import { SCREENS_NAME } from '../../../../../constants'
 
 const ConversationListItemContainer = styled(View)`
    flex-direction: row;
@@ -52,33 +53,38 @@ const ConversationListItem = ({
    id,
    interlocutor: { name, img },
    latestMessage: { text: lastMsgText, createdAt: date },
+   onSwipeableOpen,
+   isOpen,
 }) => {
+   const swipeableRef = useRef(null)
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
+   const { label } = stringAvatar(name)
 
    const handlePress = () => {
-      // navigation.navigate(SCREENS_NAME.CONVERSATION, { conversationId: id })
+      navigation.navigate(SCREENS_NAME.CONVERSATION, { conversationId: id })
    }
 
-   const { label } = { ...stringAvatar(name) }
 
-   const handleDelete = () => {
-      console.log('Delete conversation')
-   }
-   const handlePin = () => {
-      console.log('Pin conversation')
-   }
+   useEffect(() => {
+      if (!isOpen && swipeableRef.current) {
+         swipeableRef.current.close()
+      }
+   }, [isOpen])
+
    return (
       <ConversationListItemWrapper>
          <Swipeable
+            ref={swipeableRef}
             renderRightActions={(progress, dragX) => (
                <RightActions
                   // @ts-ignore
                   progress={progress}
                   dragX={dragX}
-                  onPressDelete={handleDelete}
-                  onPressPin={handlePin}
+                  onPressDelete={() => console.log('Delete conversation')}
+                  onPressPin={() => console.log('Pin conversation')}
                />
             )}
+            onSwipeableOpen={onSwipeableOpen}
          >
             <TouchableRipple onPress={handlePress}>
                <ConversationListItemContainer>
@@ -98,5 +104,6 @@ const ConversationListItem = ({
       </ConversationListItemWrapper>
    )
 }
+
 
 export default ConversationListItem
