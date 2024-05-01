@@ -90,7 +90,7 @@ const screenOptions = ({ route }) => ({
          color={color}
       />
    ),
-   tabBarActiveTintColor: '#8B91CD',
+   tabBarActiveTintColor: theme.colors.accentSecondary,
    tabBarInactiveTintColor: theme.colors.textSecondary,
    tabBarStyle: {
       backgroundColor: theme.colors.background,

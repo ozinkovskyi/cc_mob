@@ -6,6 +6,7 @@ const colors = {
    secondary: '#A8A8A8',
    error: '#DF2B26',
    accent: '#4C5578',
+   accentSecondary: '#8B91CD',
    background: '#121212',
    surface: '#222222',
    surfaceSecondary: '#302F2F',

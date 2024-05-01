@@ -1,12 +1,15 @@
 import React from 'react'
 import styled from 'styled-components/native'
-import { Avatar, Text, TouchableRipple } from 'react-native-paper'
+import { Text, TouchableRipple } from 'react-native-paper'
 import { View } from 'react-native'
 import theme from '../../../../../../theme'
 import { useAppDispatch } from '../../../../../hooks'
 import { addConversation } from '../../../../../store/slices/conversationSlice'
-import { useNavigation } from '@react-navigation/native'
+import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { SCREENS_NAME } from '../../../../../../constants'
+import { RootStackParamList } from '../../../../../models/navigation'
+import InterlocutorAvatar from '../../../../../components/Avatar/Avatar'
+import { stringAvatar } from '../../../../../utils'
 
 const FoundInterlocutorContainer = styled(View)`
    flex-direction: row;
@@ -41,9 +44,11 @@ const LastMessageText = styled(Text)`
    color: ${theme.colors.textSecondary};
 `
 
-const FoundInterlocutorItem = ({ id, name, description }) => {
-   const navigation = useNavigation()
+const FoundInterlocutorItem = ({ id, name, description, img = '' }) => {
+   const navigation = useNavigation<NavigationProp<RootStackParamList>>()
    const dispatch = useAppDispatch()
+   const { label } = stringAvatar(name)
+
    const handlePress = async () => {
       try {
          const res = await dispatch(
@@ -52,8 +57,6 @@ const FoundInterlocutorItem = ({ id, name, description }) => {
          navigation.goBack()
          navigation.goBack()
          navigation.goBack()
-         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-         // @ts-expect-error
          navigation.navigate(SCREENS_NAME.CONVERSATION, {
             conversationId: res.id,
          })
@@ -65,15 +68,7 @@ const FoundInterlocutorItem = ({ id, name, description }) => {
    return (
       <TouchableRipple onPress={handlePress}>
          <FoundInterlocutorContainer>
-            <AvatarContainer>
-               <Avatar.Image
-                  size={50}
-                  source={{
-                     uri: 'https://via.placeholder.com/150',
-                  }}
-               />
-            </AvatarContainer>
-
+            <InterlocutorAvatar img={img} label={label} />
             <FoundInterlocutorItemContent>
                <DescriptionContainer>
                   <MessageTitleText>{name}</MessageTitleText>

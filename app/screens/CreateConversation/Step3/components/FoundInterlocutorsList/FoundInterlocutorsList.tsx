@@ -30,7 +30,7 @@ export const LinkText = styled(Text)`
    padding: 10px 0 0 10px;
    ${theme.typography.body2};
    ${theme.fonts.bold};
-   color: ${theme.colors.accent};
+   color: ${theme.colors.accentSecondary};
 `
 
 const FoundInterlocutorsList = () => {

@@ -209,12 +209,10 @@ const conversationSlice = createSlice({
             (state, action: PayloadAction<any>) => {
                state.loading = false
                state.deleteStatus = SUCCEEDED
-               const index = state.list.findIndex(
-                  item => item.id === action.payload
+               state.list = state.list.filter(
+                  ({ interlocutor: { name } }) =>
+                     name !== state.selectedInterlocutor.name
                )
-               if (index !== -1) {
-                  state.list.splice(index, 1)
-               }
             }
          )
          .addCase(

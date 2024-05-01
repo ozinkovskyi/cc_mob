@@ -1,6 +1,6 @@
 import React from 'react'
 import styled from 'styled-components/native'
-import { Animated } from 'react-native'
+import { Animated, TouchableOpacity } from 'react-native'
 import theme from '../../../../../../theme'
 import { SvgXml } from 'react-native-svg'
 
@@ -10,7 +10,7 @@ const ActionContainer = styled(Animated.View)`
    overflow: hidden;
 `
 
-const ActionButton = styled(Animated.View)`
+const ActionButton = styled(TouchableOpacity)`
    width: 74px;
    align-items: center;
    justify-content: center;
@@ -36,7 +36,7 @@ const DeleteAction = styled(ActionButton)`
 
 const PinAction = styled(ActionButton)`
     padding-top: 8px;
-   background-color: #8b91cd;
+    background-color: ${theme.colors.accentSecondary};
 `
 
 const getTranslateXAnimation = (dragX, buttonWidth, index, numOfButtons) => {

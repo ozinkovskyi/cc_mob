@@ -20,10 +20,10 @@ export const SearchEmptyState = styled(Text)`
 `
 
 const ConversationsList = memo(() => {
+   const [openSwipeableId, setOpenSwipeableId] = useState(null)
    const filteredList = useAppSelector(getConversationFilteredList)
    const loading = useAppSelector(selectConversationLoading)
    const searchText = useAppSelector(getConversationSearchText)
-   const [openSwipeableId, setOpenSwipeableId] = useState(null)
 
    const handleSwipeableOpen = useCallback(
       id => {
@@ -55,6 +55,5 @@ const ConversationsList = memo(() => {
       </ConversationListContainer>
    )
 })
-
 
 export default ConversationsList

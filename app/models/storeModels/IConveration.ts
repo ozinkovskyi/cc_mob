@@ -42,6 +42,7 @@ export interface IInterlocutorOption {
    name: string
    description: string
    id: string
+   img?: string
 }
 
 export interface IConversationState {

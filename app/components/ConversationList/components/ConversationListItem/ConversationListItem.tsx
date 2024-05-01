@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import styled from 'styled-components/native'
 import { Text, TouchableRipple } from 'react-native-paper'
 import theme from '../../../../../theme'
@@ -10,6 +10,13 @@ import { RootStackParamList } from '../../../../models/navigation'
 import InterlocutorAvatar from '../../../Avatar/Avatar'
 import RightActions from './RightActions/RightActions'
 import { SCREENS_NAME } from '../../../../../constants'
+import DeleteModal from '../../../Modals/DeleteModal/DeleteModal'
+import { useAppDispatch, useAppSelector } from '../../../../hooks'
+import {
+   getSelectedInterlocutor,
+   removeConversation,
+   selectInterlocutor,
+} from '../../../../store/slices/conversationSlice'
 
 const ConversationListItemContainer = styled(View)`
    flex-direction: row;
@@ -51,19 +58,40 @@ flex: 1;
 
 const ConversationListItem = ({
    id,
-   interlocutor: { name, img },
+   interlocutor: { name, img, description },
    latestMessage: { text: lastMsgText, createdAt: date },
    onSwipeableOpen,
    isOpen,
 }) => {
+   const [isModalVisible, setIsModalVisible] = useState(false)
    const swipeableRef = useRef(null)
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
    const { label } = stringAvatar(name)
+   const dispatch = useAppDispatch()
+   const selectedInterlocutor = useAppSelector(getSelectedInterlocutor)
 
    const handlePress = () => {
       navigation.navigate(SCREENS_NAME.CONVERSATION, { conversationId: id })
    }
 
+   const openModal = () => {
+      setIsModalVisible(true)
+      dispatch(selectInterlocutor({ name, description, id }))
+      swipeableRef.current.close()
+   }
+   const closeModal = () => {
+      setIsModalVisible(false)
+   }
+
+   const handleDelete = async () => {
+      try {
+         await dispatch(removeConversation(id)).unwrap()
+         closeModal()
+         // await dispatch(fetchConversations()).unwrap()
+      } catch (error) {
+         console.error('Error removing conversation:', error)
+      }
+   }
 
    useEffect(() => {
       if (!isOpen && swipeableRef.current) {
@@ -80,7 +108,7 @@ const ConversationListItem = ({
                   // @ts-ignore
                   progress={progress}
                   dragX={dragX}
-                  onPressDelete={() => console.log('Delete conversation')}
+                  onPressDelete={openModal}
                   onPressPin={() => console.log('Pin conversation')}
                />
             )}
@@ -101,6 +129,12 @@ const ConversationListItem = ({
                </ConversationListItemContainer>
             </TouchableRipple>
          </Swipeable>
+         <DeleteModal
+            onClose={closeModal}
+            onPress={handleDelete}
+            isVisible={isModalVisible}
+            name={name}
+         />
       </ConversationListItemWrapper>
    )
 }
