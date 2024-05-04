@@ -3,6 +3,7 @@ import styled from 'styled-components/native'
 import { Animated, TouchableOpacity } from 'react-native'
 import theme from '../../../../../../theme'
 import { SvgXml } from 'react-native-svg'
+import AnimatedInterpolation = Animated.AnimatedInterpolation
 
 const ActionContainer = styled(Animated.View)`
    height: 76px;
@@ -67,7 +68,16 @@ const deleteIco = `
 </svg>
 `
 
-const RightActions = ({
+interface Props {
+   dragX: AnimatedInterpolation<string | number>
+   onPressDelete: () => void
+   onPressPin: () => void
+   onPressUnpin: () => void
+   isPinned: boolean
+   progress: AnimatedInterpolation<string | number>
+}
+
+const RightActions: React.FC<Props> = ({
    dragX,
    onPressDelete,
    onPressPin,

@@ -110,7 +110,6 @@ export const pinConversation = createAsyncThunk(
    'conversation/pinConversation',
    async (data: IPinProps, { rejectWithValue }) => {
       try {
-         console.log(data, 'data<<<')
          const response = await postPinConversation(data)
          return response.data
       } catch (e: any) {

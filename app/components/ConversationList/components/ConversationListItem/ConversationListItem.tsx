@@ -136,7 +136,6 @@ const ConversationListItem = ({ conversation, onSwipeableOpen, isOpen }) => {
             ref={swipeableRef}
             renderRightActions={(progress, dragX) => (
                <RightActions
-                  // @ts-expect-error
                   progress={progress}
                   dragX={dragX}
                   onPressDelete={openModal}
