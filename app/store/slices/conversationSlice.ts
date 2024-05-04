@@ -110,6 +110,7 @@ export const pinConversation = createAsyncThunk(
    'conversation/pinConversation',
    async (data: IPinProps, { rejectWithValue }) => {
       try {
+         console.log(data, 'data<<<')
          const response = await postPinConversation(data)
          return response.data
       } catch (e: any) {
@@ -197,6 +198,9 @@ const conversationSlice = createSlice({
                state.loading = false
                state.fetchStatus = SUCCEEDED
                state.list = action.payload
+               if (action.payload[0].isPinned) {
+                  state.pinnedConversation = action.payload[0]
+               }
             }
          )
          .addCase(
