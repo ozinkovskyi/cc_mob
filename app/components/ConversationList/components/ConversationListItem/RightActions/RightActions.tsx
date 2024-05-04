@@ -18,25 +18,24 @@ const ActionButton = styled(TouchableOpacity)`
 `
 
 const ActionDeleteText = styled(Animated.Text)`
-    padding: 6px 0 0 0 ;
+   padding: 6px 0 0 0;
    text-align: center;
    ${theme.typography.body6};
    color: ${theme.colors.text};
 `
 
 const ActionPinText = styled(ActionDeleteText)`
-    padding: 2px 0 0 0;
+   padding: 2px 0 0 0;
 `
 
-
 const DeleteAction = styled(ActionButton)`
-    padding-top: 10px;
+   padding-top: 10px;
    background-color: ${theme.colors.error};
 `
 
 const PinAction = styled(ActionButton)`
-    padding-top: 8px;
-    background-color: ${theme.colors.accentSecondary};
+   padding-top: 8px;
+   background-color: ${theme.colors.accentSecondary};
 `
 
 const getTranslateXAnimation = (dragX, buttonWidth, index, numOfButtons) => {
