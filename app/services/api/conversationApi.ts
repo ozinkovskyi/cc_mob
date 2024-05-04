@@ -1,6 +1,7 @@
 import {
    IInterlocutorOption,
    IInterlocutorOptionResponse,
+   IPinProps,
 } from '../../models/storeModels/IConveration'
 import api from '../apiService'
 
@@ -19,6 +20,14 @@ export const getInterlocutorsOptions = async (
 export const createConversation = async (interlocutor: IInterlocutorOption) => {
    try {
       return await api.post('/conversation', { interlocutor })
+   } catch (e) {
+      throw e
+   }
+}
+
+export const postPinConversation = async (data: IPinProps) => {
+   try {
+      return await api.put('/conversation/pin', data)
    } catch (e) {
       throw e
    }

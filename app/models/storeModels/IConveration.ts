@@ -8,7 +8,7 @@ export interface IConversation {
    id: string
    user_id: string
    interlocutor: IInterlocutor
-
+   isPinned: boolean
    createdAt: string
    updatedAt: string
    latestMessage: ILatestMessage
@@ -45,9 +45,14 @@ export interface IInterlocutorOption {
    img?: string
 }
 
+export interface IPinProps {
+   id: string
+   prevId: string
+}
 export interface IConversationState {
    options: IInterlocutorOption[]
    selectedInterlocutor: IInterlocutorOption
+   pinnedConversation: IConversation | null
    list: IConversation[]
    fetchStatus: LoadingStatus
    addStatus: LoadingStatus

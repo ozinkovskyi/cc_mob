@@ -6,6 +6,7 @@ import {
    IDLE,
    IInterlocutorOption,
    IInterlocutorOptionResponse,
+   IPinProps,
    LOADING,
    SUCCEEDED,
 } from '../../models/storeModels/IConveration'
@@ -14,6 +15,7 @@ import {
    deleteConversation,
    getAllConversations,
    getInterlocutorsOptions,
+   postPinConversation,
 } from '../../services/api/conversationApi'
 import {
    createAsyncThunk,
@@ -38,12 +40,14 @@ const initialState: IConversationState & ConversationLoadingStatus = {
    deleteStatus: IDLE,
    loading: false,
    error: null,
+   pinnedConversation: null,
    selectedConversation: {
       id: '',
       user_id: '',
       interlocutor: { name: '', img: '' },
       createdAt: '',
       updatedAt: '',
+      isPinned: false,
       latestMessage: {
          id: '',
          text: '',
@@ -101,6 +105,25 @@ export const addConversation = createAsyncThunk(
    }
 )
 
+export const pinConversation = createAsyncThunk(
+   'conversation/pinConversation',
+   async (data: IPinProps, { rejectWithValue }) => {
+      try {
+         const response = await postPinConversation(data)
+         return response.data
+      } catch (e: any) {
+         if (e.status === 400) {
+            return rejectWithValue(e.data.message)
+         }
+
+         if (e instanceof Error) {
+            return rejectWithValue(e.message)
+         }
+         return rejectWithValue('An unknown error occurred')
+      }
+   }
+)
+
 export const removeConversation = createAsyncThunk(
    'conversation/removeConversation',
    async (conversationId: string) => {
@@ -119,6 +142,12 @@ const conversationSlice = createSlice({
       removeInterlocutorsOptions: (state, action: PayloadAction<any>) => {
          state.options = action.payload
          state.selectedInterlocutor = initInterlocutor
+      },
+      selectPinnedConversation: (
+         state,
+         action: PayloadAction<IConversation>
+      ) => {
+         state.pinnedConversation = action.payload
       },
       selectConversation: (state, action: PayloadAction<IConversation>) => {
          state.selectedConversation = action.payload
@@ -200,6 +229,29 @@ const conversationSlice = createSlice({
                state.options = []
             }
          )
+         .addCase(pinConversation.pending, state => {
+            state.loading = true
+            state.addStatus = LOADING
+         })
+         .addCase(
+            pinConversation.fulfilled,
+            (state, action: PayloadAction<any>) => {
+               const { pinnedConversation, list } = action.payload || {}
+               state.loading = false
+               state.addStatus = SUCCEEDED
+               state.pinnedConversation = pinnedConversation
+               state.list = list
+            }
+         )
+         .addCase(
+            pinConversation.rejected,
+            (state, action: PayloadAction<any>) => {
+               state.loading = false
+               state.addStatus = FAILED
+               state.error = action.payload
+               state.pinnedConversation = null
+            }
+         )
          .addCase(removeConversation.pending, state => {
             state.loading = true
             state.deleteStatus = LOADING
@@ -226,6 +278,7 @@ const conversationSlice = createSlice({
    },
 })
 export const {
+   selectPinnedConversation,
    removeSelectedInterlocutor,
    selectInterlocutor,
    selectConversation,
@@ -246,6 +299,10 @@ export const getOptionsList = createSelector(
 export const selectedConversation = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.conversation.selectedConversation
+)
+export const getPinnedConversation = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.conversation.pinnedConversation
 )
 export const selectedConversationId = createSelector(
    (state: IGlobalState) => state,

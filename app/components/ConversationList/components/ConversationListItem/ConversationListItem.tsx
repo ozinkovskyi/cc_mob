@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import styled from 'styled-components/native'
 import { Text, TouchableRipple } from 'react-native-paper'
 import theme from '../../../../../theme'
@@ -13,10 +13,13 @@ import { SCREENS_NAME } from '../../../../../constants'
 import DeleteModal from '../../../Modals/DeleteModal/DeleteModal'
 import { useAppDispatch, useAppSelector } from '../../../../hooks'
 import {
-   getSelectedInterlocutor,
+   getPinnedConversation,
+   pinConversation,
    removeConversation,
    selectInterlocutor,
+   selectPinnedConversation,
 } from '../../../../store/slices/conversationSlice'
+import { SvgXml } from 'react-native-svg'
 
 const ConversationListItemContainer = styled(View)`
    flex-direction: row;
@@ -25,11 +28,11 @@ const ConversationListItemContainer = styled(View)`
 `
 
 const ConversationListItemContent = styled(View)`
-    flex: 1;
-    border-bottom-width: 1px;
-    min-height: 67px;
-    border-color: ${theme.colors.surface};
-    padding: 0 0 10px 0;
+   flex: 1;
+   border-bottom-width: 1px;
+   min-height: 67px;
+   border-color: ${theme.colors.surface};
+   padding: 0 0 10px 0;
 `
 
 const LastMessageContainer = styled(View)`
@@ -45,6 +48,19 @@ const MessageTitleText = styled(Text)`
 
 const LastMessageText = styled(Text)`
    color: ${theme.colors.textSecondary};
+   padding: ${({ isPinned }) => (isPinned ? '0 30px 0 0' : '0')};
+`
+
+const LastMessageWrapper = styled(View)`
+   position: relative;
+   flex: 1;
+   flex-direction: row;
+`
+
+const PinWrapper = styled(View)`
+   position: absolute;
+   top: 2px;
+   right: 0;
 `
 
 const DateText = styled(Text)`
@@ -53,27 +69,29 @@ const DateText = styled(Text)`
 `
 
 const ConversationListItemWrapper = styled(GestureHandlerRootView)`
-flex: 1;
+   flex: 1;
 `
 
-const ConversationListItem = ({
-   id,
-   interlocutor: { name, img, description },
-   latestMessage: { text: lastMsgText, createdAt: date },
-   onSwipeableOpen,
-   isOpen,
-}) => {
+const pinIco = `<svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.12954 7.66088L8.71988 10.2512L3.92259 17.0764L17.0766 3.92233L15.3729 2.21865C14.9281 1.77382 14.1879 1.84531 13.8365 2.36705L11.2876 6.15072C8.60046 5.63814 6.88667 6.50312 6.1665 6.99811C5.93893 7.15453 5.93428 7.46562 6.12954 7.66088ZM13.3384 14.8698L10.7481 12.2794L3.92296 17.0767L17.077 3.9227L18.7807 5.62638C19.2255 6.07121 19.154 6.81139 18.6323 7.16286L14.8486 9.71175C15.3612 12.3989 14.4962 14.1127 14.0012 14.8328C13.8448 15.0604 13.5337 15.065 13.3384 14.8698Z" fill="#A8A8A8"/>
+</svg>`
+
+const ConversationListItem = ({ conversation, onSwipeableOpen, isOpen }) => {
+   const {
+      id,
+      interlocutor: { name, img, description },
+      isPinned,
+      latestMessage: { text: lastMsgText, createdAt: date },
+   } = conversation
    const [isModalVisible, setIsModalVisible] = useState(false)
    const swipeableRef = useRef(null)
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
+   const pinnedConversation = useAppSelector(getPinnedConversation)
    const { label } = stringAvatar(name)
    const dispatch = useAppDispatch()
-   const selectedInterlocutor = useAppSelector(getSelectedInterlocutor)
-
    const handlePress = () => {
       navigation.navigate(SCREENS_NAME.CONVERSATION, { conversationId: id })
    }
-
    const openModal = () => {
       setIsModalVisible(true)
       dispatch(selectInterlocutor({ name, description, id }))
@@ -87,11 +105,15 @@ const ConversationListItem = ({
       try {
          await dispatch(removeConversation(id)).unwrap()
          closeModal()
-         // await dispatch(fetchConversations()).unwrap()
       } catch (error) {
          console.error('Error removing conversation:', error)
       }
    }
+   const handlePin = useCallback(() => {
+      dispatch(pinConversation({ id, prevId: pinnedConversation?.id || '' }))
+      dispatch(selectPinnedConversation(conversation))
+      swipeableRef.current.close()
+   }, [dispatch, id, pinnedConversation, conversation])
 
    useEffect(() => {
       if (!isOpen && swipeableRef.current) {
@@ -105,11 +127,11 @@ const ConversationListItem = ({
             ref={swipeableRef}
             renderRightActions={(progress, dragX) => (
                <RightActions
-                  // @ts-ignore
+                  // @ts-expect-error
                   progress={progress}
                   dragX={dragX}
                   onPressDelete={openModal}
-                  onPressPin={() => console.log('Pin conversation')}
+                  onPressPin={handlePin}
                />
             )}
             onSwipeableOpen={onSwipeableOpen}
@@ -122,9 +144,16 @@ const ConversationListItem = ({
                         <MessageTitleText>{name}</MessageTitleText>
                         <DateText>{date ? formattedDate(date) : ''}</DateText>
                      </LastMessageContainer>
-                     <LastMessageText numberOfLines={2}>
-                        {lastMsgText}
-                     </LastMessageText>
+                     <LastMessageWrapper>
+                        <LastMessageText numberOfLines={2} isPinned={isPinned}>
+                           {lastMsgText}
+                        </LastMessageText>
+                        {isPinned && (
+                           <PinWrapper>
+                              <SvgXml xml={pinIco} />
+                           </PinWrapper>
+                        )}
+                     </LastMessageWrapper>
                   </ConversationListItemContent>
                </ConversationListItemContainer>
             </TouchableRipple>
@@ -138,6 +167,5 @@ const ConversationListItem = ({
       </ConversationListItemWrapper>
    )
 }
-
 
 export default ConversationListItem
