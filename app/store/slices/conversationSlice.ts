@@ -16,6 +16,7 @@ import {
    getAllConversations,
    getInterlocutorsOptions,
    postPinConversation,
+   unPinConversation,
 } from '../../services/api/conversationApi'
 import {
    createAsyncThunk,
@@ -110,6 +111,25 @@ export const pinConversation = createAsyncThunk(
    async (data: IPinProps, { rejectWithValue }) => {
       try {
          const response = await postPinConversation(data)
+         return response.data
+      } catch (e: any) {
+         if (e.status === 400) {
+            return rejectWithValue(e.data.message)
+         }
+
+         if (e instanceof Error) {
+            return rejectWithValue(e.message)
+         }
+         return rejectWithValue('An unknown error occurred')
+      }
+   }
+)
+
+export const unpinConversation = createAsyncThunk(
+   'conversation/unpinConversation',
+   async (id: string, { rejectWithValue }) => {
+      try {
+         const response = await unPinConversation(id)
          return response.data
       } catch (e: any) {
          if (e.status === 400) {
@@ -245,6 +265,28 @@ const conversationSlice = createSlice({
          )
          .addCase(
             pinConversation.rejected,
+            (state, action: PayloadAction<any>) => {
+               state.loading = false
+               state.addStatus = FAILED
+               state.error = action.payload
+               state.pinnedConversation = null
+            }
+         )
+         .addCase(unpinConversation.pending, state => {
+            state.loading = true
+            state.addStatus = LOADING
+         })
+         .addCase(
+            unpinConversation.fulfilled,
+            (state, action: PayloadAction<any>) => {
+               state.loading = false
+               state.addStatus = SUCCEEDED
+               state.pinnedConversation = null
+               state.list = action.payload.list
+            }
+         )
+         .addCase(
+            unpinConversation.rejected,
             (state, action: PayloadAction<any>) => {
                state.loading = false
                state.addStatus = FAILED

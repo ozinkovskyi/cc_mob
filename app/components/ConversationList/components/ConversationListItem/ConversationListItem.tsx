@@ -18,6 +18,7 @@ import {
    removeConversation,
    selectInterlocutor,
    selectPinnedConversation,
+   unpinConversation,
 } from '../../../../store/slices/conversationSlice'
 import { SvgXml } from 'react-native-svg'
 
@@ -115,6 +116,14 @@ const ConversationListItem = ({ conversation, onSwipeableOpen, isOpen }) => {
       swipeableRef.current.close()
    }, [dispatch, id, pinnedConversation, conversation])
 
+   const handleUnpin = useCallback(() => {
+      if (isPinned) {
+         dispatch(unpinConversation(id))
+         dispatch(selectPinnedConversation(null))
+      }
+      swipeableRef.current.close()
+   }, [dispatch, id, pinnedConversation, conversation])
+
    useEffect(() => {
       if (!isOpen && swipeableRef.current) {
          swipeableRef.current.close()
@@ -132,6 +141,8 @@ const ConversationListItem = ({ conversation, onSwipeableOpen, isOpen }) => {
                   dragX={dragX}
                   onPressDelete={openModal}
                   onPressPin={handlePin}
+                  onPressUnpin={handleUnpin}
+                  isPinned={isPinned}
                />
             )}
             onSwipeableOpen={onSwipeableOpen}

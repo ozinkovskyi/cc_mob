@@ -33,6 +33,14 @@ export const postPinConversation = async (data: IPinProps) => {
    }
 }
 
+export const unPinConversation = async (id: string) => {
+   try {
+      return await api.put('/conversation/unpin', { id })
+   } catch (e) {
+      throw e
+   }
+}
+
 export const getAllConversations = async () => {
    return api.get('/conversation')
 }
