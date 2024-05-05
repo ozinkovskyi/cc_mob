@@ -27,6 +27,6 @@ export const updatePass = async (
       return await api.put<AuthResponse>('/password/change', data)
    } catch (e) {
       console.error(e)
-      return Promise.reject(e)
+      return await Promise.reject(e)
    }
 }

@@ -12,7 +12,7 @@ export const setAccessToken = async (token: string) => {
 }
 
 export const getAccessToken = async (): Promise<string | null> =>
-   AsyncStorage.getItem(ACCESS_TOKEN_KEY)
+   await AsyncStorage.getItem(ACCESS_TOKEN_KEY)
 
 export const clearTokens = async () => {
    await AsyncStorage.removeItem(ACCESS_TOKEN_KEY)

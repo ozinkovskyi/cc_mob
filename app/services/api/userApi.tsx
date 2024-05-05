@@ -14,7 +14,7 @@ export const registration = async (
       })
    } catch (e) {
       console.error(e)
-      return Promise.reject(e)
+      return await Promise.reject(e)
    }
 }
 
@@ -29,7 +29,7 @@ export const login = async (
       })
    } catch (e) {
       console.error(e)
-      return Promise.reject(e)
+      return await Promise.reject(e)
    }
 }
 
@@ -38,19 +38,19 @@ export const logout = async (): Promise<void> => {
       return await api.post('/user/logout')
    } catch (e) {
       console.error(e)
-      return Promise.reject(e)
+      return await Promise.reject(e)
    }
 }
 
 export const sendReport = async (description: string, title: string) => {
    try {
-      return api.post('/report', {
+      return await api.post('/report', {
          title,
          description,
       })
    } catch (e) {
       console.error(e)
-      return Promise.reject(e)
+      return await Promise.reject(e)
    }
 }
 
@@ -59,19 +59,19 @@ export const activateAccount = async (link: string): Promise<AxiosResponse> => {
       return await axios.get<AuthResponse>(`${API_URL}/user/activate/${link}`)
    } catch (e) {
       console.error(e)
-      return Promise.reject(e)
+      return await Promise.reject(e)
    }
 }
 
 export const resetPass = async (token: string, newPassword: string) => {
    try {
-      return api.post('/user/reset', {
+      return await api.post('/user/reset', {
          token,
          newPassword,
       })
    } catch (e) {
       console.error(e)
-      return Promise.reject(e)
+      return await Promise.reject(e)
    }
 }
 
@@ -84,7 +84,7 @@ export const checkMail = async (email: string): Promise<AxiosResponse> => {
       })
    } catch (e) {
       console.error(e)
-      return Promise.reject(e)
+      return await Promise.reject(e)
    }
 }
 
@@ -93,6 +93,6 @@ export const deleteUser = async (): Promise<AxiosResponse> => {
       return await api.delete(`${API_URL}/user`)
    } catch (e) {
       console.error(e)
-      return Promise.reject(e)
+      return await Promise.reject(e)
    }
 }

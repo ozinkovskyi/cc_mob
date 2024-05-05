@@ -20,7 +20,7 @@ export const checkAuth = async (): Promise<AxiosResponse<AuthResponse>> => {
       return await axios.get<AuthResponse>(`${API_URL}/user/refresh`)
    } catch (e) {
       console.error(e)
-      return Promise.reject(e)
+      return await Promise.reject(e)
    }
 }
 
@@ -28,19 +28,19 @@ api.interceptors.response.use(
    config => config,
    async error => {
       if (error.response.status === 400) {
-         return Promise.reject(error.response)
+         return await Promise.reject(error.response)
       }
 
       if (error.response.status === 401) {
          try {
             const originalRequest = error.config
             await checkAuth().then(res => setAccessToken(res.data.accessToken))
-            return api.request(originalRequest)
+            return await api.request(originalRequest)
          } catch (e) {
             console.error(e)
          }
       }
-      return Promise.reject(error)
+      return await Promise.reject(error)
    }
 )
 

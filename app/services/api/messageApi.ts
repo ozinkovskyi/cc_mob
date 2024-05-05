@@ -4,20 +4,32 @@ import api from '../apiService'
 const url = '/message'
 
 export const createMessage = async (conversationId: string, text: string) => {
-   return api.post(url, { text, conversation_id: conversationId })
+   try {
+      return await api.post(url, { text, conversation_id: conversationId })
+   } catch (e) {
+      throw e
+   }
 }
 
 export const getAllMessages = async (conversationId: string) => {
-   const params: IGetMessagesParams = {
-      conversation_id: conversationId,
+   try {
+      const params: IGetMessagesParams = {
+         conversation_id: conversationId,
+      }
+      return await api.get(url, { params })
+   } catch (e) {
+      throw e
    }
-   return api.get(url, { params })
 }
 
 export const deleteMessage = async (
    conversationId: string,
    messageId: string
 ) => {
-   const data = { conversation_id: conversationId, id: messageId }
-   await api.delete(url, { data })
+   try {
+      const data = { conversation_id: conversationId, id: messageId }
+      return await api.delete(url, { data })
+   } catch (e) {
+      throw e
+   }
 }

@@ -13,6 +13,7 @@ import {
 import {
    createConversation,
    deleteConversation,
+   deleteConversations,
    getAllConversations,
    getInterlocutorsOptions,
    postPinConversation,
@@ -42,6 +43,8 @@ const initialState: IConversationState & ConversationLoadingStatus = {
    loading: false,
    error: null,
    pinnedConversation: null,
+   isEdit: false,
+   selectedConversationIds: [],
    selectedConversation: {
       id: '',
       user_id: '',
@@ -152,10 +155,38 @@ export const removeConversation = createAsyncThunk(
    }
 )
 
+export const removeConversations = createAsyncThunk(
+   'conversation/removeConversations',
+   async (data: string[]) => {
+      const response = await deleteConversations(data)
+      return response.data
+   }
+)
+
 const conversationSlice = createSlice({
    name: 'conversation',
    initialState,
    reducers: {
+      toggleIsEdit: (state, action: PayloadAction<boolean>) => {
+         state.isEdit = action.payload
+      },
+      removeItemFromSelectedConversationIds: (
+         state,
+         action: PayloadAction<string>
+      ) => {
+         state.selectedConversationIds = state.selectedConversationIds.filter(
+            item => item !== action.payload
+         )
+      },
+      addItemToSelectedConversationIds: (
+         state,
+         action: PayloadAction<string>
+      ) => {
+         state.selectedConversationIds.push(action.payload)
+      },
+      clearSelectedConversationIds: state => {
+         state.selectedConversationIds = []
+      },
       removeSelectedInterlocutor: (state, action: PayloadAction<any>) => {
          state.options = action.payload
       },
@@ -320,17 +351,46 @@ const conversationSlice = createSlice({
                state.error = action.payload
             }
          )
+         .addCase(removeConversations.pending, state => {
+            state.loading = true
+            state.deleteStatus = LOADING
+         })
+         .addCase(
+            removeConversations.fulfilled,
+            (state, action: PayloadAction<IConversation[]>) => {
+               state.loading = false
+               state.deleteStatus = SUCCEEDED
+               state.list = action.payload
+            }
+         )
+         .addCase(
+            removeConversations.rejected,
+            (state, action: PayloadAction<any>) => {
+               state.loading = false
+               state.deleteStatus = FAILED
+               state.error = action.payload
+            }
+         )
    },
 })
 export const {
+   toggleIsEdit,
+   addItemToSelectedConversationIds,
+   removeItemFromSelectedConversationIds,
+   clearSelectedConversationIds,
    selectPinnedConversation,
-   removeSelectedInterlocutor,
    selectInterlocutor,
+   removeSelectedInterlocutor,
    selectConversation,
    moveBackToList,
    setPrevConversationId,
    removeInterlocutorsOptions,
 } = conversationSlice.actions
+
+export const getIsEdit = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.conversation.isEdit
+)
 
 export const getConversationsList = createSelector(
    (state: IGlobalState) => state,
@@ -341,9 +401,9 @@ export const getOptionsList = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.conversation.options
 )
-export const selectedConversation = createSelector(
+export const getSelectedConversationIds = createSelector(
    (state: IGlobalState) => state,
-   (state: IGlobalState) => state.conversation.selectedConversation
+   (state: IGlobalState) => state.conversation.selectedConversationIds
 )
 export const getPinnedConversation = createSelector(
    (state: IGlobalState) => state,

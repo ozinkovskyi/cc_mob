@@ -10,7 +10,7 @@ export const getInterlocutorsOptions = async (
 ) => {
    try {
       const { name, description } = interlocutor
-      return api.get('/conversation/options', {
+      return await api.get('/conversation/options', {
          params: { name, ...(description && { description }) },
       })
    } catch (e) {
@@ -42,9 +42,25 @@ export const unPinConversation = async (id: string) => {
 }
 
 export const getAllConversations = async () => {
-   return api.get('/conversation')
+   try {
+      return await api.get('/conversation')
+   } catch (e) {
+      throw e
+   }
 }
 
-export const deleteConversation = (id: string) => {
-   return api.delete('/conversation', { data: { id } })
+export const deleteConversation = async (id: string) => {
+   try {
+      return await api.delete('/conversation', { data: { id } })
+   } catch (e) {
+      throw e
+   }
+}
+
+export const deleteConversations = async (data: string[]) => {
+   try {
+      return await api.delete('/conversations', { data })
+   } catch (e) {
+      throw e
+   }
 }

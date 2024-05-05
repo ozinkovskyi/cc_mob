@@ -7,16 +7,16 @@ export const updateProfile = async (data: ProfileData) => {
       return response.data
    } catch (e) {
       console.error(e)
-      return Promise.reject(e)
+      return await Promise.reject(e)
    }
 }
 
 export const getProfile = async () => {
    try {
-      return api.get('/profile')
+      return await api.get('/profile')
    } catch (e) {
       console.error(e)
-      return Promise.reject(e)
+      return await Promise.reject(e)
    }
 }
 
@@ -28,7 +28,7 @@ export const uploadAvatar = async (avatarFile: File) => {
       return response.data
    } catch (e) {
       console.error(e)
-      return Promise.reject(e)
+      return await Promise.reject(e)
    }
 }
 
@@ -38,6 +38,6 @@ export const deleteAvatar = async () => {
       return response.data
    } catch (e) {
       console.error(e)
-      return Promise.reject(e)
+      return await Promise.reject(e)
    }
 }

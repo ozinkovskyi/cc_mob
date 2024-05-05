@@ -1,10 +1,18 @@
-import React from 'react'
-import { Dimensions, View } from 'react-native'
+import React, { memo, useRef } from 'react'
+import { Animated, Dimensions, View } from 'react-native'
 import styled from 'styled-components/native'
 import { Text } from 'react-native-paper'
-import CreateButton from '../CreateButton/CreateButton'
 import theme from '../../../../theme'
 import SearchInput from '../Search/Search'
+import {
+   clearSelectedConversationIds,
+   getIsEdit,
+   getSelectedConversationIds,
+   removeConversations,
+   toggleIsEdit,
+} from '../../../store/slices/conversationSlice'
+import { useAppDispatch, useAppSelector } from '../../../hooks'
+import CreateButton from '../CreateButton/CreateButton'
 
 const screenWidth = Dimensions.get('window').width
 
@@ -28,12 +36,10 @@ const ChatHeaderSecondRow = styled(View)`
 `
 
 const ChatHeaderText = styled(Text)`
+   position: absolute;
+   right: 42%;
    ${theme.typography.body5};
    ${theme.fonts.bold};
-`
-const ChatEditText = styled(Text)`
-   ${theme.typography.body5};
-   ${theme.fonts.medium};
 `
 
 const CreateBtnWrapper = styled(View)`
@@ -48,15 +54,110 @@ const ChatHeaderLine = styled(View)`
    border-color: ${theme.colors.surface};
 `
 
-const ChatHeader = () => {
+const AnimatedText = styled(Animated.Text)`
+   ${theme.typography.body5};
+   ${theme.fonts.medium};
+   color: ${({ isEdit }) => (isEdit ? theme.colors.error : theme.colors.text)};
+`
+const DoneWrapper = styled(Animated.createAnimatedComponent(View))`
+   margin: 0 0 12px 0;
+   height: 40px;
+   align-items: center;
+   justify-content: flex-end;
+   padding: 0 0 2px 0;
+`
+const DoneText = styled(Animated.Text)`
+   ${theme.typography.body5};
+   ${theme.fonts.medium};
+`
+
+const ChatHeader = memo(() => {
+   const isEdit = useAppSelector(getIsEdit)
+   const opacityAnim = useRef(new Animated.Value(1)).current
+   const selectedConversationIds = useAppSelector(getSelectedConversationIds)
+   const dispatch = useAppDispatch()
+   const handleOpen = () => {
+      Animated.timing(opacityAnim, {
+         toValue: 0,
+         duration: 50,
+         useNativeDriver: true,
+      }).start(() => {
+         dispatch(toggleIsEdit(!isEdit))
+
+         Animated.timing(opacityAnim, {
+            toValue: 1,
+            duration: 50,
+            useNativeDriver: true,
+         }).start(() => {
+            opacityAnim.setValue(1)
+         })
+      })
+   }
+
+   const handleClose = () => {
+      Animated.timing(opacityAnim, {
+         toValue: 0,
+         duration: 50,
+         useNativeDriver: true,
+      }).start(() => {
+         dispatch(toggleIsEdit(!isEdit))
+         dispatch(clearSelectedConversationIds())
+         // unselected checkbox
+         Animated.timing(opacityAnim, {
+            toValue: 1,
+            duration: 50,
+            useNativeDriver: true,
+         }).start(() => {
+            opacityAnim.setValue(1)
+         })
+      })
+   }
+
+   const handleDelete = async () => {
+      if (!selectedConversationIds.length) return
+
+      await dispatch(removeConversations(selectedConversationIds)).unwrap()
+
+      Animated.timing(opacityAnim, {
+         toValue: 0,
+         duration: 50,
+         useNativeDriver: true,
+      }).start(() => {
+         Animated.timing(opacityAnim, {
+            toValue: 1,
+            duration: 50,
+            useNativeDriver: true,
+         }).start(() => {
+            opacityAnim.setValue(1)
+         })
+      })
+   }
+
    return (
       <ChatHeaderContainer>
          <ChatHeaderFirstRow>
-            <ChatEditText>Edit</ChatEditText>
+            <AnimatedText
+               style={{ opacity: opacityAnim }}
+               onPress={isEdit ? handleDelete : handleOpen}
+               isEdit={isEdit}
+            >
+               {isEdit ? 'Delete' : 'Edit'}
+            </AnimatedText>
             <ChatHeaderText>Chats</ChatHeaderText>
-            <CreateBtnWrapper>
-               <CreateButton />
-            </CreateBtnWrapper>
+            {isEdit ? (
+               <DoneWrapper>
+                  <DoneText
+                     onPress={handleClose}
+                     style={{ opacity: opacityAnim }}
+                  >
+                     Done
+                  </DoneText>
+               </DoneWrapper>
+            ) : (
+               <CreateBtnWrapper>
+                  <CreateButton />
+               </CreateBtnWrapper>
+            )}
          </ChatHeaderFirstRow>
          <ChatHeaderSecondRow>
             <SearchInput />
@@ -64,6 +165,6 @@ const ChatHeader = () => {
          <ChatHeaderLine />
       </ChatHeaderContainer>
    )
-}
+})
 
 export default ChatHeader
