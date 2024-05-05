@@ -1,4 +1,4 @@
-import React, { memo, useRef } from 'react'
+import React, { memo, useRef, useState } from 'react'
 import { Animated, Dimensions, View } from 'react-native'
 import styled from 'styled-components/native'
 import { Text } from 'react-native-paper'
@@ -13,6 +13,7 @@ import {
 } from '../../../store/slices/conversationSlice'
 import { useAppDispatch, useAppSelector } from '../../../hooks'
 import CreateButton from '../CreateButton/CreateButton'
+import DeleteConversationsModal from '../../Modals/DeleteConversationsModal/DeleteConversationsModal'
 
 const screenWidth = Dimensions.get('window').width
 
@@ -57,7 +58,12 @@ const ChatHeaderLine = styled(View)`
 const AnimatedText = styled(Animated.Text)`
    ${theme.typography.body5};
    ${theme.fonts.medium};
-   color: ${({ isEdit }) => (isEdit ? theme.colors.error : theme.colors.text)};
+   color: ${({ isEdit, isDisabled }) =>
+      isEdit && isDisabled
+         ? theme.colors.textSecondary
+         : isEdit
+           ? theme.colors.error
+           : theme.colors.text};
 `
 const DoneWrapper = styled(Animated.createAnimatedComponent(View))`
    margin: 0 0 12px 0;
@@ -72,6 +78,7 @@ const DoneText = styled(Animated.Text)`
 `
 
 const ChatHeader = memo(() => {
+   const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
    const isEdit = useAppSelector(getIsEdit)
    const opacityAnim = useRef(new Animated.Value(1)).current
    const selectedConversationIds = useAppSelector(getSelectedConversationIds)
@@ -102,7 +109,6 @@ const ChatHeader = memo(() => {
       }).start(() => {
          dispatch(toggleIsEdit(!isEdit))
          dispatch(clearSelectedConversationIds())
-         // unselected checkbox
          Animated.timing(opacityAnim, {
             toValue: 1,
             duration: 50,
@@ -112,7 +118,15 @@ const ChatHeader = memo(() => {
          })
       })
    }
+   const handleOpenModal = () => {
+      if (selectedConversationIds.length) {
+         setIsOpenModal(true)
+      }
+   }
 
+   const handleCloseModal = () => {
+      setIsOpenModal(false)
+   }
    const handleDelete = async () => {
       if (!selectedConversationIds.length) return
 
@@ -138,8 +152,9 @@ const ChatHeader = memo(() => {
          <ChatHeaderFirstRow>
             <AnimatedText
                style={{ opacity: opacityAnim }}
-               onPress={isEdit ? handleDelete : handleOpen}
+               onPress={isEdit ? handleOpenModal : handleOpen}
                isEdit={isEdit}
+               isDisabled={!selectedConversationIds.length}
             >
                {isEdit ? 'Delete' : 'Edit'}
             </AnimatedText>
@@ -163,6 +178,11 @@ const ChatHeader = memo(() => {
             <SearchInput />
          </ChatHeaderSecondRow>
          <ChatHeaderLine />
+         <DeleteConversationsModal
+            onClose={handleCloseModal}
+            onPress={handleDelete}
+            isVisible={isOpenModal}
+         />
       </ChatHeaderContainer>
    )
 })

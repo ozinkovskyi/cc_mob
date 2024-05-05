@@ -35,7 +35,7 @@ const tabScreens: ITab[] = [
       component: Chats,
       options: {
          headerTitle: ()=> <ChatHeader/>,
-
+         title: 'Chats',
          headerStyle: {
             backgroundColor: theme.colors.background,
             height: 155,
