@@ -212,7 +212,10 @@ const ConversationListItem: React.FC<Props> = memo(
             </ConversationListItemWrapper>
          </ConversationListItemAnimated>
       )
-   }
+   },
+   (prevProps, nextProps) =>
+      prevProps.conversation === nextProps.conversation &&
+      prevProps.isOpen === nextProps.isOpen
 )
 
 export default ConversationListItem

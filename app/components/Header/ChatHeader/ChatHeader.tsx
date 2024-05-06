@@ -97,6 +97,7 @@ const ChatHeader = memo(() => {
    const toggleEdit = useCallback(() => {
       animateOpacity(0, () => {
          dispatch(toggleIsEdit(!isEdit))
+         dispatch(clearSelectedConversationIds())
          animateOpacity(1, () => {})
       })
    }, [dispatch, isEdit, animateOpacity])
