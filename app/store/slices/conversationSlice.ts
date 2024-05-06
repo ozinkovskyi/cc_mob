@@ -360,7 +360,12 @@ const conversationSlice = createSlice({
             (state, action: PayloadAction<IConversation[]>) => {
                state.loading = false
                state.deleteStatus = SUCCEEDED
-               state.list = action.payload
+               state.list = state.list.filter(
+                  conversation =>
+                     !state.selectedConversationIds.includes(conversation.id)
+               )
+               console.log(action.payload, '<<<<<')
+               // state.list = action.payload
             }
          )
          .addCase(

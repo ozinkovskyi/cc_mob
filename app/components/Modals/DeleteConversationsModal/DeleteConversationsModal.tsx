@@ -18,12 +18,6 @@ const ModalContainer = styled(View)`
    background: transparent;
    gap: 8px;
 `
-const FirstModalRow = styled(View)`
-   border-radius: 14px;
-   padding: 12px 0 0 0;
-   align-items: center;
-   justify-content: flex-end;
-`
 
 const SecondModalRow = styled(View)`
    border-radius: 14px;
@@ -38,13 +32,6 @@ const DeleteButton = styled(TouchableOpacity)`
    justify-content: center;
    align-items: center;
    border-radius: 0 0 14px 14px;
-`
-
-const DivideLine = styled(View)`
-   margin: 12px 0 0 0;
-   width: 100%;
-   height: 1px;
-   background: ${theme.colors.placeholder};
 `
 
 const DeleteText = styled(Text)`
@@ -68,20 +55,6 @@ const CancelText = styled(Text)`
    color: ${theme.colors.text};
 `
 
-const ModalTitleText = styled(Text)`
-   ${theme.typography.body5};
-   ${theme.fonts.bold};
-   line-height: 21px;
-`
-
-const ModalSubtitleText = styled(Text)`
-   ${theme.typography.body4};
-   ${theme.fonts.regular};
-   line-height: 21px;
-   padding: 0 24px;
-   text-align: center;
-`
-
 const BlurWrapper = styled(BlurView)`
    width: 100%;
    border-radius: 14px;
@@ -99,9 +72,9 @@ const DeleteConversationsModal = ({ onClose, onPress, isVisible }) => {
          <ModalBackground onPress={onClose}>
             <ModalContainer>
                <BlurWrapper intensity={20}>
-                     <DeleteButton onPress={onPress}>
-                        <DeleteText>Delete</DeleteText>
-                     </DeleteButton>
+                  <DeleteButton onPress={onPress}>
+                     <DeleteText>Delete</DeleteText>
+                  </DeleteButton>
                </BlurWrapper>
                <BlurWrapper intensity={20}>
                   <SecondModalRow>

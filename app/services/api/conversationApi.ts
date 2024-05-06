@@ -57,9 +57,11 @@ export const deleteConversation = async (id: string) => {
    }
 }
 
-export const deleteConversations = async (data: string[]) => {
+export const deleteConversations = async (conversationIds: string[]) => {
    try {
-      return await api.delete('/conversations', { data })
+      return await api.delete('/conversation/multiple', {
+         data: { conversationIds },
+      })
    } catch (e) {
       throw e
    }

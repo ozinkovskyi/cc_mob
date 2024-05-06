@@ -1,4 +1,4 @@
-import React, { memo, useRef, useState } from 'react'
+import React, { memo, useCallback, useRef, useState } from 'react'
 import { Animated, Dimensions, View } from 'react-native'
 import styled from 'styled-components/native'
 import { Text } from 'react-native-paper'
@@ -24,16 +24,11 @@ const ChatHeaderContainer = styled(View)`
    align-content: center;
 `
 
-const ChatHeaderFirstRow = styled(View)`
+const Row = styled(View)`
    width: 100%;
    flex-direction: row;
    align-items: center;
    justify-content: space-between;
-`
-
-const ChatHeaderSecondRow = styled(View)`
-   align-items: center;
-   width: 100%;
 `
 
 const ChatHeaderText = styled(Text)`
@@ -65,6 +60,7 @@ const AnimatedText = styled(Animated.Text)`
            ? theme.colors.error
            : theme.colors.text};
 `
+
 const DoneWrapper = styled(Animated.createAnimatedComponent(View))`
    margin: 0 0 12px 0;
    height: 40px;
@@ -72,87 +68,64 @@ const DoneWrapper = styled(Animated.createAnimatedComponent(View))`
    justify-content: flex-end;
    padding: 0 0 2px 0;
 `
+
 const DoneText = styled(Animated.Text)`
    ${theme.typography.body5};
    ${theme.fonts.medium};
 `
 
 const ChatHeader = memo(() => {
-   const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
+   const [isOpenModal, setIsOpenModal] = useState(false)
    const isEdit = useAppSelector(getIsEdit)
    const opacityAnim = useRef(new Animated.Value(1)).current
    const selectedConversationIds = useAppSelector(getSelectedConversationIds)
    const dispatch = useAppDispatch()
-   const handleOpen = () => {
-      Animated.timing(opacityAnim, {
-         toValue: 0,
-         duration: 50,
-         useNativeDriver: true,
-      }).start(() => {
-         dispatch(toggleIsEdit(!isEdit))
 
+   const animateOpacity = useCallback(
+      (toValue, onComplete) => {
          Animated.timing(opacityAnim, {
-            toValue: 1,
+            toValue,
             duration: 50,
             useNativeDriver: true,
          }).start(() => {
-            opacityAnim.setValue(1)
+            onComplete()
          })
-      })
-   }
+      },
+      [opacityAnim]
+   )
 
-   const handleClose = () => {
-      Animated.timing(opacityAnim, {
-         toValue: 0,
-         duration: 50,
-         useNativeDriver: true,
-      }).start(() => {
+   const toggleEdit = useCallback(() => {
+      animateOpacity(0, () => {
          dispatch(toggleIsEdit(!isEdit))
-         dispatch(clearSelectedConversationIds())
-         Animated.timing(opacityAnim, {
-            toValue: 1,
-            duration: 50,
-            useNativeDriver: true,
-         }).start(() => {
-            opacityAnim.setValue(1)
-         })
+         animateOpacity(1, () => {})
       })
-   }
-   const handleOpenModal = () => {
+   }, [dispatch, isEdit, animateOpacity])
+
+   const handleOpenModal = useCallback(() => {
       if (selectedConversationIds.length) {
          setIsOpenModal(true)
       }
-   }
+   }, [selectedConversationIds])
 
-   const handleCloseModal = () => {
+   const handleCloseModal = useCallback(() => {
       setIsOpenModal(false)
-   }
-   const handleDelete = async () => {
-      if (!selectedConversationIds.length) return
+   }, [])
 
-      await dispatch(removeConversations(selectedConversationIds)).unwrap()
-
-      Animated.timing(opacityAnim, {
-         toValue: 0,
-         duration: 50,
-         useNativeDriver: true,
-      }).start(() => {
-         Animated.timing(opacityAnim, {
-            toValue: 1,
-            duration: 50,
-            useNativeDriver: true,
-         }).start(() => {
-            opacityAnim.setValue(1)
-         })
-      })
-   }
+   const handleDelete = useCallback(async () => {
+      if (selectedConversationIds.length) {
+         await dispatch(removeConversations(selectedConversationIds)).unwrap()
+         handleCloseModal()
+         dispatch(toggleIsEdit(!isEdit))
+         dispatch(clearSelectedConversationIds())
+      }
+   }, [selectedConversationIds, dispatch, handleCloseModal, isEdit])
 
    return (
       <ChatHeaderContainer>
-         <ChatHeaderFirstRow>
+         <Row>
             <AnimatedText
                style={{ opacity: opacityAnim }}
-               onPress={isEdit ? handleOpenModal : handleOpen}
+               onPress={isEdit ? handleOpenModal : toggleEdit}
                isEdit={isEdit}
                isDisabled={!selectedConversationIds.length}
             >
@@ -162,7 +135,7 @@ const ChatHeader = memo(() => {
             {isEdit ? (
                <DoneWrapper>
                   <DoneText
-                     onPress={handleClose}
+                     onPress={toggleEdit}
                      style={{ opacity: opacityAnim }}
                   >
                      Done
@@ -173,10 +146,10 @@ const ChatHeader = memo(() => {
                   <CreateButton />
                </CreateBtnWrapper>
             )}
-         </ChatHeaderFirstRow>
-         <ChatHeaderSecondRow>
+         </Row>
+         <Row>
             <SearchInput />
-         </ChatHeaderSecondRow>
+         </Row>
          <ChatHeaderLine />
          <DeleteConversationsModal
             onClose={handleCloseModal}
