@@ -7,6 +7,7 @@ import theme from '../../theme'
 import { SCREENS_NAME } from '../../constants'
 import Conversation from '../screens/Conversation/Conversation'
 import CreateConversationNavigator from './CreateConversationNavigator/CreateConversationNavigator'
+import ConversationHeader from '../components/Header/ConversationHeader/ConversationHeader'
 
 export const routes: IRoute[] = [
    {
@@ -53,15 +54,13 @@ export const routes: IRoute[] = [
       name: SCREENS_NAME.CONVERSATION,
       component: Conversation,
       options: {
+         header: () => <ConversationHeader />,
          title: 'Conversation',
          headerStyle: {
             backgroundColor: theme.colors.surface,
          },
          headerTintColor: theme.colors.text,
-         headerTitleStyle: {
-            fontWeight: 'bold',
-         },
-         headerShadowVisible: false,
+         headerBackVisible: false,
       },
    },
    {

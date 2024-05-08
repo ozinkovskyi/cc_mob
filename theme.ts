@@ -18,7 +18,6 @@ const colors = {
    backdrop: '#121212', // ::TODO:: change to relevant color
 }
 
-
 const fonts = {
    ...DefaultTheme.fonts,
    thin: {

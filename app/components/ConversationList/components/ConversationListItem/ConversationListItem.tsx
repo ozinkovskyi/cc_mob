@@ -108,6 +108,7 @@ const ConversationListItem: React.FC<Props> = memo(
       const { label } = stringAvatar(name)
 
       const handlePress = () => {
+         dispatch(selectInterlocutor({ name, description, id }))
          navigation.navigate(SCREENS_NAME.CONVERSATION, { conversationId: id })
       }
       const openModal = () => {

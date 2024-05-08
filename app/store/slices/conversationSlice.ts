@@ -364,8 +364,6 @@ const conversationSlice = createSlice({
                   conversation =>
                      !state.selectedConversationIds.includes(conversation.id)
                )
-               console.log(action.payload, '<<<<<')
-               // state.list = action.payload
             }
          )
          .addCase(
