@@ -17,7 +17,6 @@ const KeyboardAvoidingContainer = styled(KeyboardAvoidingView)`
 `
 
 export const MessageScrollContainer = styled(ScrollView)`
-   flex: 1;
 `
 
 const Conversation = () => {
@@ -26,9 +25,6 @@ const Conversation = () => {
    } = useRoute<ConversationScreenRouteProp>()
    const list = useAppSelector(selectMessages)
    const dispatch = useAppDispatch()
-   const handleSendMessage = message => {
-      console.log('Sending message:', message)
-   }
 
    useEffect(() => {
       dispatch(fetchMessages(conversationId))
@@ -37,17 +33,14 @@ const Conversation = () => {
    return (
       <KeyboardAvoidingContainer
          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-         keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
+         keyboardVerticalOffset={Platform.OS === 'ios' ? 70 : 0}
       >
          <MessageScrollContainer>
             {list.map(msg => (
                <Message key={msg.id} {...msg} />
             ))}
          </MessageScrollContainer>
-         <ConversationInput
-            onSend={handleSendMessage}
-            conversationId={conversationId}
-         />
+         <ConversationInput conversationId={conversationId} />
       </KeyboardAvoidingContainer>
    )
 }
