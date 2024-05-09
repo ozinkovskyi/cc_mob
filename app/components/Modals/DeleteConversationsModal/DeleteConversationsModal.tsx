@@ -71,12 +71,12 @@ const DeleteConversationsModal = ({ onClose, onPress, isVisible }) => {
       >
          <ModalBackground onPress={onClose}>
             <ModalContainer>
-               <BlurWrapper intensity={20}>
+               <BlurWrapper intensity={60}>
                   <DeleteButton onPress={onPress}>
                      <DeleteText>Delete</DeleteText>
                   </DeleteButton>
                </BlurWrapper>
-               <BlurWrapper intensity={20}>
+               <BlurWrapper intensity={60}>
                   <SecondModalRow>
                      <CancelButton onPress={onClose}>
                         <CancelText>Cancel</CancelText>

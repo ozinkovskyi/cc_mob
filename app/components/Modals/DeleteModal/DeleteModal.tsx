@@ -98,7 +98,7 @@ const DeleteModal = ({ onClose, onPress, isVisible, name }) => {
       >
          <ModalBackground onPress={onClose}>
             <ModalContainer>
-               <BlurWrapper intensity={20}>
+               <BlurWrapper intensity={60}>
                   <FirstModalRow>
                      <ModalTitleText>Delete Chat</ModalTitleText>
                      <ModalSubtitleText>
@@ -110,7 +110,7 @@ const DeleteModal = ({ onClose, onPress, isVisible, name }) => {
                      </DeleteButton>
                   </FirstModalRow>
                </BlurWrapper>
-               <BlurWrapper intensity={20}>
+               <BlurWrapper intensity={60}>
                   <SecondModalRow>
                      <CancelButton onPress={onClose}>
                         <CancelText>Cancel</CancelText>
