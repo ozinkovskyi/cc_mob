@@ -1,32 +1,25 @@
-import React from 'react'
+import React, { RefObject, useEffect, useRef, useState } from 'react'
 import styled from 'styled-components/native'
-import theme from '../../../theme'
-import { IMessage, Role } from '../../models/storeModels/IMessage'
-import { Text, View } from 'react-native'
-import { formattedDate } from '../../utils'
+import { IMessage } from '../../models/storeModels/IMessage'
+import { Dimensions, View } from 'react-native'
+import MessageContextModal from '../Modals/MessageContextModal/MessageContextModal'
+import * as Haptics from 'expo-haptics'
+import MessageContent from './components/MessageContent/MessageContent'
 
-const MessageContainer = styled(View)<{ role: Role; shiftDate: boolean }>`
-   max-width: 85%;
-   align-self: ${({ role }) => (role === 'user' ? 'flex-end' : 'flex-start')};
-   margin: 5px 10px;
-   background-color: ${({ role }) =>
-      role === 'user' ? theme.colors.accent : theme.colors.placeholder};
-   padding: 10px;
-   border-radius: 24px;
+const MessageWrapper = styled(View)`
+   position: relative;
+   z-index: 0;
 `
 
-const MessageText = styled(Text)`
-   ${theme.typography.body1};
-
-   color: ${theme.colors.text};
-`
-
-const DateWrapper = styled(View)``
-const DateText = styled(Text)`
-   color: ${theme.colors.textSecondary};
-   font-size: 12px;
-   text-align: right;
-`
+export interface IMessageContentProps {
+   onLongPress: () => void
+   messageRef?: RefObject<View>
+   messageStyle?: object
+   elevated: boolean
+   role: string
+   text: string
+   date: string
+}
 
 const Message = ({
    id,
@@ -37,11 +30,84 @@ const Message = ({
    updatedAt,
    role,
 }: IMessage) => {
+   const [menuVisible, setMenuVisible] = useState<boolean>(false)
+   const [modalStyle, setModalStyle] = useState(null)
+   const [messageModalStyle, setMessageModalStyle] = useState(null)
+   const windowHeight = Dimensions.get('window').height
+   const windowWidth = Dimensions.get('window').width
+   const messageRef = useRef(null)
+
+   const toggleMenu = () => {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
+      setMenuVisible(!menuVisible)
+   }
+
+   useEffect(() => {
+      if (menuVisible && messageRef.current) {
+         messageRef.current.measure((x, y, width, height, pageX, pageY) => {
+            const padding = 10
+            const isTopHalf = padding + pageY + height / 2 < windowHeight / 2
+            const modalContentHeight = 120
+            const modalContentWidth = 250
+            const isBigMessage = height >= windowHeight / 2 + 100
+            const bottom = isBigMessage
+               ? windowHeight / 2 - modalContentHeight - padding
+               : windowHeight - pageY + padding
+
+            const newModalStyle = {
+               position: 'absolute',
+               left:
+                  role === 'user'
+                     ? windowWidth - modalContentWidth - padding
+                     : padding,
+               right: 0,
+               top: isTopHalf ? pageY + height + padding : undefined,
+               bottom: isTopHalf ? undefined : bottom,
+            }
+            setModalStyle(newModalStyle)
+         })
+      }
+   }, [menuVisible, role, windowHeight, windowWidth])
+
+   useEffect(() => {
+      if (menuVisible && messageRef.current) {
+         messageRef.current.measure((x, y, width, height, pageX, pageY) => {
+            const isTopHalf = pageY + height / 2 < windowHeight / 2
+            const isBigMessage = height >= windowHeight / 2 + 100
+            const bottom = isBigMessage
+               ? windowHeight / 2
+               : windowHeight - pageY - height - 5
+            setMessageModalStyle({
+               position: 'absolute',
+               left: 0,
+               right: 0,
+               top: isTopHalf ? pageY - 5 : undefined,
+               bottom: isTopHalf ? undefined : bottom,
+            })
+         })
+      }
+   }, [menuVisible, role, windowHeight, windowWidth])
+
+   const messageProps: IMessageContentProps = {
+      onLongPress: toggleMenu,
+      messageRef: messageRef,
+      elevated: menuVisible,
+      role: role,
+      text: text,
+      date: date,
+      messageStyle: messageModalStyle,
+   }
+
    return (
-      <MessageContainer role={role} shiftDate={true}>
-         <MessageText>{text}</MessageText>
-         <DateText>{formattedDate(date)}</DateText>
-      </MessageContainer>
+      <MessageWrapper>
+         <MessageContent {...messageProps} />
+         <MessageContextModal
+            visible={menuVisible}
+            onClose={toggleMenu}
+            style={modalStyle}
+            messageProps={messageProps}
+         />
+      </MessageWrapper>
    )
 }
 

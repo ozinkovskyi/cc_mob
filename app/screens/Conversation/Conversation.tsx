@@ -16,8 +16,7 @@ const KeyboardAvoidingContainer = styled(KeyboardAvoidingView)`
    background-color: ${theme.colors.background};
 `
 
-export const MessageScrollContainer = styled(ScrollView)`
-`
+export const MessageScrollContainer = styled(ScrollView)``
 
 const Conversation = () => {
    const {
