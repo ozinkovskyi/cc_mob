@@ -18,11 +18,11 @@ const MessageContextMenuItemText = styled(Text)`
       isDelete ? theme.colors.error : theme.colors.text};
 `
 
-const MessageContextMenuItem = ({ label, icon }) => {
+const MessageContextMenuItem = ({ label, icon, onPress }) => {
    const isDelete = label === 'Delete'
 
    return (
-      <MessageContextMenuItemContainer>
+      <MessageContextMenuItemContainer onPress={onPress}>
          <MessageContextMenuItemText isDelete={isDelete}>
             {label}
          </MessageContextMenuItemText>

@@ -1,11 +1,20 @@
-import React, { RefObject, useEffect, useRef, useState } from 'react'
+import React, { lazy, RefObject, useEffect, useRef, useState } from 'react'
 import styled from 'styled-components/native'
 import { IMessage } from '../../models/storeModels/IMessage'
 import { Dimensions, View } from 'react-native'
 import MessageContextModal from '../Modals/MessageContextModal/MessageContextModal'
 import * as Haptics from 'expo-haptics'
 import MessageContent from './components/MessageContent/MessageContent'
+import {
+   selectIsDeleteOpen,
+   toggleMessageModal,
+} from '../../store/slices/modalSlice.ts'
+import { useAppDispatch, useAppSelector } from '../../hooks'
+import { removeMessage } from '../../store/slices/messageSlice'
 
+const LazyBaseDeleteModal = lazy(
+   () => import('../Modals/BaseDeleteModal/BaseDeleteModal')
+)
 const MessageWrapper = styled(View)`
    position: relative;
    z-index: 0;
@@ -36,10 +45,22 @@ const Message = ({
    const windowHeight = Dimensions.get('window').height
    const windowWidth = Dimensions.get('window').width
    const messageRef = useRef(null)
-
+   const isVisible = useAppSelector(selectIsDeleteOpen)
+   const dispatch = useAppDispatch()
    const toggleMenu = () => {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
       setMenuVisible(!menuVisible)
+   }
+
+   const handleDeleteMessage = async () => {
+      try {
+         await dispatch(
+            removeMessage({ conversationId: conversation_id, messageId: id })
+         ).unwrap()
+         dispatch(toggleMessageModal(false))
+      } catch (error) {
+         console.error('Error removing conversation:', error)
+      }
    }
 
    useEffect(() => {
@@ -106,6 +127,11 @@ const Message = ({
             onClose={toggleMenu}
             style={modalStyle}
             messageProps={messageProps}
+         />
+         <LazyBaseDeleteModal
+            onClose={() => dispatch(toggleMessageModal(false))}
+            onPress={handleDeleteMessage}
+            isVisible={isVisible}
          />
       </MessageWrapper>
    )

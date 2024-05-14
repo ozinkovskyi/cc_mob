@@ -61,7 +61,7 @@ const BlurWrapper = styled(BlurView)`
    overflow: hidden;
 `
 
-const DeleteConversationsModal = ({ onClose, onPress, isVisible }) => {
+const BaseDeleteModal = ({ onClose, onPress, isVisible }) => {
    return (
       <Modal
          animationType="fade"
@@ -89,4 +89,4 @@ const DeleteConversationsModal = ({ onClose, onPress, isVisible }) => {
    )
 }
 
-export default DeleteConversationsModal
+export default BaseDeleteModal

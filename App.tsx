@@ -9,6 +9,7 @@ import store from './app/store'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { useFonts } from 'expo-font'
 import Splash from './app/screens/Splash/Splash'
+import ToastMessage from './app/components/ToastMessage/ToastMessage'
 
 export default function App() {
    const [isLoading, setIsLoading] = useState<boolean>(true)
@@ -38,6 +39,7 @@ export default function App() {
                   <StatusBar style="auto" />
                </SafeAreaProvider>
             </NavigationContainer>
+            <ToastMessage />
             <StatusBar style="auto" />
          </PaperProvider>
       </Provider>

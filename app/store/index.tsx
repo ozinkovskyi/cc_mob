@@ -7,6 +7,7 @@ import searchSlice from './slices/searchSlice'
 import passSlice from './slices/passSlice'
 import messageSlice from './slices/messageSlice'
 import conversationSlice from './slices/conversationSlice'
+import modalSlice from './slices/modalSlice.ts'
 
 const reducers = combineReducers({
    user: userSlice,
@@ -16,6 +17,7 @@ const reducers = combineReducers({
    password: passSlice,
    search: searchSlice,
    settings: settingsSlice,
+   modal: modalSlice,
 })
 
 const rootReducer = (

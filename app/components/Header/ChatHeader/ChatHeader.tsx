@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useRef, useState } from 'react'
+import React, { lazy, memo, useCallback, useRef, useState } from 'react'
 import { Animated, Dimensions, View } from 'react-native'
 import styled from 'styled-components/native'
 import { Text } from 'react-native-paper'
@@ -13,8 +13,10 @@ import {
 } from '../../../store/slices/conversationSlice'
 import { useAppDispatch, useAppSelector } from '../../../hooks'
 import CreateButton from '../CreateButton/CreateButton'
-import DeleteConversationsModal from '../../Modals/DeleteConversationsModal/DeleteConversationsModal'
 
+const LazyBaseDeleteModal = lazy(
+   () => import('../../Modals/BaseDeleteModal/BaseDeleteModal')
+)
 const screenWidth = Dimensions.get('window').width
 
 const ChatHeaderContainer = styled(View)`
@@ -152,11 +154,13 @@ const ChatHeader = memo(() => {
             <SearchInput />
          </Row>
          <ChatHeaderLine />
-         <DeleteConversationsModal
-            onClose={handleCloseModal}
-            onPress={handleDelete}
-            isVisible={isOpenModal}
-         />
+         {isOpenModal && (
+            <LazyBaseDeleteModal
+               onClose={handleCloseModal}
+               onPress={handleDelete}
+               isVisible={isOpenModal}
+            />
+         )}
       </ChatHeaderContainer>
    )
 })

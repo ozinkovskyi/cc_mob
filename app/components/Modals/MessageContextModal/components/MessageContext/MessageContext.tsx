@@ -5,6 +5,10 @@ import styled from 'styled-components/native'
 import { Dimensions, TouchableWithoutFeedback, View } from 'react-native'
 import theme from '../../../../../../theme'
 import MessageContent from '../../../../Message/components/MessageContent/MessageContent'
+import * as Clipboard from 'expo-clipboard'
+import Toast from 'react-native-toast-message'
+import { useAppDispatch } from '../../../../../hooks'
+import { toggleMessageModal } from '../../../../../store/slices/modalSlice.ts'
 
 const windowWidth = Dimensions.get('window').width
 
@@ -54,10 +58,34 @@ const MessageContextWrapper = styled(TouchableWithoutFeedback)`
 
 const MessageContext = ({ onClose, style, messageProps }) => {
    const { messageRef, messageStyle, ...props } = messageProps
+   const dispatch = useAppDispatch()
+
+   const handleCopy = () => {
+      Clipboard.setStringAsync(props.text).then(() => {
+         Toast.show({
+            type: 'success',
+            text1: 'Copied',
+            position: 'bottom',
+         })
+         onClose()
+      })
+   }
+
    const menuItems = [
-      { label: 'To liked', icon: followIco },
-      { label: 'Copy', icon: copyIco },
-      { label: 'Delete', icon: deleteIco },
+      {
+         label: 'To liked',
+         icon: followIco,
+         onPress: () => console.log('liked click'),
+      },
+      { label: 'Copy', icon: copyIco, onPress: handleCopy },
+      {
+         label: 'Delete',
+         icon: deleteIco,
+         onPress: () => {
+            onClose()
+            dispatch(toggleMessageModal(true))
+         },
+      },
    ]
    return (
       <MessageContextWrapper onPress={onClose}>
@@ -72,11 +100,12 @@ const MessageContext = ({ onClose, style, messageProps }) => {
                blurType="light"
                style={style}
             >
-               {menuItems.map((item, index) => (
+               {menuItems.map(({ label, icon, onPress }, index) => (
                   <React.Fragment key={index}>
                      <MessageContextMenuItem
-                        label={item.label}
-                        icon={item.icon}
+                        label={label}
+                        icon={icon}
+                        onPress={onPress}
                      />
                      {index < menuItems.length - 1 && <Line />}
                   </React.Fragment>
