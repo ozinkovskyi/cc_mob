@@ -4,7 +4,10 @@ import { Text, TouchableRipple } from 'react-native-paper'
 import { View } from 'react-native'
 import theme from '../../../../../../theme'
 import { useAppDispatch } from '../../../../../hooks'
-import { addConversation } from '../../../../../store/slices/conversationSlice'
+import {
+   addConversation,
+   selectInterlocutor,
+} from '../../../../../store/slices/conversationSlice'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { SCREENS_NAME } from '../../../../../../constants'
 import { RootStackParamList } from '../../../../../models/navigation'
@@ -54,6 +57,7 @@ const FoundInterlocutorItem = ({ id, name, description, img = '' }) => {
          const res = await dispatch(
             addConversation({ id, name, description })
          ).unwrap()
+         dispatch(selectInterlocutor({ name, description, id }))
          navigation.goBack()
          navigation.goBack()
          navigation.goBack()
