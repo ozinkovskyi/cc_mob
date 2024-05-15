@@ -43,7 +43,10 @@ export const routes: IRoute[] = [
    {
       name: SCREENS_NAME.HOME,
       component: Home,
-      options: { headerShown: false },
+      options: {
+         title: '',
+         headerShown: false,
+      },
    },
    {
       name: SCREENS_NAME.MAIN,
