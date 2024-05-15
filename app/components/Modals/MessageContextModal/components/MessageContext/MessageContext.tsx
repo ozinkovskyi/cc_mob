@@ -59,7 +59,6 @@ const MessageContextWrapper = styled(TouchableWithoutFeedback)`
 const MessageContext = ({ onClose, style, messageProps }) => {
    const { messageRef, messageStyle, ...props } = messageProps
    const dispatch = useAppDispatch()
-
    const handleCopy = () => {
       Clipboard.setStringAsync(props.text).then(() => {
          Toast.show({

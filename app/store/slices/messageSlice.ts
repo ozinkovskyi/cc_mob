@@ -21,6 +21,15 @@ import { IGlobalState } from '../../models/storeModels'
 
 const initialState: IMessageState = {
    messages: [],
+   selectedMessage: {
+      id: '',
+      user_id: '',
+      conversation_id: 'string',
+      text: '',
+      createdAt: '',
+      updatedAt: '',
+      role: 'system',
+   },
    loading: false,
    interlocutorLoading: false,
    isSearchBar: false,
@@ -84,6 +93,9 @@ const messageSlice = createSlice({
       },
       setLoading: (state, action: PayloadAction<boolean>) => {
          state.loading = action.payload
+      },
+      selectMessage: (state, action: PayloadAction<IMessage>) => {
+         state.selectedMessage = action.payload
       },
    },
    extraReducers: builder => {
@@ -166,8 +178,12 @@ const messageSlice = createSlice({
    },
 })
 
-export const { setMessages, setLoading } = messageSlice.actions
+export const { setMessages, setLoading, selectMessage } = messageSlice.actions
 
+export const getSelectedMessageId = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.message.selectedMessage.id
+)
 export const selectMessages = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.message.messages

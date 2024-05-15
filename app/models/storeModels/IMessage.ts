@@ -19,6 +19,7 @@ export interface ILatestMessage {
 }
 export interface IMessageState {
    messages: IMessage[]
+   selectedMessage: IMessage | null
    loading: boolean
    interlocutorLoading: boolean
    isSearchBar: boolean
