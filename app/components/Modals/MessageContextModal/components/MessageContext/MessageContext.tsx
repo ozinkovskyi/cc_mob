@@ -66,6 +66,7 @@ const MessageContext = ({ onClose, style, messageProps }) => {
             type: 'success',
             text1: 'Copied',
             position: 'bottom',
+            visibilityTime: 1000,
          })
          onClose()
       })
