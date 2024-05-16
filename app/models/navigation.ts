@@ -20,7 +20,7 @@ export type RootStackParamList = {
    SIGNUP: undefined
    CHATS: undefined
    SETTINGS: undefined
-   FAVOURITES: undefined
+   LIKED: undefined
    CONVERSATION: { conversationId: string }
    CREATE_CONVERSATION: undefined
    CREATE_CONVERSATION_STEP_1: undefined

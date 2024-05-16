@@ -2,7 +2,7 @@ import React, { RefObject, useEffect, useRef, useState } from 'react'
 import styled from 'styled-components/native'
 import { IMessage } from '../../models/storeModels/IMessage'
 import { Dimensions, View } from 'react-native'
-import MessageContextModal from '../Modals/MessageContextModal/MessageContextModal'
+import MessageContextModal from './components/MessageContextModal/MessageContextModal'
 import * as Haptics from 'expo-haptics'
 import MessageContent from './components/MessageContent/MessageContent'
 import { useAppDispatch } from '../../hooks'
@@ -24,15 +24,7 @@ export interface IMessageContentProps {
 }
 
 const Message = (message: IMessage) => {
-   const {
-      id,
-      user_id,
-      conversation_id,
-      text,
-      createdAt: date,
-      updatedAt,
-      role,
-   } = message
+   const { text, createdAt: date, role } = message
    const [menuVisible, setMenuVisible] = useState<boolean>(false)
    const [modalStyle, setModalStyle] = useState(null)
    const [messageModalStyle, setMessageModalStyle] = useState(null)

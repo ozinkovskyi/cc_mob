@@ -8,11 +8,13 @@ import passSlice from './slices/passSlice'
 import messageSlice from './slices/messageSlice'
 import conversationSlice from './slices/conversationSlice'
 import modalSlice from './slices/modalSlice.ts'
+import likedSlice from './slices/likedSlice'
 
 const reducers = combineReducers({
    user: userSlice,
    profile: profileSlice,
    conversation: conversationSlice,
+   liked: likedSlice,
    message: messageSlice,
    password: passSlice,
    search: searchSlice,

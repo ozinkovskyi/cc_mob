@@ -1,7 +1,7 @@
 import { Text, TouchableOpacity } from 'react-native'
 import React from 'react'
 import styled from 'styled-components/native'
-import theme from '../../../../../../theme'
+import theme from '../../../../../../../theme'
 import { SvgXml } from 'react-native-svg'
 
 const MessageContextMenuItemContainer = styled(TouchableOpacity)`

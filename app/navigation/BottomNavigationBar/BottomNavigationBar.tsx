@@ -3,7 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { Icon } from 'react-native-paper'
 import { SCREENS_NAME } from '../../../constants'
 import theme from '../../../theme'
-import Favorites from '../../screens/Favorites/Favorites'
+import Liked from '../../screens/Liked/Liked'
 import Settings from '../../screens/Settings/Settings'
 import Chats from '../../screens/Chats/Chats'
 import { ITab } from '../../models/navigation'
@@ -11,20 +11,20 @@ import { BlurView } from 'expo-blur'
 import styled from 'styled-components/native'
 import { getSvgIco } from './BottomNavigationBarIcons'
 import ChatHeader from '../../components/Header/ChatHeader/ChatHeader'
+import LikedHeader from '../../components/Header/LikedHeader/LikedHeader'
 
 const Tab = createBottomTabNavigator()
 
 const tabScreens: ITab[] = [
    {
-      name: SCREENS_NAME.FAVOURITES,
-      component: Favorites,
+      name: SCREENS_NAME.LIKED,
+      component: Liked,
       options: {
-         headerBlurEffect: 'dark',
+         headerTitle: ()=> <LikedHeader/>,
          title: 'Liked',
          headerStyle: {
             backgroundColor: theme.colors.background,
          },
-         headerTintColor: theme.colors.text,
          headerTitleStyle: {
             fontWeight: 'bold',
          },
@@ -60,7 +60,7 @@ const tabScreens: ITab[] = [
 ]
 
 const ICON_NAV_NAMES = {
-   [SCREENS_NAME.FAVOURITES]: {
+   [SCREENS_NAME.LIKED]: {
       default: 'heartIco',
       focused: 'heartOutlineIco',
    },
