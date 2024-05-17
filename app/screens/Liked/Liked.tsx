@@ -5,7 +5,6 @@ import theme from '../../../theme'
 import LikedEmpty from '../../components/LikedEmpty/LikedEmpty'
 import LikedMessage from '../../components/LikedMessage/LikedMessage'
 import { useAppDispatch, useAppSelector } from '../../hooks'
-import { removeMessage } from '../../store/slices/messageSlice'
 import {
    selectIsDeleteOpen,
    toggleMessageModal,
@@ -13,7 +12,8 @@ import {
 import {
    fetchLikedMessages,
    getLikedMessages,
-   getSelectedMessage,
+   getSelectedLikedMessage,
+   removeLikedMessage,
 } from '../../store/slices/likedSlice'
 
 const BaseDeleteModal = lazy(
@@ -29,8 +29,7 @@ const LikedContainer = styled(ScrollView)`
 const Liked = () => {
    const likedList = useAppSelector(getLikedMessages)
    const isVisible = useAppSelector(selectIsDeleteOpen)
-   const { conversation_id: conversationId, id: messageId } =
-      useAppSelector(getSelectedMessage)
+   const { id: messageId } = useAppSelector(getSelectedLikedMessage)
    const dispatch = useAppDispatch()
 
    useEffect(() => {
@@ -39,14 +38,12 @@ const Liked = () => {
 
    const handleDeleteMessage = async () => {
       try {
-         if (conversationId && messageId) {
-            await dispatch(
-               removeMessage({ conversationId, messageId })
-            ).unwrap()
+         if (messageId) {
+            await dispatch(removeLikedMessage(messageId)).unwrap()
             dispatch(toggleMessageModal(false))
          }
       } catch (error) {
-         console.error('Error removing conversation:', error)
+         console.error('Error removing liked message:', error)
       }
    }
 

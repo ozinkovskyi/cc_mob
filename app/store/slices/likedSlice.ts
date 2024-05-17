@@ -18,40 +18,14 @@ import {
 } from '../../services/api/likedApi'
 
 const initialState: ILikedState = {
-   likedMessages: [
-      {
-         conversation_id: '85f49035-68dd-48da-bac6-755fc437fc40',
-         createdAt: '2024-05-14T21:56:05.598Z',
-         id: 'b8e85bbe-b819-4275-8c38-6aabb9634dc3',
-         text: 'He who cannot be a good follower cannot be a good leader',
-         updatedAt: '2024-05-14T21:56:05.598Z',
-         user_id: 'c27e4746-ae97-48f9-a68b-66690910c043',
-         interlocutor_name: 'Dasha',
-      },
-      {
-         conversation_id: '85f49035-68dd-48da-bac6-755fc437fc40',
-         createdAt: '2024-05-14T21:56:07.689Z',
-         id: '4a3c1d0c-0a49-40fa-bc9e-6b501551532d',
-         text: 'He who cannot be a good follower cannot be a good leader. He who cannot be a good follower cannot be a good leader. He who cannot be a good follower cannot be a good leader.He who cannot be a good follower cannot be a good leader. He who cannot be a good follower cannot be a good leader',
-         updatedAt: '2024-05-14T21:56:07.689Z',
-         user_id: 'c27e4746-ae97-48f9-a68b-66690910c043',
-         interlocutor_name: 'Aristotele',
-      },
-      {
-         conversation_id: '85f49035-68dd-48da-bac6-755fc437fc40',
-         createdAt: '2024-05-15T17:18:57.961Z',
-         id: 'b60b5556-bebf-418d-9c80-bcddcecf7ef3',
-         text: 'He who cannot be a good follower cannot be a good leader 1',
-         updatedAt: '2024-05-15T17:18:57.961Z',
-         user_id: 'c27e4746-ae97-48f9-a68b-66690910c043',
-         interlocutor_name: 'Aristotele',
-      },
-   ],
+   likedMessages: [],
    selectedLikedMessageIds: [],
    selectedLikedMessage: {
       id: '',
       user_id: '',
-      conversation_id: 'string',
+      conversation_id: '',
+      message_id: '',
+      messageCreatedAt: '',
       text: '',
       createdAt: '',
       updatedAt: '',
@@ -75,9 +49,9 @@ export const fetchLikedMessages = createAsyncThunk(
 
 export const addLikedMessage = createAsyncThunk(
    'liked/addMessage',
-   async ({ conversationId, messageId }: IAddLikedMessageParams) => {
+   async (data: IAddLikedMessageParams) => {
       try {
-         const response = await postLiked(conversationId, messageId)
+         const response = await postLiked(data)
          return response.data as ILikedMessage
       } catch (error) {
          throw new Error('Failed to add liked message')
@@ -167,6 +141,8 @@ const likedSlice = createSlice({
             (state, action: PayloadAction<any>) => {
                state.loading = false
                state.error = null
+               console.log(state.likedMessages, ' state.likedMessages<<<')
+               console.log(action.payload, 'action.payload<<<')
                state.likedMessages = state.likedMessages.filter(
                   message => message.id !== action.payload.messageId
                )
@@ -203,7 +179,7 @@ const likedSlice = createSlice({
 
 export const { selectLikedMessage } = likedSlice.actions
 
-export const getSelectedMessage = createSelector(
+export const getSelectedLikedMessage = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.liked.selectedLikedMessage
 )

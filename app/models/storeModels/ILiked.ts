@@ -7,16 +7,21 @@ export interface ILikedState {
 }
 
 export interface IAddLikedMessageParams {
-   conversationId: string
-   messageId: string
+   conversation_id: string
+   message_id: string
+   interlocutor_name: string
+   messageCreatedAt: string
+   text: string
 }
 
 export interface ILikedMessage {
    id: string
    user_id: string
    conversation_id: string
+   interlocutor_name: string
+   message_id: string
+   messageCreatedAt: string
    text: string
    createdAt: string
    updatedAt: string
-   interlocutor_name: string
 }

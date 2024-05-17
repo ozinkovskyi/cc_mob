@@ -7,8 +7,11 @@ import theme from '../../../../../../../theme'
 import MessageContent from '../../../MessageContent/MessageContent'
 import * as Clipboard from 'expo-clipboard'
 import Toast from 'react-native-toast-message'
-import { useAppDispatch } from '../../../../../../hooks'
+import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
 import { toggleMessageModal } from '../../../../../../store/slices/modalSlice.ts'
+import { getSelectedMessage } from '../../../../../../store/slices/messageSlice'
+import { addLikedMessage } from '../../../../../../store/slices/likedSlice'
+import { getSelectedInterlocutorName } from '../../../../../../store/slices/conversationSlice'
 
 const windowWidth = Dimensions.get('window').width
 
@@ -58,7 +61,15 @@ const MessageContextWrapper = styled(TouchableWithoutFeedback)`
 
 const MessageContext = ({ onClose, style, messageProps }) => {
    const { messageRef, messageStyle, ...props } = messageProps
+   const {
+      conversation_id,
+      text,
+      createdAt: messageCreatedAt,
+      id: message_id,
+   } = useAppSelector(getSelectedMessage) || {}
+   const interlocutor_name = useAppSelector(getSelectedInterlocutorName)
    const dispatch = useAppDispatch()
+
    const handleCopy = () => {
       Clipboard.setStringAsync(props.text).then(() => {
          Toast.show({
@@ -71,11 +82,24 @@ const MessageContext = ({ onClose, style, messageProps }) => {
       })
    }
 
+   const handleLike = () => {
+      onClose()
+      dispatch(
+         addLikedMessage({
+            conversation_id,
+            message_id,
+            interlocutor_name,
+            text,
+            messageCreatedAt,
+         })
+      )
+   }
+
    const menuItems = [
       {
          label: 'To liked',
          icon: followIco,
-         onPress: () => console.log('liked click'),
+         onPress: handleLike,
       },
       { label: 'Copy', icon: copyIco, onPress: handleCopy },
       {

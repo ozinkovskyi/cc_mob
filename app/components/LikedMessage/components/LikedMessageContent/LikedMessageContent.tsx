@@ -35,10 +35,16 @@ const GradientOverlay = styled(LinearGradient)`
    left: 0;
    right: 0;
    bottom: 0;
-   border-radius: 20px; /* Match border radius of GradientBorder */
+   border-radius: 20px;
 `
 
-const LikedMessageContent = ({ onLongPress, elevated, text, messageRef }) => {
+const LikedMessageContent = ({
+   onLongPress,
+   elevated,
+   text,
+   messageRef,
+   name,
+}) => {
    return (
       <TouchableWithoutFeedback onLongPress={onLongPress}>
          <GradientBorder>
@@ -53,7 +59,7 @@ const LikedMessageContent = ({ onLongPress, elevated, text, messageRef }) => {
                ref={messageRef}
             >
                <LikedMessageText>"{text}"</LikedMessageText>
-               <LikedMessageNameText>Aristotle</LikedMessageNameText>
+               <LikedMessageNameText>{name}</LikedMessageNameText>
             </LikedMessageContainer>
          </GradientBorder>
       </TouchableWithoutFeedback>

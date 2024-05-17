@@ -11,7 +11,7 @@ import { ILikedMessage } from '../../models/storeModels/ILiked'
 const LikedMessageWrapper = styled(View)``
 
 const LikedMessage = (message: ILikedMessage) => {
-   const { text, createdAt: date } = message
+   const { interlocutor_name, text, createdAt: date } = message
    const [menuVisible, setMenuVisible] = useState<boolean>(false)
    const [modalStyle, setModalStyle] = useState(null)
    const [messageModalStyle, setMessageModalStyle] = useState(null)
@@ -56,7 +56,7 @@ const LikedMessage = (message: ILikedMessage) => {
             const isTopHalf = pageY + height / 2 < windowHeight / 2
             const isBigMessage = height >= windowHeight / 2
             const bottom = isBigMessage
-               ? windowHeight / 2
+               ? windowHeight / 2 - padding
                : windowHeight - pageY - height - padding
 
             setMessageModalStyle({
@@ -77,6 +77,7 @@ const LikedMessage = (message: ILikedMessage) => {
       text: text,
       date: date,
       messageStyle: messageModalStyle,
+      name: interlocutor_name,
    }
 
    return (

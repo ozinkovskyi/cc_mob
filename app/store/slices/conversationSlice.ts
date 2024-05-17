@@ -412,9 +412,9 @@ export const getPinnedConversation = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.conversation.pinnedConversation
 )
-export const selectedConversationId = createSelector(
+export const getSelectedConversation = createSelector(
    (state: IGlobalState) => state,
-   (state: IGlobalState) => state.conversation.selectedConversation.id
+   (state: IGlobalState) => state.conversation.selectedConversation
 )
 
 export const getPrevConversationId = createSelector(

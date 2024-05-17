@@ -1,10 +1,11 @@
 import api from '../apiService'
+import { IAddLikedMessageParams } from '../../models/storeModels/ILiked'
 
 const url = '/liked'
 
-export const postLiked = async (conversationId: string, text: string) => {
+export const postLiked = async (data: IAddLikedMessageParams) => {
    try {
-      return await api.post(url, { text, conversation_id: conversationId })
+      return await api.post(url, data)
    } catch (e) {
       throw e
    }

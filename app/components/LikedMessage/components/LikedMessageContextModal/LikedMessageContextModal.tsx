@@ -8,7 +8,7 @@ import theme from '../../../../../theme'
 import styled from 'styled-components/native'
 import { BlurView } from 'expo-blur'
 import { toggleMessageModal } from '../../../../store/slices/modalSlice.ts'
-import LikedMessage from '../../LikedMessage'
+import LikedMessageContent from '../LikedMessageContent/LikedMessageContent'
 
 const windowWidth = Dimensions.get('window').width
 
@@ -82,6 +82,8 @@ const LikedMessageContextModal = ({
          icon: deleteIco,
          onPress: () => {
             onClose()
+            console.log('test<<')
+            // dispatch(removeLikedMessage(props))
             dispatch(toggleMessageModal(true))
          },
       },
@@ -124,7 +126,7 @@ const LikedMessageContextModal = ({
                   })}
                </MessageContextMenuContainer>
                <ActiveMessageWrapper style={messageStyle}>
-                  <LikedMessage {...props} />
+                  <LikedMessageContent {...props} />
                </ActiveMessageWrapper>
             </BlurWrapper>
          </MessageContextWrapper>

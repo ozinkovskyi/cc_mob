@@ -144,6 +144,7 @@ const messageSlice = createSlice({
             (state, action: PayloadAction<IRemoveMessageParams>) => {
                state.loading = false
                state.error = null
+               console.log(action.payload,'action.payloadMESSAGE<<')
                state.messages = state.messages.filter(
                   message => message.id !== action.payload.messageId
                )
@@ -183,6 +184,11 @@ export const { setMessages, setLoading, selectMessage } = messageSlice.actions
 export const getSelectedMessageId = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.message.selectedMessage.id
+)
+
+export const getSelectedMessage = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.message.selectedMessage
 )
 export const selectMessages = createSelector(
    (state: IGlobalState) => state,
