@@ -68,10 +68,9 @@ export enum ROLES {
    ASSISTANT = 'assistant',
 }
 
-
 export enum CONTEXT_MENU_LABELS {
    LIKE = 'To liked',
    REMOVE_LIKE = 'Remove from liked',
    COPY = 'Copy',
-   DELETE = 'Delete'
+   DELETE = 'Delete',
 }
