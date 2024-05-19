@@ -10,8 +10,12 @@ import Toast from 'react-native-toast-message'
 import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
 import { toggleMessageModal } from '../../../../../../store/slices/modalSlice.ts'
 import { getSelectedMessage } from '../../../../../../store/slices/messageSlice'
-import { addLikedMessage } from '../../../../../../store/slices/likedSlice'
+import {
+   addLikedMessage,
+   fetchLikedMessages,
+} from '../../../../../../store/slices/likedSlice'
 import { getSelectedInterlocutorName } from '../../../../../../store/slices/conversationSlice'
+import { CONTEXT_MENU_LABELS } from '../../../../../../../constants'
 
 const windowWidth = Dimensions.get('window').width
 
@@ -40,6 +44,11 @@ const Line = styled(View)`
    border-color: ${theme.colors.placeholder};
 `
 
+const removeIco = `
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path d="M16.6387 18.6895C17.0448 18.6895 17.3623 18.5316 17.7536 18.1556L23.6013 12.5692C23.8892 12.291 24 11.9676 24 11.6895C24 11.4037 23.8892 11.0879 23.6013 10.8098L17.7536 5.26088C17.3253 4.85487 17.0448 4.68945 16.6534 4.68945C16.0628 4.68945 15.6419 5.15562 15.6419 5.74208V8.41878H15.4573C10.3627 8.41878 8 11.7496 8 17.2083C8 18.1631 8.39871 18.6594 8.91555 18.6594C9.30688 18.6594 9.66867 18.5316 9.95662 17.9827C11.1158 15.7872 12.7623 14.9827 15.4573 14.9827H15.6419V17.6744C15.6419 18.2609 16.0628 18.6895 16.6387 18.6895ZM17.1112 16.7496C17.0448 16.7496 17.0005 16.7045 17.0005 16.6293V13.8549C17.0005 13.6819 16.9266 13.6067 16.7568 13.6067H15.8117C12.4301 13.6067 10.2741 14.697 9.38809 16.5767C9.36594 16.6218 9.34379 16.6443 9.31426 16.6443C9.28473 16.6443 9.26258 16.6218 9.26258 16.5692C9.38071 12.9827 11.0568 9.7872 15.8117 9.7872H16.7568C16.9266 9.7872 17.0005 9.71201 17.0005 9.53908V6.69697C17.0005 6.6293 17.0448 6.58419 17.1112 6.58419C17.1555 6.58419 17.1998 6.60675 17.2367 6.64434L22.2796 11.5466C22.3313 11.6067 22.3535 11.6443 22.3535 11.6895C22.3535 11.7346 22.3387 11.7722 22.2796 11.8323L17.2293 16.6895C17.1924 16.727 17.1481 16.7496 17.1112 16.7496Z" fill="#DF2B26"/>
+</svg>`
+
 const followIco = `
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
   <path d="M16.6387 18.6895C17.0448 18.6895 17.3623 18.5316 17.7536 18.1556L23.6013 12.5692C23.8892 12.291 24 11.9676 24 11.6895C24 11.4037 23.8892 11.0879 23.6013 10.8098L17.7536 5.26088C17.3253 4.85487 17.0448 4.68945 16.6534 4.68945C16.0628 4.68945 15.6419 5.15562 15.6419 5.74208V8.41878H15.4573C10.3627 8.41878 8 11.7496 8 17.2083C8 18.1631 8.39871 18.6594 8.91555 18.6594C9.30688 18.6594 9.66867 18.5316 9.95662 17.9827C11.1158 15.7872 12.7623 14.9827 15.4573 14.9827H15.6419V17.6744C15.6419 18.2609 16.0628 18.6895 16.6387 18.6895ZM17.1112 16.7496C17.0448 16.7496 17.0005 16.7045 17.0005 16.6293V13.8549C17.0005 13.6819 16.9266 13.6067 16.7568 13.6067H15.8117C12.4301 13.6067 10.2741 14.697 9.38809 16.5767C9.36594 16.6218 9.34379 16.6443 9.31426 16.6443C9.28473 16.6443 9.26258 16.6218 9.26258 16.5692C9.38071 12.9827 11.0568 9.7872 15.8117 9.7872H16.7568C16.9266 9.7872 17.0005 9.71201 17.0005 9.53908V6.69697C17.0005 6.6293 17.0448 6.58419 17.1112 6.58419C17.1555 6.58419 17.1998 6.60675 17.2367 6.64434L22.2796 11.5466C22.3313 11.6067 22.3535 11.6443 22.3535 11.6895C22.3535 11.7346 22.3387 11.7722 22.2796 11.8323L17.2293 16.6895C17.1924 16.727 17.1481 16.7496 17.1112 16.7496Z" fill="white"/>
@@ -60,7 +69,7 @@ const MessageContextWrapper = styled(TouchableWithoutFeedback)`
 `
 
 const MessageContext = ({ onClose, style, messageProps }) => {
-   const { messageRef, messageStyle, ...props } = messageProps
+   const { isLiked, messageRef, messageStyle, ...props } = messageProps
    const {
       conversation_id,
       text,
@@ -76,10 +85,15 @@ const MessageContext = ({ onClose, style, messageProps }) => {
             type: 'success',
             text1: 'Copied',
             position: 'bottom',
-            visibilityTime: 1000,
+            visibilityTime: 1500,
          })
          onClose()
       })
+   }
+
+   const removeLike = () => {
+      onClose()
+      dispatch(toggleMessageModal(true))
    }
 
    const handleLike = () => {
@@ -92,18 +106,24 @@ const MessageContext = ({ onClose, style, messageProps }) => {
             text,
             messageCreatedAt,
          })
-      )
+      ).then(() => dispatch(fetchLikedMessages()))
+      Toast.show({
+         type: 'success',
+         text1: 'Forwarded to Liked',
+         position: 'bottom',
+         visibilityTime: 1000,
+      })
    }
 
    const menuItems = [
       {
-         label: 'To liked',
+         label: CONTEXT_MENU_LABELS.LIKE,
          icon: followIco,
          onPress: handleLike,
       },
-      { label: 'Copy', icon: copyIco, onPress: handleCopy },
+      { label: CONTEXT_MENU_LABELS.COPY, icon: copyIco, onPress: handleCopy },
       {
-         label: 'Delete',
+         label: CONTEXT_MENU_LABELS.DELETE,
          icon: deleteIco,
          onPress: () => {
             onClose()
@@ -143,7 +163,7 @@ const MessageContext = ({ onClose, style, messageProps }) => {
                })}
             </MessageContextMenuContainer>
             <ActiveMessageWrapper style={messageStyle}>
-               <MessageContent {...props} />
+               <MessageContent {...props} isModal={true} />
             </ActiveMessageWrapper>
          </BlurWrapper>
       </MessageContextWrapper>

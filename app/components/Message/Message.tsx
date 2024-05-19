@@ -1,36 +1,30 @@
-import React, { RefObject, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import styled from 'styled-components/native'
 import { IMessage } from '../../models/storeModels/IMessage'
 import { Dimensions, View } from 'react-native'
 import MessageContextModal from './components/MessageContextModal/MessageContextModal'
 import * as Haptics from 'expo-haptics'
 import MessageContent from './components/MessageContent/MessageContent'
-import { useAppDispatch } from '../../hooks'
+import { useAppDispatch, useAppSelector } from '../../hooks'
 import { selectMessage } from '../../store/slices/messageSlice'
+import { getLikedMessageIds } from '../../store/slices/likedSlice'
+import { ROLES } from '../../../constants'
 
 const MessageWrapper = styled(View)`
    position: relative;
    z-index: 0;
 `
 
-export interface IMessageContentProps {
-   onLongPress: () => void
-   messageRef?: RefObject<View>
-   messageStyle?: object
-   elevated: boolean
-   role: string
-   text: string
-   date: string
-}
-
 const Message = (message: IMessage) => {
-   const { text, createdAt: date, role } = message
+   const { id, text, createdAt: date, role } = message
    const [menuVisible, setMenuVisible] = useState<boolean>(false)
    const [modalStyle, setModalStyle] = useState(null)
    const [messageModalStyle, setMessageModalStyle] = useState(null)
+   const likedMessageIds = useAppSelector(getLikedMessageIds)
    const windowHeight = Dimensions.get('window').height
    const windowWidth = Dimensions.get('window').width
    const messageRef = useRef(null)
+   const isLiked = likedMessageIds.includes(id)
    const dispatch = useAppDispatch()
    const toggleMenu = () => {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
@@ -53,7 +47,7 @@ const Message = (message: IMessage) => {
             const newModalStyle = {
                position: 'absolute',
                left:
-                  role === 'user'
+                  role === ROLES.USER
                      ? windowWidth - modalContentWidth - padding
                      : padding,
                right: 0,
@@ -84,7 +78,7 @@ const Message = (message: IMessage) => {
       }
    }, [menuVisible, role, windowHeight, windowWidth])
 
-   const messageProps: IMessageContentProps = {
+   const messageProps = {
       onLongPress: toggleMenu,
       messageRef: messageRef,
       elevated: menuVisible,
@@ -92,6 +86,7 @@ const Message = (message: IMessage) => {
       text: text,
       date: date,
       messageStyle: messageModalStyle,
+      isLiked
    }
 
    return (

@@ -144,7 +144,6 @@ const messageSlice = createSlice({
             (state, action: PayloadAction<IRemoveMessageParams>) => {
                state.loading = false
                state.error = null
-               console.log(action.payload,'action.payloadMESSAGE<<')
                state.messages = state.messages.filter(
                   message => message.id !== action.payload.messageId
                )

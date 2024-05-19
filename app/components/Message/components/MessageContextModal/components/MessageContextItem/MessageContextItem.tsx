@@ -3,6 +3,7 @@ import React from 'react'
 import styled from 'styled-components/native'
 import theme from '../../../../../../../theme'
 import { SvgXml } from 'react-native-svg'
+import { CONTEXT_MENU_LABELS } from '../../../../../../../constants'
 
 const MessageContextMenuItemContainer = styled(TouchableOpacity)`
    height: 40px;
@@ -19,7 +20,9 @@ const MessageContextMenuItemText = styled(Text)`
 `
 
 const MessageContextMenuItem = ({ label, icon, onPress }) => {
-   const isDelete = label === 'Delete'
+   const isDelete =
+      label === CONTEXT_MENU_LABELS.DELETE ||
+      label === CONTEXT_MENU_LABELS.REMOVE_LIKE
 
    return (
       <MessageContextMenuItemContainer onPress={onPress}>

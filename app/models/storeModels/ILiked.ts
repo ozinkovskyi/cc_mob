@@ -1,6 +1,7 @@
 export interface ILikedState {
    likedMessages: ILikedMessage[]
    selectedLikedMessage: ILikedMessage | null
+   likedMessageIds: string[]
    selectedLikedMessageIds: string[]
    loading: boolean
    error: object | null

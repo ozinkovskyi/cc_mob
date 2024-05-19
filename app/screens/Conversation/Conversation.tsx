@@ -17,6 +17,7 @@ import {
    selectIsDeleteOpen,
    toggleMessageModal,
 } from '../../store/slices/modalSlice.ts'
+import { fetchLikedMessages } from '../../store/slices/likedSlice'
 
 type ConversationScreenRouteProp = RouteProp<RootStackParamList, 'CONVERSATION'>
 
@@ -42,6 +43,10 @@ const Conversation = () => {
    useEffect(() => {
       dispatch(fetchMessages(conversationId))
    }, [dispatch, conversationId])
+
+   useEffect(() => {
+      dispatch(fetchLikedMessages())
+   }, [dispatch])
 
    const handleDeleteMessage = async () => {
       try {

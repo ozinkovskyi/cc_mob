@@ -20,6 +20,7 @@ import {
 const initialState: ILikedState = {
    likedMessages: [],
    selectedLikedMessageIds: [],
+   likedMessageIds: [],
    selectedLikedMessage: {
       id: '',
       user_id: '',
@@ -103,6 +104,7 @@ const likedSlice = createSlice({
                state.loading = false
                state.error = null
                state.likedMessages = action.payload
+               state.likedMessageIds = action.payload.map(({ message_id }) => message_id)
             }
          )
          .addCase(
@@ -141,8 +143,6 @@ const likedSlice = createSlice({
             (state, action: PayloadAction<any>) => {
                state.loading = false
                state.error = null
-               console.log(state.likedMessages, ' state.likedMessages<<<')
-               console.log(action.payload, 'action.payload<<<')
                state.likedMessages = state.likedMessages.filter(
                   message => message.id !== action.payload.messageId
                )
@@ -182,6 +182,10 @@ export const { selectLikedMessage } = likedSlice.actions
 export const getSelectedLikedMessage = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.liked.selectedLikedMessage
+)
+export const getLikedMessageIds = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.liked.likedMessageIds
 )
 export const getLikedMessages = createSelector(
    (state: IGlobalState) => state,

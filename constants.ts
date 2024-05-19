@@ -61,3 +61,17 @@ export const HERO_LABELS: string[] = [
    'Philanthropists',
    'Anyone from your idols',
 ]
+
+export enum ROLES {
+   SYSTEM = 'system',
+   USER = 'user',
+   ASSISTANT = 'assistant',
+}
+
+
+export enum CONTEXT_MENU_LABELS {
+   LIKE = 'To liked',
+   REMOVE_LIKE = 'Remove from liked',
+   COPY = 'Copy',
+   DELETE = 'Delete'
+}

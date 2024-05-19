@@ -9,6 +9,7 @@ import styled from 'styled-components/native'
 import { BlurView } from 'expo-blur'
 import { toggleMessageModal } from '../../../../store/slices/modalSlice.ts'
 import LikedMessageContent from '../LikedMessageContent/LikedMessageContent'
+import { CONTEXT_MENU_LABELS, ROLES } from '../../../../../constants'
 
 const windowWidth = Dimensions.get('window').width
 
@@ -76,14 +77,12 @@ const LikedMessageContextModal = ({
    }
 
    const menuItems = [
-      { label: 'Copy', icon: copyIco, onPress: handleCopy },
+      { label: CONTEXT_MENU_LABELS.COPY, icon: copyIco, onPress: handleCopy },
       {
-         label: 'Delete',
+         label: CONTEXT_MENU_LABELS.DELETE,
          icon: deleteIco,
          onPress: () => {
             onClose()
-            console.log('test<<')
-            // dispatch(removeLikedMessage(props))
             dispatch(toggleMessageModal(true))
          },
       },
@@ -109,7 +108,7 @@ const LikedMessageContextModal = ({
                   style={style}
                >
                   {menuItems.map(({ label, icon, onPress }, index) => {
-                     if (messageProps.role === 'user' && label === 'To liked') {
+                     if (messageProps.role === ROLES.USER && label === CONTEXT_MENU_LABELS.LIKE) {
                         return null
                      }
 
