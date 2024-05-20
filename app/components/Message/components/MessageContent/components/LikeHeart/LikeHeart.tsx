@@ -19,20 +19,20 @@ const LikeHeart = ({ messageId }) => {
    const dispatch = useAppDispatch()
 
    const findLikedMessageIdByMessageId = (
-      likedMessages: ILikedMessage[],
-      messageId: string
+      likedMsg: ILikedMessage[],
+      id: string
    ): string | null => {
-      if (!Array.isArray(likedMessages) || !messageId) {
+      if (!Array.isArray(likedMsg) || !id) {
          console.error(
             'Invalid input: likedMessages should be an array and messageId should be a non-empty string.'
          )
          return null
       }
 
-      const message = likedMessages.find(msg => msg.message_id === messageId)
+      const message = likedMsg.find(msg => msg.message_id === id)
 
       if (!message) {
-         console.warn(`Message with id ${messageId} not found.`)
+         console.warn(`Message with id ${id} not found.`)
          return null
       }
       return message.id
