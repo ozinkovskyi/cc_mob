@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
+import React, { memo, useCallback, useEffect, useRef } from 'react'
 import { TouchableRipple } from 'react-native-paper'
 import { Animated } from 'react-native'
 import { Swipeable } from 'react-native-gesture-handler'
@@ -7,8 +7,7 @@ import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../../../models/navigation'
 import InterlocutorAvatar from '../../../Avatar/Avatar'
 import RightActions from './RightActions/RightActions'
-import { SCREENS_NAME } from '../../../../../constants'
-import DeleteModal from '../../../Modals/DeleteModal/DeleteModal'
+import { ModalTypes, SCREENS_NAME } from '../../../../../constants'
 import { useAppDispatch, useAppSelector } from '../../../../hooks'
 import {
    getIsEdit,
@@ -35,6 +34,7 @@ import {
    MessageTitleText,
    PinWrapper,
 } from './styled'
+import { openModal } from '../../../../store/slices/modalSlice.ts'
 
 interface Props {
    conversation: IConversation
@@ -50,7 +50,6 @@ const ConversationListItem: React.FC<Props> = memo(
          isPinned,
          latestMessage: { text: lastMsgText, createdAt: date },
       } = conversation
-      const [isModalVisible, setIsModalVisible] = useState<boolean>(false)
       const swipeableRef = useRef(null)
       const scaleAnim = useRef(new Animated.Value(1)).current
       const dispatch = useAppDispatch()
@@ -63,23 +62,29 @@ const ConversationListItem: React.FC<Props> = memo(
          dispatch(selectInterlocutor({ name, description, id }))
          navigation.navigate(SCREENS_NAME.CONVERSATION, { conversationId: id })
       }
-      const openModal = () => {
-         setIsModalVisible(true)
-         dispatch(selectInterlocutor({ name, description, id }))
-         swipeableRef.current.close()
-      }
-      const closeModal = () => {
-         setIsModalVisible(false)
-      }
 
       const handleDelete = async () => {
          try {
             await dispatch(removeConversation(id)).unwrap()
-            closeModal()
          } catch (error) {
             console.error('Error removing conversation:', error)
          }
       }
+
+      const handleOpenModal = () => {
+         dispatch(
+            openModal({
+               isVisible: true,
+               type: ModalTypes.DELETE_CONVERSATION,
+               onPress: handleDelete,
+               title: 'Delete Chat',
+               text: `Are you sure you want to delete the chat with ${name}?`,
+            })
+         )
+         dispatch(selectInterlocutor({ name, description, id }))
+         swipeableRef.current.close()
+      }
+      
       const handlePin = useCallback(() => {
          dispatch(pinConversation({ id, prevId: pinnedConversation?.id || '' }))
          dispatch(selectPinnedConversation(conversation))
@@ -121,7 +126,7 @@ const ConversationListItem: React.FC<Props> = memo(
                      <RightActions
                         progress={progress}
                         dragX={dragX}
-                        onPressDelete={openModal}
+                        onPressDelete={handleOpenModal}
                         onPressPin={handlePin}
                         onPressUnpin={handleUnpin}
                         isPinned={isPinned}
@@ -156,12 +161,6 @@ const ConversationListItem: React.FC<Props> = memo(
                      </ConversationListItemContainer>
                   </TouchableRipple>
                </Swipeable>
-               <DeleteModal
-                  onClose={closeModal}
-                  onPress={handleDelete}
-                  isVisible={isModalVisible}
-                  name={name}
-               />
             </ConversationListItemWrapper>
          </ConversationListItemAnimated>
       )

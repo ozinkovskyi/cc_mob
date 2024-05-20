@@ -4,14 +4,17 @@ import MessageContent from '../../../MessageContent/MessageContent'
 import * as Clipboard from 'expo-clipboard'
 import Toast from 'react-native-toast-message'
 import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
-import { toggleMessageModal } from '../../../../../../store/slices/modalSlice.ts'
-import { getSelectedMessage } from '../../../../../../store/slices/messageSlice'
+import { openModal } from '../../../../../../store/slices/modalSlice.ts'
+import {
+   getSelectedMessage,
+   removeMessage,
+} from '../../../../../../store/slices/messageSlice'
 import {
    addLikedMessage,
    fetchLikedMessages,
 } from '../../../../../../store/slices/likedSlice'
 import { getSelectedInterlocutorName } from '../../../../../../store/slices/conversationSlice'
-import { CONTEXT_MENU_LABELS } from '../../../../../../../constants'
+import { CONTEXT_MENU_LABELS, ModalTypes } from '../../../../../../../constants'
 import {
    ActiveMessageWrapper,
    BlurWrapper,
@@ -63,6 +66,30 @@ const MessageContext = ({ onClose, style, messageProps }) => {
       })
    }
 
+   const handleDeleteMessage = async () => {
+      try {
+         await dispatch(
+            removeMessage({
+               conversationId: conversation_id,
+               messageId: message_id,
+            })
+         ).unwrap()
+      } catch (error) {
+         console.error('Error removing message:', error)
+      }
+   }
+
+   const openDeleteModal = () => {
+      dispatch(
+         openModal({
+            isVisible: true,
+            type: ModalTypes.DELETE_MESSAGE,
+            onPress: handleDeleteMessage,
+         })
+      )
+      onClose()
+   }
+
    const menuItems = [
       {
          label: CONTEXT_MENU_LABELS.LIKE,
@@ -73,10 +100,7 @@ const MessageContext = ({ onClose, style, messageProps }) => {
       {
          label: CONTEXT_MENU_LABELS.DELETE,
          icon: deleteSmallIco,
-         onPress: () => {
-            onClose()
-            dispatch(toggleMessageModal(true))
-         },
+         onPress: openDeleteModal,
       },
    ]
 

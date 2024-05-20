@@ -1,4 +1,4 @@
-import React, { lazy, memo, useCallback, useRef, useState } from 'react'
+import React, { memo, useCallback, useRef, useState } from 'react'
 import { Animated } from 'react-native'
 import {
    clearSelectedConversationIds,
@@ -19,10 +19,6 @@ import {
    LikedHeaderText,
    Row,
 } from './styled'
-
-const LazyBaseDeleteModal = lazy(
-   () => import('../../Modals/BaseDeleteModal/BaseDeleteModal')
-)
 
 const LikedHeader = memo(() => {
    const [isOpenModal, setIsOpenModal] = useState(false)
@@ -102,13 +98,6 @@ const LikedHeader = memo(() => {
          {/*   <SearchInput />*/}
          {/*</Row>*/}
          <LikedHeaderLine />
-         {isOpenModal && (
-            <LazyBaseDeleteModal
-               onClose={handleCloseModal}
-               onPress={handleDelete}
-               isVisible={isOpenModal}
-            />
-         )}
       </LikedHeaderContainer>
    )
 })

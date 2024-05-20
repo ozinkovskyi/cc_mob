@@ -36,6 +36,15 @@ const rootReducer = (
 const store = configureStore({
    reducer: rootReducer,
    devTools: true,
+   middleware: getDefaultMiddleware =>
+      getDefaultMiddleware({
+         serializableCheck: {
+            // Ignore actions with these action types
+            ignoredActions: ['modal/openModal'],
+            // Ignore these paths in the state
+            ignoredPaths: ['modal.onPress'],
+         },
+      }),
 })
 
 export type AppDispatch = typeof store.dispatch

@@ -19,6 +19,7 @@ interface IMessageContentProps {
    date: string
    isModal?: boolean
    isLiked?: boolean
+   messageId?: string
 }
 
 const MessageContent: React.FC<IMessageContentProps> = ({
@@ -28,6 +29,7 @@ const MessageContent: React.FC<IMessageContentProps> = ({
    role,
    text,
    date,
+   messageId,
    isModal = false,
    isLiked = false,
 }) => {
@@ -43,7 +45,7 @@ const MessageContent: React.FC<IMessageContentProps> = ({
          >
             <MessageText>{text}</MessageText>
             <DateText>{formattedDate(date)}</DateText>
-            {isOpen && <LikeHeart />}
+            {isOpen && <LikeHeart messageId={messageId} />}
          </MessageContainer>
       </MessageContentWrapper>
    )

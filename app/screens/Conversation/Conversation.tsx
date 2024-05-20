@@ -1,36 +1,21 @@
-import React, { lazy, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { Platform } from 'react-native'
-import {
-   fetchMessages,
-   getSelectedMessageId,
-   removeMessage,
-   selectMessages,
-} from '../../store/slices/messageSlice'
+import { fetchMessages, selectMessages } from '../../store/slices/messageSlice'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { RouteProp, useRoute } from '@react-navigation/native'
 import { RootStackParamList } from '../../models/navigation'
 import Message from '../../components/Message/Message'
 import ConversationInput from '../../components/ConversationInput/ConversationInput'
-import {
-   selectIsDeleteOpen,
-   toggleMessageModal,
-} from '../../store/slices/modalSlice.ts'
 import { fetchLikedMessages } from '../../store/slices/likedSlice'
 import { KeyboardAvoidingContainer, MessageScrollContainer } from './styled'
 
 type ConversationScreenRouteProp = RouteProp<RootStackParamList, 'CONVERSATION'>
-
-const LazyBaseDeleteModal = lazy(
-   () => import('../../components/Modals/BaseDeleteModal/BaseDeleteModal')
-)
 
 const Conversation = () => {
    const {
       params: { conversationId },
    } = useRoute<ConversationScreenRouteProp>()
    const list = useAppSelector(selectMessages)
-   const isVisible = useAppSelector(selectIsDeleteOpen)
-   const messageId = useAppSelector(getSelectedMessageId)
    const dispatch = useAppDispatch()
 
    useEffect(() => {
@@ -40,15 +25,6 @@ const Conversation = () => {
    useEffect(() => {
       dispatch(fetchLikedMessages())
    }, [dispatch])
-
-   const handleDeleteMessage = async () => {
-      try {
-         await dispatch(removeMessage({ conversationId, messageId })).unwrap()
-         dispatch(toggleMessageModal(false))
-      } catch (error) {
-         console.error('Error removing conversation:', error)
-      }
-   }
 
    return (
       <KeyboardAvoidingContainer
@@ -61,11 +37,6 @@ const Conversation = () => {
             ))}
          </MessageScrollContainer>
          <ConversationInput conversationId={conversationId} />
-         <LazyBaseDeleteModal
-            onClose={() => dispatch(toggleMessageModal(false))}
-            onPress={handleDeleteMessage}
-            isVisible={isVisible}
-         />
       </KeyboardAvoidingContainer>
    )
 }

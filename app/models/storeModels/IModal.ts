@@ -1,5 +1,9 @@
+import { ModalType } from '../../../constants'
+
 export interface IModalState {
-   message: {
-      isDeleteOpen: boolean
-   }
+   isVisible: boolean
+   type: ModalType | null
+   onPress: (() => void) | null
+   text?: string | null
+   title?: string | null
 }

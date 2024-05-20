@@ -1,12 +1,16 @@
 import React from 'react'
 import { Modal } from 'react-native'
 import MessageContextMenuItem from '../../../Message/components/MessageContextModal/components/MessageContextItem/MessageContextItem'
-import { useAppDispatch } from '../../../../hooks'
+import { useAppDispatch, useAppSelector } from '../../../../hooks'
 import * as Clipboard from 'expo-clipboard'
 import Toast from 'react-native-toast-message'
-import { toggleMessageModal } from '../../../../store/slices/modalSlice.ts'
+import { openModal } from '../../../../store/slices/modalSlice.ts'
 import LikedMessageContent from '../LikedMessageContent/LikedMessageContent'
-import { CONTEXT_MENU_LABELS, ROLES } from '../../../../../constants'
+import {
+   CONTEXT_MENU_LABELS,
+   ModalTypes,
+   ROLES,
+} from '../../../../../constants'
 import {
    ActiveMessageWrapper,
    BlurWrapper,
@@ -15,6 +19,10 @@ import {
    MessageContextWrapper,
 } from './styled'
 import { copyIco, deleteSmallIco } from '../../../Svg/SvgIcons'
+import {
+   getSelectedLikedMessageId,
+   removeLikedMessage,
+} from '../../../../store/slices/likedSlice'
 
 const LikedMessageContextModal = ({
    visible,
@@ -24,6 +32,7 @@ const LikedMessageContextModal = ({
 }) => {
    const { messageRef, messageStyle, ...props } = messageProps
    const dispatch = useAppDispatch()
+   const likedId = useAppSelector(getSelectedLikedMessageId)
 
    if (!visible) return null
 
@@ -39,15 +48,32 @@ const LikedMessageContextModal = ({
       })
    }
 
+   const handleDeleteLiked = async () => {
+      try {
+         if (likedId) {
+            await dispatch(removeLikedMessage(likedId)).unwrap()
+         }
+      } catch (error) {
+         console.error('Error removing liked message:', error)
+      }
+   }
+   const openDeleteModal = () => {
+      dispatch(
+         openModal({
+            isVisible: true,
+            type: ModalTypes.DELETE_LIKED,
+            onPress: handleDeleteLiked,
+         })
+      )
+      onClose()
+   }
+
    const menuItems = [
       { label: CONTEXT_MENU_LABELS.COPY, icon: copyIco, onPress: handleCopy },
       {
          label: CONTEXT_MENU_LABELS.DELETE,
          icon: deleteSmallIco,
-         onPress: () => {
-            onClose()
-            dispatch(toggleMessageModal(true))
-         },
+         onPress: openDeleteModal,
       },
    ]
 

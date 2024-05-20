@@ -65,6 +65,7 @@ export const removeLikedMessage = createAsyncThunk(
    async (messageId: string, { rejectWithValue }) => {
       try {
          const response = await deleteLikedMessage(messageId)
+         console.log(response.data,'response.data<<')
          return response.data as ILikedMessage
       } catch (error) {
          return rejectWithValue('Failed to remove message')
@@ -182,6 +183,11 @@ export const { selectLikedMessage } = likedSlice.actions
 export const getSelectedLikedMessage = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.liked.selectedLikedMessage
+)
+
+export const getSelectedLikedMessageId = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.liked.selectedLikedMessage.id
 )
 export const getLikedMessageIds = createSelector(
    (state: IGlobalState) => state,

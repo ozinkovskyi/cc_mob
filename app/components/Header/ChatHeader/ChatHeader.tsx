@@ -1,4 +1,4 @@
-import React, { lazy, memo, useCallback, useRef, useState } from 'react'
+import React, { memo, useCallback, useRef } from 'react'
 import { Animated, Dimensions, View } from 'react-native'
 import styled from 'styled-components/native'
 import { Text } from 'react-native-paper'
@@ -13,10 +13,9 @@ import {
 } from '../../../store/slices/conversationSlice'
 import { useAppDispatch, useAppSelector } from '../../../hooks'
 import CreateButton from '../CreateButton/CreateButton'
+import { openModal } from '../../../store/slices/modalSlice.ts'
+import { ModalTypes } from '../../../../constants'
 
-const LazyBaseDeleteModal = lazy(
-   () => import('../../Modals/BaseDeleteModal/BaseDeleteModal')
-)
 const screenWidth = Dimensions.get('window').width
 
 const ChatHeaderContainer = styled(View)`
@@ -77,10 +76,9 @@ const DoneText = styled(Animated.Text)`
 `
 
 const ChatHeader = memo(() => {
-   const [isOpenModal, setIsOpenModal] = useState(false)
-   const isEdit = useAppSelector(getIsEdit)
    const opacityAnim = useRef(new Animated.Value(1)).current
    const selectedConversationIds = useAppSelector(getSelectedConversationIds)
+   const isEdit = useAppSelector(getIsEdit)
    const dispatch = useAppDispatch()
 
    const animateOpacity = useCallback(
@@ -104,24 +102,25 @@ const ChatHeader = memo(() => {
       })
    }, [dispatch, isEdit, animateOpacity])
 
-   const handleOpenModal = useCallback(() => {
-      if (selectedConversationIds.length) {
-         setIsOpenModal(true)
-      }
-   }, [selectedConversationIds])
-
-   const handleCloseModal = useCallback(() => {
-      setIsOpenModal(false)
-   }, [])
-
    const handleDelete = useCallback(async () => {
       if (selectedConversationIds.length) {
          await dispatch(removeConversations(selectedConversationIds)).unwrap()
-         handleCloseModal()
          dispatch(toggleIsEdit(!isEdit))
          dispatch(clearSelectedConversationIds())
       }
-   }, [selectedConversationIds, dispatch, handleCloseModal, isEdit])
+   }, [selectedConversationIds, dispatch, isEdit])
+
+   const handleOpenModal = useCallback(() => {
+      if (selectedConversationIds.length) {
+         dispatch(
+            openModal({
+               isVisible: true,
+               type: ModalTypes.DELETE_CONVERSATION_MULTIPLE,
+               onPress: handleDelete,
+            })
+         )
+      }
+   }, [dispatch, handleDelete, selectedConversationIds.length])
 
    return (
       <ChatHeaderContainer>
@@ -154,13 +153,6 @@ const ChatHeader = memo(() => {
             <SearchInput />
          </Row>
          <ChatHeaderLine />
-         {isOpenModal && (
-            <LazyBaseDeleteModal
-               onClose={handleCloseModal}
-               onPress={handleDelete}
-               isVisible={isOpenModal}
-            />
-         )}
       </ChatHeaderContainer>
    )
 })

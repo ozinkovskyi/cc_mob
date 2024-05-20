@@ -81,6 +81,7 @@ const Message = (message: IMessage) => {
       text: text,
       date: date,
       messageStyle: messageModalStyle,
+      messageId: id,
       isLiked,
    }
 
