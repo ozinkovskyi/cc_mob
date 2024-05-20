@@ -1,0 +1,10 @@
+import styled from 'styled-components/native'
+import { KeyboardAvoidingView, ScrollView } from 'react-native'
+import theme from '../../../theme'
+
+export const KeyboardAvoidingContainer = styled(KeyboardAvoidingView)`
+   flex: 1;
+   background-color: ${theme.colors.background};
+`
+
+export const MessageScrollContainer = styled(ScrollView)``

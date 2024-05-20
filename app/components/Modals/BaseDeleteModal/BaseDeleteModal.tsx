@@ -1,65 +1,14 @@
-import styled from 'styled-components/native'
-import { Modal, TouchableOpacity, View } from 'react-native'
-import { Text } from 'react-native-paper'
-import theme from '../../../../theme'
-import { BlurView } from 'expo-blur'
-
-const ModalBackground = styled(TouchableOpacity)`
-   flex: 1;
-   justify-content: flex-end;
-   align-items: center;
-   background: rgba(0, 0, 0, 0.6);
-   padding: 0 0 30px 0;
-   border-radius: 14px;
-`
-
-const ModalContainer = styled(View)`
-   width: 90%;
-   background: transparent;
-   gap: 8px;
-`
-
-const SecondModalRow = styled(View)`
-   border-radius: 14px;
-   justify-content: center;
-   align-items: center;
-`
-
-const DeleteButton = styled(TouchableOpacity)`
-   width: 100%;
-   height: 46px;
-   background: transparent;
-   justify-content: center;
-   align-items: center;
-   border-radius: 0 0 14px 14px;
-`
-
-const DeleteText = styled(Text)`
-   ${theme.typography.body5};
-   ${theme.fonts.bold};
-   color: ${theme.colors.error};
-`
-
-const CancelButton = styled(TouchableOpacity)`
-   width: 100%;
-   height: 46px;
-   background: transparent;
-   justify-content: center;
-   align-items: center;
-   border-radius: 14px;
-`
-
-const CancelText = styled(Text)`
-   ${theme.typography.body5};
-   ${theme.fonts.bold};
-   color: ${theme.colors.text};
-`
-
-const BlurWrapper = styled(BlurView)`
-   width: 100%;
-   border-radius: 14px;
-   overflow: hidden;
-`
+import { Modal } from 'react-native'
+import {
+   BlurWrapper,
+   CancelButton,
+   CancelText,
+   DeleteButton,
+   DeleteText,
+   ModalBackground,
+   ModalContainer,
+   SecondModalRow,
+} from './styled'
 
 const BaseDeleteModal = ({ onClose, onPress, isVisible }) => {
    return (

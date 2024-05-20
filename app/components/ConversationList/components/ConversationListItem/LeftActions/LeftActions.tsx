@@ -6,9 +6,8 @@ import React, {
    useRef,
    useState,
 } from 'react'
-import { Checkbox, TouchableRipple } from 'react-native-paper'
-import styled from 'styled-components/native'
-import { Animated, View } from 'react-native'
+import { Checkbox } from 'react-native-paper'
+import { Animated } from 'react-native'
 import theme from '../../../../../../theme'
 import { useAppDispatch, useAppSelector } from '../../../../../hooks'
 import {
@@ -17,25 +16,7 @@ import {
    removeItemFromSelectedConversationIds,
 } from '../../../../../store/slices/conversationSlice'
 import * as Haptics from 'expo-haptics'
-
-const LeftActionsContainer = styled(
-   Animated.createAnimatedComponent(TouchableRipple)
-)`
-   flex-direction: row;
-   align-items: center;
-   justify-content: center;
-   padding: 0 0 0 4px;
-   overflow: hidden;
-`
-
-const CheckboxWrapper = styled(View)`
-   margin: 5px 0 0 0;
-   border: ${({ checked }) =>
-      checked ? 'transparent' : `1px solid ${theme.colors.secondary}`};
-   border-radius: 50%;
-   background-color: ${({ checked }) =>
-      checked ? theme.colors.accent : 'transparent'};
-`
+import { CheckboxWrapper, LeftActionsContainer } from './styled'
 
 interface Props {
    id: string

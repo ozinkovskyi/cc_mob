@@ -1,7 +1,4 @@
 import React, { lazy, useEffect } from 'react'
-import { ScrollView } from 'react-native'
-import styled from 'styled-components/native'
-import theme from '../../../theme'
 import LikedEmpty from '../../components/LikedEmpty/LikedEmpty'
 import LikedMessage from '../../components/LikedMessage/LikedMessage'
 import { useAppDispatch, useAppSelector } from '../../hooks'
@@ -15,16 +12,11 @@ import {
    getSelectedLikedMessage,
    removeLikedMessage,
 } from '../../store/slices/likedSlice'
+import { LikedContainer } from './styled'
 
 const BaseDeleteModal = lazy(
    () => import('../../components/Modals/BaseDeleteModal/BaseDeleteModal')
 )
-
-const LikedContainer = styled(ScrollView)`
-   padding: 8px 16px;
-   flex: 1;
-   background-color: ${theme.colors.background};
-`
 
 const Liked = () => {
    const likedList = useAppSelector(getLikedMessages)

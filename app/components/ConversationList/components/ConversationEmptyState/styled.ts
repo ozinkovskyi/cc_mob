@@ -1,0 +1,31 @@
+import styled from 'styled-components/native'
+import { ImageBackground, Text, View } from 'react-native'
+import theme from '../../../../../theme'
+
+export const ConversationEmptyStateContainer = styled(View)`
+   flex: 1;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+`
+
+export const ImageContainer = styled(ImageBackground)`
+   padding: 0 0 20px 0;
+   background-color: ${theme.colors.background};
+   width: 100%;
+   height: 65%;
+   position: absolute;
+   top: 20px;
+`
+
+export const EmptyStateTitle = styled(Text)`
+   ${theme.typography.headline3};
+   ${theme.fonts.bold};
+   color: ${theme.colors.text};
+   margin: 0 0 16px 0;
+`
+
+export const EmptyStateSubtitle = styled(Text)`
+   ${theme.typography.body5};
+   color: ${theme.colors.text};
+`

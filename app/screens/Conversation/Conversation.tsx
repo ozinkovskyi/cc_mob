@@ -1,7 +1,5 @@
 import React, { lazy, useEffect } from 'react'
-import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native'
-import styled from 'styled-components/native'
-import theme from '../../../theme'
+import { Platform } from 'react-native'
 import {
    fetchMessages,
    getSelectedMessageId,
@@ -18,18 +16,13 @@ import {
    toggleMessageModal,
 } from '../../store/slices/modalSlice.ts'
 import { fetchLikedMessages } from '../../store/slices/likedSlice'
+import { KeyboardAvoidingContainer, MessageScrollContainer } from './styled'
 
 type ConversationScreenRouteProp = RouteProp<RootStackParamList, 'CONVERSATION'>
 
-const KeyboardAvoidingContainer = styled(KeyboardAvoidingView)`
-   flex: 1;
-   background-color: ${theme.colors.background};
-`
 const LazyBaseDeleteModal = lazy(
    () => import('../../components/Modals/BaseDeleteModal/BaseDeleteModal')
 )
-
-export const MessageScrollContainer = styled(ScrollView)``
 
 const Conversation = () => {
    const {

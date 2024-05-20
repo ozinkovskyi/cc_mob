@@ -1,9 +1,7 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
-import styled from 'styled-components/native'
-import { Text, TouchableRipple } from 'react-native-paper'
-import theme from '../../../../../theme'
-import { Animated, View } from 'react-native'
-import { GestureHandlerRootView, Swipeable } from 'react-native-gesture-handler'
+import { TouchableRipple } from 'react-native-paper'
+import { Animated } from 'react-native'
+import { Swipeable } from 'react-native-gesture-handler'
 import { formattedDate, stringAvatar } from '../../../../utils'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../../../models/navigation'
@@ -24,65 +22,19 @@ import {
 import { SvgXml } from 'react-native-svg'
 import LeftActions from './LeftActions/LeftActions'
 import { IConversation } from '../../../../models/storeModels/IConveration'
-
-const ConversationListItemContainer = styled(View)`
-   flex-direction: row;
-   align-items: stretch;
-   padding: 10px 10px 0 10px;
-`
-
-const ConversationListItemContent = styled(View)`
-   flex: 1;
-   border-bottom-width: 1px;
-   min-height: 67px;
-   border-color: ${theme.colors.surface};
-   padding: 0 0 10px 0;
-`
-
-const LastMessageContainer = styled(View)`
-   flex-direction: row;
-   align-items: center;
-   justify-content: space-between;
-`
-
-const MessageTitleText = styled(Text)`
-   ${theme.typography.body5};
-   ${theme.fonts.bold};
-`
-
-const LastMessageText = styled(Text)`
-   color: ${theme.colors.textSecondary};
-   padding: ${({ isPinned }) => (isPinned ? '0 30px 0 0' : '0')};
-`
-
-const LastMessageWrapper = styled(View)`
-   position: relative;
-   flex: 1;
-   flex-direction: row;
-`
-
-const PinWrapper = styled(View)`
-   position: absolute;
-   top: 2px;
-   right: 0;
-`
-
-const DateText = styled(Text)`
-   color: ${theme.colors.textSecondary};
-   font-size: 12px;
-`
-
-const ConversationListItemWrapper = styled(GestureHandlerRootView)`
-   flex: 1;
-`
-
-const ConversationListItemAnimated = styled(Animated.View)`
-   flex: 1;
-   flex-direction: row;
-`
-const pinIco = `<svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.12954 7.66088L8.71988 10.2512L3.92259 17.0764L17.0766 3.92233L15.3729 2.21865C14.9281 1.77382 14.1879 1.84531 13.8365 2.36705L11.2876 6.15072C8.60046 5.63814 6.88667 6.50312 6.1665 6.99811C5.93893 7.15453 5.93428 7.46562 6.12954 7.66088ZM13.3384 14.8698L10.7481 12.2794L3.92296 17.0767L17.077 3.9227L18.7807 5.62638C19.2255 6.07121 19.154 6.81139 18.6323 7.16286L14.8486 9.71175C15.3612 12.3989 14.4962 14.1127 14.0012 14.8328C13.8448 15.0604 13.5337 15.065 13.3384 14.8698Z" fill="#A8A8A8"/>
-</svg>`
+import { pinIco } from '../../../Svg/SvgIcons'
+import {
+   ConversationListItemAnimated,
+   ConversationListItemContainer,
+   ConversationListItemContent,
+   ConversationListItemWrapper,
+   DateText,
+   LastMessageContainer,
+   LastMessageText,
+   LastMessageWrapper,
+   MessageTitleText,
+   PinWrapper,
+} from './styled'
 
 interface Props {
    conversation: IConversation

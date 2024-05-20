@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
-import styled from 'styled-components/native'
 import { IMessage } from '../../models/storeModels/IMessage'
-import { Dimensions, View } from 'react-native'
+import { Dimensions } from 'react-native'
 import MessageContextModal from './components/MessageContextModal/MessageContextModal'
 import * as Haptics from 'expo-haptics'
 import MessageContent from './components/MessageContent/MessageContent'
@@ -9,11 +8,7 @@ import { useAppDispatch, useAppSelector } from '../../hooks'
 import { selectMessage } from '../../store/slices/messageSlice'
 import { getLikedMessageIds } from '../../store/slices/likedSlice'
 import { ROLES } from '../../../constants'
-
-const MessageWrapper = styled(View)`
-   position: relative;
-   z-index: 0;
-`
+import { MessageWrapper } from './styled'
 
 const Message = (message: IMessage) => {
    const { id, text, createdAt: date, role } = message
@@ -86,7 +81,7 @@ const Message = (message: IMessage) => {
       text: text,
       date: date,
       messageStyle: messageModalStyle,
-      isLiked
+      isLiked,
    }
 
    return (

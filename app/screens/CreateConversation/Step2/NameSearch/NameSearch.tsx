@@ -1,15 +1,6 @@
 import React, { useCallback, useEffect, useRef } from 'react'
-import {
-   ImageBackground,
-   Keyboard,
-   KeyboardAvoidingView,
-   Platform,
-   Text,
-   TouchableWithoutFeedback,
-   View,
-} from 'react-native'
+import { Keyboard, TouchableWithoutFeedback } from 'react-native'
 import { useAppDispatch } from '../../../../hooks'
-import styled from 'styled-components/native'
 import theme from '../../../../../theme'
 import { Controller, useForm } from 'react-hook-form'
 import * as Yup from 'yup'
@@ -20,31 +11,13 @@ import { SCREENS_NAME } from '../../../../../constants'
 import { getConversationsOptions } from '../../../../store/slices/conversationSlice'
 import bgImg from '../../../../assets/img/bg3.png'
 import NextButton from '../../../../components/Header/NextButton/NextButton'
+import {
+   ImageContainer,
+   InputTitleContainer,
+   NameSearchContainer,
+   NameSearchFormContainer,
+} from './styled'
 
-const ImageContainer = styled(ImageBackground)`
-   flex: 1;
-   background-color: ${theme.colors.background};
-`
-const NameSearchContainer = styled(KeyboardAvoidingView).attrs({
-   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
-   keyboardVerticalOffset: Platform.OS === 'ios' ? 120 : 0,
-   enabled: true,
-})`
-   padding: 0 16px 20px 16px;
-   flex: 1;
-   align-items: center;
-   justify-content: center;
-`
-
-const NameSearchFormContainer = styled(View)`
-   width: 100%;
-`
-const InputTitleContainer = styled(Text)`
-   padding: 0 0 4px 0;
-   ${theme.typography.body2};
-   ${theme.fonts.regular};
-   color: ${theme.colors.text};
-`
 const NameSearch = ({ navigation }) => {
    const focusRef = useRef(null)
    const dispatch = useAppDispatch()
@@ -106,14 +79,10 @@ const NameSearch = ({ navigation }) => {
    useEffect(() => {
       navigation.setOptions({
          headerRight: () => (
-            <NextButton
-               onPress={handleSubmit(onSubmit)}
-               label={'Next'}
-            />
+            <NextButton onPress={handleSubmit(onSubmit)} label={'Next'} />
          ),
       })
    }, [navigation, handleSubmit, onSubmit])
-
 
    useEffect(() => {
       if (focusRef.current) {

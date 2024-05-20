@@ -74,3 +74,8 @@ export enum CONTEXT_MENU_LABELS {
    COPY = 'Copy',
    DELETE = 'Delete',
 }
+
+export enum LINKS {
+   TERMS_AND_CONDITIONS = 'https://becloser.me/terms-and-conditions',
+   PRIVACY_POLICY = 'https://becloser.me/privacy-policy',
+}

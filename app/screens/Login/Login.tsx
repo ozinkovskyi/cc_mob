@@ -1,8 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { KeyboardAvoidingView, Text, View } from 'react-native'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { loginUser, selectLoading } from '../../store/slices/userSlice'
-import styled from 'styled-components/native'
 import theme from '../../../theme'
 import Button from '../../components/common/Button'
 import { Controller, useForm } from 'react-hook-form'
@@ -12,28 +10,13 @@ import { FormInput } from '../../components/common/Form/FormInput'
 import { ErrorFormText } from '../../components/common/Form/ErrorFormText'
 import { Link, LinkText } from '../../components/common/Form/Link'
 import { SCREENS_NAME } from '../../../constants'
+import {
+   BtnWrapper,
+   ForgotPassContainer,
+   LoginContainer,
+   LoginFormContainer,
+} from './styled'
 
-const LoginContainer = styled(KeyboardAvoidingView)`
-   padding: 0 20px 20px 20px;
-   flex: 1;
-   background-color: ${theme.colors.background};
-   align-items: center;
-`
-
-const LoginFormContainer = styled(View)`
-   width: 100%;
-`
-
-const ForgotPassContainer = styled(Text)`
-   margin: 6px 0 6px 16px;
-   ${theme.typography.body3};
-   ${theme.fonts.bold};
-`
-
-const BtnWrapper = styled(View)`
-   width: 100%;
-   margin: 82px 0 0 0;
-`
 const Signup = ({ navigation }) => {
    const [showPassword, setShowPassword] = useState<boolean>(false)
    const focusRef = useRef(null)

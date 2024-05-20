@@ -1,8 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { KeyboardAvoidingView, Text, View } from 'react-native'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { registerUser, selectLoading } from '../../store/slices/userSlice'
-import styled from 'styled-components/native'
 import theme from '../../../theme'
 import Button from '../../components/common/Button'
 import { Controller, useForm } from 'react-hook-form'
@@ -13,29 +11,13 @@ import { ErrorFormText } from '../../components/common/Form/ErrorFormText'
 import { Link, LinkText } from '../../components/common/Form/Link'
 import PrivacyPolicy from '../../components/PrivacyPolicy/PrivacyPolicy'
 import { SCREENS_NAME } from '../../../constants'
+import {
+   BtnWrapper,
+   HintContainer,
+   SignupContainer,
+   SignupFormContainer,
+} from './styled'
 
-const SignupContainer = styled(KeyboardAvoidingView)`
-   padding: 0 20px 20px 20px;
-   flex: 1;
-   background-color: ${theme.colors.background};
-   align-items: center;
-`
-
-const SignupFormContainer = styled(View)`
-   width: 100%;
-`
-
-const HintContainer = styled(Text)`
-   margin: 6px 0 6px 16px;
-   ${theme.typography.body2};
-   ${theme.fonts.bold};
-   color: ${theme.colors.textSecondary};
-`
-
-const BtnWrapper = styled(View)`
-   width: 100%;
-   margin: 32px 0 0 0;
-`
 const Signup = ({ navigation }) => {
    const dispatch = useAppDispatch()
    const [showPassword, setShowPassword] = useState<boolean>(false)

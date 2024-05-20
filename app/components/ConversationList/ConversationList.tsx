@@ -1,7 +1,5 @@
 import { useAppSelector } from '../../hooks'
 import React, { memo, useCallback, useMemo, useState } from 'react'
-import styled from 'styled-components/native'
-import { Animated, Text } from 'react-native'
 import ConversationListItem from './components/ConversationListItem/ConversationListItem'
 import ConversationEmptyState from './components/ConversationEmptyState/ConversationEmptyState'
 import {
@@ -9,15 +7,7 @@ import {
    getConversationSearchText,
 } from '../../store/slices/searchSlice'
 import { selectConversationLoading } from '../../store/slices/conversationSlice'
-import theme from '../../../theme'
-import ScrollView = Animated.ScrollView
-
-export const ConversationListContainer = styled(ScrollView)``
-
-export const SearchEmptyState = styled(Text)`
-   padding: 8px 16px;
-   ${theme.typography.body2};
-`
+import { ConversationListContainer, SearchEmptyState } from './styled'
 
 const ConversationsList = memo(() => {
    const [openSwipeableId, setOpenSwipeableId] = useState(null)

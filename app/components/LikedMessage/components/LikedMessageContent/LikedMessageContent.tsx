@@ -1,42 +1,12 @@
 import React from 'react'
-import { Text, TouchableWithoutFeedback, View } from 'react-native'
-import theme from '../../../../../theme'
-import styled from 'styled-components/native'
-import { LinearGradient } from 'expo-linear-gradient'
-
-const GradientBorder = styled(View)`
-   position: relative;
-   padding: 1px;
-   border-radius: 20px;
-   margin: 0 0 16px 0;
-`
-
-const LikedMessageContainer = styled(View)`
-   background-color: ${theme.colors.background};
-   padding: 8px 16px;
-   justify-content: center;
-   border-radius: 18px;
-   background: ${theme.colors.surface};
-`
-
-const LikedMessageText = styled(Text)`
-   ${theme.typography.body5};
-   color: ${theme.colors.text};
-`
-const LikedMessageNameText = styled(Text)`
-   ${theme.typography.body6};
-   color: ${theme.colors.textSecondary};
-   text-align: right;
-`
-
-const GradientOverlay = styled(LinearGradient)`
-   position: absolute;
-   top: 0;
-   left: 0;
-   right: 0;
-   bottom: 0;
-   border-radius: 20px;
-`
+import { TouchableWithoutFeedback } from 'react-native'
+import {
+   GradientBorder,
+   GradientOverlay,
+   LikedMessageContainer,
+   LikedMessageNameText,
+   LikedMessageText,
+} from './styled'
 
 const LikedMessageContent = ({
    onLongPress,

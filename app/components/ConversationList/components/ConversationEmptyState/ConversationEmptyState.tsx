@@ -1,37 +1,12 @@
 import React from 'react'
-import { ImageBackground, Text, View } from 'react-native'
-import styled from 'styled-components/native'
-import theme from '../../../../../theme'
 import Svg, { G, Path } from 'react-native-svg'
 import rowImg from '../../../../assets/img/empty_dialog_row.png'
-
-const ConversationEmptyStateContainer = styled(View)`
-   flex: 1;
-   flex-direction: column;
-   align-items: center;
-   justify-content: center;
-`
-
-const ImageContainer = styled(ImageBackground)`
-   padding: 0 0 20px 0;
-   background-color: ${theme.colors.background};
-   width: 100%;
-   height: 65%;
-   position: absolute;
-   top: 20px;
-`
-
-const EmptyStateTitle = styled(Text)`
-   ${theme.typography.headline3};
-   ${theme.fonts.bold};
-   color: ${theme.colors.text};
-   margin: 0 0 16px 0;
-`
-
-const EmptyStateSubtitle = styled(Text)`
-   ${theme.typography.body5};
-   color: ${theme.colors.text};
-`
+import {
+   ConversationEmptyStateContainer,
+   EmptyStateSubtitle,
+   EmptyStateTitle,
+   ImageContainer,
+} from './styled'
 
 const ConversationEmptyState = () => {
    return (
