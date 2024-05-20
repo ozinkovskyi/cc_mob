@@ -65,7 +65,6 @@ export const removeLikedMessage = createAsyncThunk(
    async (messageId: string, { rejectWithValue }) => {
       try {
          const response = await deleteLikedMessage(messageId)
-         console.log(response.data,'response.data<<')
          return response.data as ILikedMessage
       } catch (error) {
          return rejectWithValue('Failed to remove message')

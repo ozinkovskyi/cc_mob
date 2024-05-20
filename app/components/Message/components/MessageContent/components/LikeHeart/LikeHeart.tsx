@@ -5,6 +5,7 @@ import { SvgXml } from 'react-native-svg'
 import { likedIco } from '../../../../../Svg/SvgIcons'
 import { AnimatedLikedIconWrapper } from './styled'
 import {
+   fetchLikedMessages,
    getLikedMessages,
    removeLikedMessage,
 } from '../../../../../../store/slices/likedSlice'
@@ -42,7 +43,9 @@ const LikeHeart = ({ messageId }) => {
 
       try {
          if (likedId) {
-            await dispatch(removeLikedMessage(likedId)).unwrap()
+            await dispatch(removeLikedMessage(likedId)).then(() => {
+               dispatch(fetchLikedMessages())
+            })
          }
       } catch (error) {
          console.error('Error removing liked message:', error)
