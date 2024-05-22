@@ -7,6 +7,9 @@ import {
    LikedMessageNameText,
    LikedMessageText,
 } from './styled'
+import { useAppSelector } from '../../../../../hooks'
+import { getSearchText } from '../../../../../store/slices/searchSlice'
+import { highlightSearchText } from '../../../../../utils/highlightSearchText'
 
 const LikedMessageContent = ({
    onLongPress,
@@ -15,6 +18,8 @@ const LikedMessageContent = ({
    messageRef,
    name,
 }) => {
+   const searchText = useAppSelector(getSearchText)
+
    return (
       <TouchableWithoutFeedback onLongPress={onLongPress}>
          <GradientBorder>
@@ -28,7 +33,9 @@ const LikedMessageContent = ({
                elevated={elevated}
                ref={messageRef}
             >
-               <LikedMessageText>"{text}"</LikedMessageText>
+               <LikedMessageText>
+                  "{searchText ? highlightSearchText(text, searchText) : text}"
+               </LikedMessageText>
                <LikedMessageNameText>{name}</LikedMessageNameText>
             </LikedMessageContainer>
          </GradientBorder>

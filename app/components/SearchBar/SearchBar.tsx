@@ -16,7 +16,6 @@ import SearchCounter from './components/SearchCounter/SearchCounter'
 import IconButton from '../common/IconButton'
 import { IMessage } from '../../models/storeModels/IMessage'
 import { useAppSelector } from '../../hooks'
-import { selectMessages } from '../../store/slices/messageSlice'
 import { shallowEqual } from 'react-redux'
 import { getSearchText } from '../../store/slices/searchSlice'
 
@@ -26,8 +25,7 @@ const useFilteredMessages = (list: IMessage[], searchText: string) => {
    )
 }
 
-const SearchBar = ({ scrollViewRef, scrollToRef }) => {
-   const list = useAppSelector(selectMessages, shallowEqual)
+const SearchBar = ({ scrollViewRef, scrollToRef, list }) => {
    const searchText = useAppSelector(getSearchText, shallowEqual)
 
    const [activeMessageIndex, setActiveMessageIndex] = useState(0)

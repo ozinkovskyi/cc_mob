@@ -50,6 +50,7 @@ const Conversation = () => {
             <SearchBar
                scrollViewRef={scrollViewRef}
                scrollToRef={scrollToRef}
+               list={list}
             />
          ) : (
             <ConversationInput conversationId={conversationId} />

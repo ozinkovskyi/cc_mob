@@ -15,6 +15,7 @@ import BackButton from '../BackButton/BackButton'
 import { truncateStr } from '../../../utils'
 import SearchBtn from './components/SearchBtn/SearchBtn'
 import InputSearch from '../Search/Search'
+import { SearchTypes } from '../../../../constants'
 
 const ConversationHeader = memo(() => {
    const name = useAppSelector(getSelectedInterlocutorName)
@@ -29,7 +30,7 @@ const ConversationHeader = memo(() => {
       <ConversationHeaderContainer>
          {isSearch ? (
             <ConversationSearchWrapper>
-               <InputSearch isMessageSearch={true} />
+               <InputSearch searchType={SearchTypes.MESSAGE} />
             </ConversationSearchWrapper>
          ) : (
             <ConversationHeaderRow>

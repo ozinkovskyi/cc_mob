@@ -100,3 +100,11 @@ export enum ModalTypes {
    DELETE_LIKED_MULTIPLE = 'DELETE_LIKED_MULTIPLE',
    BUG_REPORT = 'BUG_REPORT',
 }
+
+export type SearchType = 'CONVERSATION' | 'MESSAGE' | 'LIKED'
+
+export enum SearchTypes {
+   CONVERSATION = 'CONVERSATION',
+   LIKED = 'LIKED',
+   MESSAGE = 'MESSAGE',
+}

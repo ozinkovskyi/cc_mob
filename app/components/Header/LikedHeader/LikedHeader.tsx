@@ -19,12 +19,16 @@ import {
    LikedHeaderText,
    Row,
 } from './styled'
+import { getIsSearch, toggleSearch } from '../../../store/slices/searchSlice'
+import InputSearch from '../Search/Search'
+import { SearchTypes } from '../../../../constants'
 
 const LikedHeader = memo(() => {
    const [isOpenModal, setIsOpenModal] = useState(false)
    const isEdit = useAppSelector(getIsEdit)
    const opacityAnim = useRef(new Animated.Value(1)).current
    const selectedConversationIds = useAppSelector(getSelectedConversationIds)
+   const isSearch = useAppSelector(getIsSearch)
    const dispatch = useAppDispatch()
 
    const animateOpacity = useCallback(
@@ -67,36 +71,43 @@ const LikedHeader = memo(() => {
       }
    }, [selectedConversationIds, dispatch, handleCloseModal, isEdit])
 
+   const handleToggle = () => {
+      dispatch(toggleSearch(!isSearch))
+   }
+
    return (
       <LikedHeaderContainer>
-         <Row>
-            <AnimatedText
-               style={{ opacity: opacityAnim }}
-               onPress={isEdit ? handleOpenModal : toggleEdit}
-               isEdit={isEdit}
-               isDisabled={!selectedConversationIds.length}
-            >
-               {isEdit ? 'Delete' : 'Edit'}
-            </AnimatedText>
-            <LikedHeaderText>Liked</LikedHeaderText>
-            {isEdit ? (
-               <DoneWrapper>
-                  <DoneText
-                     onPress={toggleEdit}
-                     style={{ opacity: opacityAnim }}
-                  >
-                     Done
-                  </DoneText>
-               </DoneWrapper>
-            ) : (
-               <CreateBtnWrapper>
-                  <SearchBtn />
-               </CreateBtnWrapper>
-            )}
-         </Row>
-         {/*<Row>*/}
-         {/*   <SearchInput />*/}
-         {/*</Row>*/}
+         {isSearch ? (
+            <Row>
+               <InputSearch searchType={SearchTypes.LIKED} />
+            </Row>
+         ) : (
+            <Row>
+               <AnimatedText
+                  style={{ opacity: opacityAnim }}
+                  onPress={isEdit ? handleOpenModal : toggleEdit}
+                  isEdit={isEdit}
+                  isDisabled={!selectedConversationIds.length}
+               >
+                  {isEdit ? 'Delete' : 'Edit'}
+               </AnimatedText>
+               <LikedHeaderText>Liked</LikedHeaderText>
+               {isEdit ? (
+                  <DoneWrapper>
+                     <DoneText
+                        onPress={toggleEdit}
+                        style={{ opacity: opacityAnim }}
+                     >
+                        Done
+                     </DoneText>
+                  </DoneWrapper>
+               ) : (
+                  <CreateBtnWrapper>
+                     <SearchBtn onPress={handleToggle} />
+                  </CreateBtnWrapper>
+               )}
+            </Row>
+         )}
          <LikedHeaderLine />
       </LikedHeaderContainer>
    )

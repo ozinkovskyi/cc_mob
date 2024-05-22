@@ -11,7 +11,7 @@ import {
 import { useAppDispatch, useAppSelector } from '../../../hooks'
 import CreateButton from '../CreateButton/CreateButton'
 import { openModal } from '../../../store/slices/modalSlice.ts'
-import { ModalTypes } from '../../../../constants'
+import { ModalTypes, SearchTypes } from '../../../../constants'
 import {
    AnimatedText,
    ChatHeaderContainer,
@@ -98,7 +98,7 @@ const ChatHeader = memo(() => {
             )}
          </Row>
          <Row>
-            <InputSearch />
+            <InputSearch searchType={SearchTypes.CONVERSATION} />
          </Row>
          <ChatHeaderLine />
       </ChatHeaderContainer>

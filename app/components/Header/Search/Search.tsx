@@ -20,8 +20,17 @@ import {
    SearchIcon,
    SearchInputEl,
 } from './styled'
+import { SearchType, SearchTypes } from '../../../../constants'
 
-const InputSearch = ({ placeholder = 'Search', isMessageSearch = false }) => {
+interface Props {
+   placeholder?: string
+   searchType: SearchType
+}
+
+const InputSearch: React.FC<Props> = ({
+   placeholder = 'Search',
+   searchType,
+}) => {
    const widthAnim = useRef(new Animated.Value(100)).current
    const opacityAnim = useRef(new Animated.Value(0)).current
    const inputRef = useRef(null)
@@ -78,14 +87,18 @@ const InputSearch = ({ placeholder = 'Search', isMessageSearch = false }) => {
    }, [dispatch, filteredList])
 
    useEffect(() => {
-      if (isMessageSearch && inputRef.current) {
+      if (
+         (searchType === SearchTypes.MESSAGE ||
+            searchType === SearchTypes.LIKED) &&
+         inputRef.current
+      ) {
          inputRef.current.focus()
          widthAnim.setValue(80)
       }
-   }, [isMessageSearch, widthAnim])
+   }, [searchType, widthAnim])
 
    const onBlur = () => {
-      if (!isMessageSearch) {
+      if (searchType !== SearchTypes.MESSAGE) {
          handleAnimation(false)
       }
    }
@@ -112,7 +125,13 @@ const InputSearch = ({ placeholder = 'Search', isMessageSearch = false }) => {
             }}
          />
          <CancelContainer
-            style={{ opacity: isMessageSearch ? 1 : opacityAnim }}
+            style={{
+               opacity:
+                  searchType === SearchTypes.MESSAGE ||
+                  searchType === SearchTypes.LIKED
+                     ? 1
+                     : opacityAnim,
+            }}
          >
             <TouchableOpacity
                onPress={() => {

@@ -10,7 +10,12 @@ import { ILikedMessage } from '../../../models/storeModels/ILiked'
 
 const LikedMessageWrapper = styled(View)``
 
-const LikedMessage = (message: ILikedMessage) => {
+interface Props {
+   message: ILikedMessage
+   createScrollRef: any
+}
+
+const LikedMessage = ({ message, createScrollRef }) => {
    const { interlocutor_name, text, createdAt: date } = message
    const [menuVisible, setMenuVisible] = useState<boolean>(false)
    const [modalStyle, setModalStyle] = useState(null)
@@ -18,6 +23,7 @@ const LikedMessage = (message: ILikedMessage) => {
    const windowHeight = Dimensions.get('window').height
    const windowWidth = Dimensions.get('window').width
    const messageRef = useRef(null)
+   const scrollRef = createScrollRef(message.id)
    const dispatch = useAppDispatch()
 
    const toggleMenu = () => {
@@ -81,7 +87,7 @@ const LikedMessage = (message: ILikedMessage) => {
    }
 
    return (
-      <LikedMessageWrapper>
+      <LikedMessageWrapper ref={scrollRef}>
          <LikedMessageContent {...messageProps} />
          <LikedMessageContextModal
             visible={menuVisible}

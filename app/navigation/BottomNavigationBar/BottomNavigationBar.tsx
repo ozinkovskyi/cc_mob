@@ -20,7 +20,7 @@ const tabScreens: ITab[] = [
       name: SCREENS_NAME.LIKED,
       component: Liked,
       options: {
-         headerTitle: ()=> <LikedHeader/>,
+         headerTitle: () => <LikedHeader />,
          title: 'Liked',
          headerStyle: {
             backgroundColor: theme.colors.background,
@@ -34,7 +34,7 @@ const tabScreens: ITab[] = [
       name: SCREENS_NAME.CHATS,
       component: Chats,
       options: {
-         headerTitle: ()=> <ChatHeader/>,
+         headerTitle: () => <ChatHeader />,
          title: 'Chats',
          headerStyle: {
             backgroundColor: theme.colors.background,

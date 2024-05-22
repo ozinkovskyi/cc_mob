@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
 import LikedEmpty from '../../components/Liked/LikedEmpty/LikedEmpty'
 import LikedMessage from '../../components/Liked/LikedMessage/LikedMessage'
 import { useAppDispatch, useAppSelector } from '../../hooks'
@@ -6,10 +6,17 @@ import {
    fetchLikedMessages,
    getLikedMessages,
 } from '../../store/slices/likedSlice'
-import { LikedContainer } from './styled'
+import { KeyboardAvoidingContainer, LikedContainer } from './styled'
+import { useScrollToRef } from '../../utils/hooks/useScrollToRef'
+import SearchBar from '../../components/SearchBar/SearchBar'
+import { getIsSearch } from '../../store/slices/searchSlice'
+import { Platform, ScrollView } from 'react-native'
 
 const Liked = () => {
+   const isSearch = useAppSelector(getIsSearch)
    const likedList = useAppSelector(getLikedMessages)
+   const scrollViewRef = useRef<ScrollView>(null)
+   const { createRef, scrollToRef } = useScrollToRef()
    const dispatch = useAppDispatch()
 
    useEffect(() => {
@@ -19,11 +26,27 @@ const Liked = () => {
    if (!likedList.length) return <LikedEmpty />
 
    return (
-      <LikedContainer>
-         {likedList.map(msg => (
-            <LikedMessage key={msg.id} {...msg} />
-         ))}
-      </LikedContainer>
+      <KeyboardAvoidingContainer
+         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+         keyboardVerticalOffset={Platform.OS === 'ios' ? 65 : 0}
+      >
+         <LikedContainer ref={scrollViewRef}>
+            {likedList.map(msg => (
+               <LikedMessage
+                  key={msg.id}
+                  message={msg}
+                  createScrollRef={createRef}
+               />
+            ))}
+         </LikedContainer>
+         {isSearch ? (
+            <SearchBar
+               scrollViewRef={scrollViewRef}
+               scrollToRef={scrollToRef}
+               list={likedList}
+            />
+         ) : null}
+      </KeyboardAvoidingContainer>
    )
 }
 
