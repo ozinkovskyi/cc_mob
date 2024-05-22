@@ -1,9 +1,6 @@
 import React, { memo, useCallback, useRef } from 'react'
-import { Animated, Dimensions, View } from 'react-native'
-import styled from 'styled-components/native'
-import { Text } from 'react-native-paper'
-import theme from '../../../../theme'
-import SearchInput from '../Search/Search'
+import { Animated } from 'react-native'
+import InputSearch from '../Search/Search'
 import {
    clearSelectedConversationIds,
    getIsEdit,
@@ -15,65 +12,16 @@ import { useAppDispatch, useAppSelector } from '../../../hooks'
 import CreateButton from '../CreateButton/CreateButton'
 import { openModal } from '../../../store/slices/modalSlice.ts'
 import { ModalTypes } from '../../../../constants'
-
-const screenWidth = Dimensions.get('window').width
-
-const ChatHeaderContainer = styled(View)`
-   position: relative;
-   flex: 1;
-   align-items: center;
-   align-content: center;
-`
-
-const Row = styled(View)`
-   width: 100%;
-   flex-direction: row;
-   align-items: center;
-   justify-content: space-between;
-`
-
-const ChatHeaderText = styled(Text)`
-   position: absolute;
-   right: 42%;
-   ${theme.typography.body5};
-   ${theme.fonts.bold};
-`
-
-const CreateBtnWrapper = styled(View)`
-   margin-right: -16px;
-`
-
-const ChatHeaderLine = styled(View)`
-   position: absolute;
-   top: 100%;
-   width: ${screenWidth}px;
-   border-bottom-width: 1px;
-   border-color: ${theme.colors.surface};
-`
-
-const AnimatedText = styled(Animated.Text)`
-   ${theme.typography.body5};
-   ${theme.fonts.medium};
-   color: ${({ isEdit, isDisabled }) =>
-      isEdit && isDisabled
-         ? theme.colors.textSecondary
-         : isEdit
-           ? theme.colors.error
-           : theme.colors.text};
-`
-
-const DoneWrapper = styled(Animated.createAnimatedComponent(View))`
-   margin: 0 0 12px 0;
-   height: 40px;
-   align-items: center;
-   justify-content: flex-end;
-   padding: 0 0 2px 0;
-`
-
-const DoneText = styled(Animated.Text)`
-   ${theme.typography.body5};
-   ${theme.fonts.medium};
-`
+import {
+   AnimatedText,
+   ChatHeaderContainer,
+   ChatHeaderLine,
+   ChatHeaderText,
+   CreateBtnWrapper,
+   DoneText,
+   DoneWrapper,
+   Row,
+} from './styled'
 
 const ChatHeader = memo(() => {
    const opacityAnim = useRef(new Animated.Value(1)).current
@@ -150,7 +98,7 @@ const ChatHeader = memo(() => {
             )}
          </Row>
          <Row>
-            <SearchInput />
+            <InputSearch />
          </Row>
          <ChatHeaderLine />
       </ChatHeaderContainer>

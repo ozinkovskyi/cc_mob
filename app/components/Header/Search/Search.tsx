@@ -1,10 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { Animated, Keyboard, TouchableOpacity } from 'react-native'
 import theme from '../../../../theme'
 import {
-   getConversationSearchText,
+   getIsSearch,
+   getSearchText,
    setFilteredConversationList,
-   updateConversationSearchText,
+   toggleSearch,
+   updateSearchText,
 } from '../../../store/slices/searchSlice'
 import { useAppDispatch, useAppSelector } from '../../../hooks'
 import { IConversation } from '../../../models/storeModels/IConveration'
@@ -19,25 +21,28 @@ import {
    SearchInputEl,
 } from './styled'
 
-const InputSearch = ({ placeholder = 'Search' }) => {
-   const [isCancelVisible, setIsCancelVisible] = useState(false)
+const InputSearch = ({ placeholder = 'Search', isMessageSearch = false }) => {
    const widthAnim = useRef(new Animated.Value(100)).current
    const opacityAnim = useRef(new Animated.Value(0)).current
+   const inputRef = useRef(null)
+   const isSearch = useAppSelector(getIsSearch)
    const list = useAppSelector(getConversationsList)
-   const searchText = useAppSelector(getConversationSearchText)
+   const searchText = useAppSelector(getSearchText)
    const dispatch = useAppDispatch()
+
    const filteredList = list.filter((conversation: IConversation) =>
       conversation.interlocutor.name
          .toLowerCase()
          .includes(searchText.toLowerCase())
    )
 
-   const handleConversationSearch = (payload: string): void => {
-      dispatch(updateConversationSearchText(payload))
+   const handleSearch = (payload: string): void => {
+      dispatch(updateSearchText(payload))
    }
+
    const handleAnimation = open => {
-      if (open && !isCancelVisible) {
-         setIsCancelVisible(true)
+      if (open && !isSearch) {
+         dispatch(toggleSearch(true))
          Animated.parallel([
             Animated.timing(widthAnim, {
                toValue: 80,
@@ -50,8 +55,9 @@ const InputSearch = ({ placeholder = 'Search' }) => {
                useNativeDriver: true,
             }),
          ]).start()
-      } else if (!open && isCancelVisible) {
-         setIsCancelVisible(false)
+         return
+      } else if (!open && isSearch) {
+         dispatch(toggleSearch(false))
          Animated.parallel([
             Animated.timing(widthAnim, {
                toValue: 100,
@@ -71,22 +77,33 @@ const InputSearch = ({ placeholder = 'Search' }) => {
       dispatch(setFilteredConversationList(filteredList))
    }, [dispatch, filteredList])
 
+   useEffect(() => {
+      if (isMessageSearch && inputRef.current) {
+         inputRef.current.focus()
+         widthAnim.setValue(80)
+      }
+   }, [isMessageSearch, widthAnim])
+
+   const onBlur = () => {
+      if (!isMessageSearch) {
+         handleAnimation(false)
+      }
+   }
+
    return (
       <InputSearchContainer>
          <SearchIcon xml={searchIco} />
          {searchText && (
-            <ClearIcon
-               xml={clearIco}
-               onPress={() => handleConversationSearch('')}
-            />
+            <ClearIcon xml={clearIco} onPress={() => handleSearch('')} />
          )}
          <SearchInputEl
+            ref={inputRef}
             placeholderTextColor={theme.colors.textSecondary}
             placeholder={placeholder}
             value={searchText}
-            onChangeText={handleConversationSearch}
+            onChangeText={handleSearch}
             onFocus={() => handleAnimation(true)}
-            onBlur={() => handleAnimation(false)}
+            onBlur={onBlur}
             style={{
                width: widthAnim.interpolate({
                   inputRange: [80, 100],
@@ -94,10 +111,12 @@ const InputSearch = ({ placeholder = 'Search' }) => {
                }),
             }}
          />
-         <CancelContainer style={{ opacity: opacityAnim }}>
+         <CancelContainer
+            style={{ opacity: isMessageSearch ? 1 : opacityAnim }}
+         >
             <TouchableOpacity
                onPress={() => {
-                  handleConversationSearch('')
+                  handleSearch('')
                   handleAnimation(false)
                   Keyboard.dismiss()
                }}

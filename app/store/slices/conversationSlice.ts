@@ -446,6 +446,7 @@ export const getSelectedInterlocutorId = createSelector(
    (state: IGlobalState) => state.conversation.selectedInterlocutor.id
 )
 
-export const selectConversationLoading = (state: IGlobalState) => state.conversation.loading
+export const selectConversationLoading = (state: IGlobalState) =>
+   state.conversation.loading
 
 export default conversationSlice.reducer

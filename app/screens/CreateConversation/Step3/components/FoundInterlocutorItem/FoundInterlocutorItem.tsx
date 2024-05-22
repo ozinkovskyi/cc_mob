@@ -8,7 +8,7 @@ import {
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { SCREENS_NAME } from '../../../../../../constants'
 import { RootStackParamList } from '../../../../../models/navigation'
-import InterlocutorAvatar from '../../../../../components/Avatar/Avatar'
+import InterlocutorAvatar from '../../../../../components/common/Avatar/Avatar'
 import { stringAvatar } from '../../../../../utils'
 import {
    DescriptionContainer,

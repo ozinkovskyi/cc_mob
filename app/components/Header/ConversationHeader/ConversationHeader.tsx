@@ -1,9 +1,6 @@
 import React, { memo } from 'react'
 import { getSelectedInterlocutorName } from '../../../store/slices/conversationSlice'
-import { useAppSelector } from '../../../hooks'
-import BackButton from '../BackButton/BackButton'
-import SearchBtn from './components/SearchBtn/SearchBtn'
-import { truncateStr } from '../../../utils'
+import { useAppDispatch, useAppSelector } from '../../../hooks'
 import {
    BtnWrapper,
    ConversationHeaderContainer,
@@ -11,24 +8,42 @@ import {
    ConversationHeaderName,
    ConversationHeaderNameWrapper,
    ConversationHeaderRow,
+   ConversationSearchWrapper,
 } from './styled'
+import { getIsSearch, toggleSearch } from '../../../store/slices/searchSlice'
+import BackButton from '../BackButton/BackButton'
+import { truncateStr } from '../../../utils'
+import SearchBtn from './components/SearchBtn/SearchBtn'
+import InputSearch from '../Search/Search'
 
 const ConversationHeader = memo(() => {
    const name = useAppSelector(getSelectedInterlocutorName)
+   const isSearch = useAppSelector(getIsSearch)
+   const dispatch = useAppDispatch()
+
+   const handleToggle = () => {
+      dispatch(toggleSearch(!isSearch))
+   }
 
    return (
       <ConversationHeaderContainer>
-         <ConversationHeaderRow>
-            <BackButton label={'Back'} isArrow={true} />
-            <ConversationHeaderNameWrapper>
-               <ConversationHeaderName>
-                  {truncateStr(name, 30)}
-               </ConversationHeaderName>
-            </ConversationHeaderNameWrapper>
-            <BtnWrapper>
-               <SearchBtn />
-            </BtnWrapper>
-         </ConversationHeaderRow>
+         {isSearch ? (
+            <ConversationSearchWrapper>
+               <InputSearch isMessageSearch={true} />
+            </ConversationSearchWrapper>
+         ) : (
+            <ConversationHeaderRow>
+               <BackButton label="Back" isArrow={true} />
+               <ConversationHeaderNameWrapper>
+                  <ConversationHeaderName>
+                     {truncateStr(name, 30)}
+                  </ConversationHeaderName>
+               </ConversationHeaderNameWrapper>
+               <BtnWrapper>
+                  <SearchBtn onPress={handleToggle} />
+               </BtnWrapper>
+            </ConversationHeaderRow>
+         )}
          <ConversationHeaderLine />
       </ConversationHeaderContainer>
    )

@@ -10,7 +10,12 @@ import { getLikedMessageIds } from '../../store/slices/likedSlice'
 import { ROLES } from '../../../constants'
 import { MessageWrapper } from './styled'
 
-const Message = (message: IMessage) => {
+interface Props {
+   createScrollRef: any
+   message: IMessage
+}
+
+const Message = ({ message, createScrollRef }: Props) => {
    const { id, text, createdAt: date, role } = message
    const [menuVisible, setMenuVisible] = useState<boolean>(false)
    const [modalStyle, setModalStyle] = useState(null)
@@ -20,7 +25,9 @@ const Message = (message: IMessage) => {
    const windowWidth = Dimensions.get('window').width
    const messageRef = useRef(null)
    const isLiked = likedMessageIds.includes(id)
+   const scrollRef = createScrollRef(message.id)
    const dispatch = useAppDispatch()
+
    const toggleMenu = () => {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
       dispatch(selectMessage(message))
@@ -86,7 +93,7 @@ const Message = (message: IMessage) => {
    }
 
    return (
-      <MessageWrapper>
+      <MessageWrapper ref={scrollRef}>
          <MessageContent {...messageProps} />
          <MessageContextModal
             visible={menuVisible}

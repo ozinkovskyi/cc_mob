@@ -21,13 +21,22 @@ export const ConversationHeaderRow = styled(View)`
    justify-content: space-between;
    width: 100%;
 `
-export const ConversationHeaderNameWrapper = styled(View)``
+
+export const ConversationSearchWrapper = styled(View)`
+   padding: 42px 0 0 0;
+   flex: 1;
+   flex-direction: row;
+   align-items: center;
+   justify-content: space-between;
+   width: 100%;
+`
 
 export const ConversationHeaderName = styled(Text)`
    ${theme.typography.body5};
    ${theme.fonts.bold};
    text-align: center;
 `
+export const ConversationHeaderNameWrapper = styled(View)``
 
 export const BtnWrapper = styled(View)`
    margin-right: -18px;

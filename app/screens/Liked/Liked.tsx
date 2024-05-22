@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
-import LikedEmpty from '../../components/LikedEmpty/LikedEmpty'
-import LikedMessage from '../../components/LikedMessage/LikedMessage'
+import LikedEmpty from '../../components/Liked/LikedEmpty/LikedEmpty'
+import LikedMessage from '../../components/Liked/LikedMessage/LikedMessage'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import {
    fetchLikedMessages,

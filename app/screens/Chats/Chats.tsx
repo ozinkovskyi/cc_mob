@@ -1,5 +1,5 @@
 import React from 'react'
-import ConversationsList from '../../components/ConversationList/ConversationList'
+import ConversationsList from '../../components/Conversation/ConversationList/ConversationList'
 import { ChatsContainer } from './styled'
 
 const Chats = () => {

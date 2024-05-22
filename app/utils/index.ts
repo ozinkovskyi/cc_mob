@@ -4,7 +4,6 @@ export const formattedDate = (date: string) =>
       minute: '2-digit',
    })
 
-
 export const stringAvatar = (name: string): { label: string } => {
    if (!name) {
       return {

@@ -4,29 +4,21 @@ import { ISearchState } from '../../models/storeModels/ISearch'
 import { IGlobalState } from '../../models/storeModels'
 
 const initialState: ISearchState = {
-   conversationSearchText: '',
-   messageSearchText: '',
-   filteredMessageList: [],
+   searchText: '',
    filteredConversationList: [],
-   isSearchBar: false,
-   isMobSearch: false,
+   isSearch: false,
 }
 
 const searchSlice = createSlice({
    name: 'search',
    initialState,
    reducers: {
-      toggleMobSearch: (state, action: PayloadAction<boolean>) => {
-         state.isMobSearch = action.payload
+      toggleSearch: (state, action: PayloadAction<boolean>) => {
+         state.isSearch = action.payload
+         state.searchText = initialState.searchText
       },
-      toggleSearchBar: (state, action: PayloadAction<boolean>) => {
-         state.isSearchBar = action.payload
-      },
-      updateMessageSearchText: (state, action: PayloadAction<string>) => {
-         state.messageSearchText = action.payload
-      },
-      updateConversationSearchText: (state, action: PayloadAction<string>) => {
-         state.conversationSearchText = action.payload
+      updateSearchText: (state, action: PayloadAction<string>) => {
+         state.searchText = action.payload
       },
       setFilteredConversationList: (
          state,
@@ -37,30 +29,17 @@ const searchSlice = createSlice({
    },
 })
 
-export const {
-   toggleMobSearch,
-   toggleSearchBar,
-   updateMessageSearchText,
-   updateConversationSearchText,
-   setFilteredConversationList,
-} = searchSlice.actions
+export const { toggleSearch, updateSearchText, setFilteredConversationList } =
+   searchSlice.actions
 
-export const getIsMobSearch = createSelector(
+export const getIsSearch = createSelector(
    (state: IGlobalState) => state,
-   (state: IGlobalState) => state.search.isMobSearch
-)
-export const getIsSearchBar = createSelector(
-   (state: IGlobalState) => state,
-   (state: IGlobalState) => state.search.isSearchBar
-)
-export const selectSearchText = createSelector(
-   (state: IGlobalState) => state,
-   state => state.search.messageSearchText
+   (state: IGlobalState) => state.search.isSearch
 )
 
-export const getConversationSearchText = createSelector(
+export const getSearchText = createSelector(
    (state: IGlobalState) => state,
-   (state: IGlobalState) => state.search.conversationSearchText
+   (state: IGlobalState) => state.search.searchText
 )
 
 export const getConversationFilteredList = createSelector(

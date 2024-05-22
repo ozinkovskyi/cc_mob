@@ -8,6 +8,9 @@ import {
    MessageContentWrapper,
    MessageText,
 } from './styled'
+import { highlightSearchText } from '../../../../utils/highlightSearchText'
+import { useAppSelector } from '../../../../hooks'
+import { getSearchText } from '../../../../store/slices/searchSlice'
 
 interface IMessageContentProps {
    onLongPress: () => void
@@ -34,7 +37,7 @@ const MessageContent: React.FC<IMessageContentProps> = ({
    isLiked = false,
 }) => {
    const isOpen = isLiked && !isModal
-
+   const searchText = useAppSelector(getSearchText)
    return (
       <MessageContentWrapper onLongPress={onLongPress}>
          <MessageContainer
@@ -43,7 +46,9 @@ const MessageContent: React.FC<IMessageContentProps> = ({
             shiftDate={true}
             elevated={elevated}
          >
-            <MessageText>{text}</MessageText>
+            <MessageText>
+               {searchText ? highlightSearchText(text, searchText) : text}
+            </MessageText>
             <DateText>{formattedDate(date)}</DateText>
             {isOpen && <LikeHeart messageId={messageId} />}
          </MessageContainer>
