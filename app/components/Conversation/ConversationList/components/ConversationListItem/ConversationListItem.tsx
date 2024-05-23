@@ -34,7 +34,7 @@ import {
    MessageTitleText,
    PinWrapper,
 } from './styled'
-import { openModal } from '../../../../../store/slices/modalSlice.ts.tsx'
+import { openModal } from '../../../../../store/slices/modalSlice.ts'
 
 interface Props {
    conversation: IConversation
@@ -84,7 +84,7 @@ const ConversationListItem: React.FC<Props> = memo(
          dispatch(selectInterlocutor({ name, description, id }))
          swipeableRef.current.close()
       }
-      
+
       const handlePin = useCallback(() => {
          dispatch(pinConversation({ id, prevId: pinnedConversation?.id || '' }))
          dispatch(selectPinnedConversation(conversation))

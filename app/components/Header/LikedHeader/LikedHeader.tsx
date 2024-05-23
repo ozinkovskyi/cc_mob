@@ -1,10 +1,8 @@
-import React, { memo, useCallback, useRef, useState } from 'react'
+import React, { memo, useCallback, useRef } from 'react'
 import { Animated } from 'react-native'
 import {
    clearSelectedConversationIds,
    getIsEdit,
-   getSelectedConversationIds,
-   removeConversations,
    toggleIsEdit,
 } from '../../../store/slices/conversationSlice'
 import { useAppDispatch, useAppSelector } from '../../../hooks'
@@ -21,13 +19,18 @@ import {
 } from './styled'
 import { getIsSearch, toggleSearch } from '../../../store/slices/searchSlice'
 import InputSearch from '../Search/Search'
-import { SearchTypes } from '../../../../constants'
+import { ModalTypes, SearchTypes } from '../../../../constants'
+import {
+   clearSelectedLikedMessageIds,
+   getSelectedLikedMessageIds,
+   removeLikedMessages,
+} from '../../../store/slices/likedSlice'
+import { openModal } from '../../../store/slices/modalSlice.ts'
 
 const LikedHeader = memo(() => {
-   const [isOpenModal, setIsOpenModal] = useState(false)
    const isEdit = useAppSelector(getIsEdit)
    const opacityAnim = useRef(new Animated.Value(1)).current
-   const selectedConversationIds = useAppSelector(getSelectedConversationIds)
+   const selectedLikedMessageIds = useAppSelector(getSelectedLikedMessageIds)
    const isSearch = useAppSelector(getIsSearch)
    const dispatch = useAppDispatch()
 
@@ -47,33 +50,34 @@ const LikedHeader = memo(() => {
    const toggleEdit = useCallback(() => {
       animateOpacity(0, () => {
          dispatch(toggleIsEdit(!isEdit))
-         dispatch(clearSelectedConversationIds())
+         dispatch(clearSelectedLikedMessageIds())
          animateOpacity(1, () => {})
       })
    }, [dispatch, isEdit, animateOpacity])
 
-   const handleOpenModal = useCallback(() => {
-      if (selectedConversationIds.length) {
-         setIsOpenModal(true)
-      }
-   }, [selectedConversationIds])
-
-   const handleCloseModal = useCallback(() => {
-      setIsOpenModal(false)
-   }, [])
-
    const handleDelete = useCallback(async () => {
-      if (selectedConversationIds.length) {
-         await dispatch(removeConversations(selectedConversationIds)).unwrap()
-         handleCloseModal()
+      if (selectedLikedMessageIds.length) {
+         await dispatch(removeLikedMessages(selectedLikedMessageIds)).unwrap()
          dispatch(toggleIsEdit(!isEdit))
          dispatch(clearSelectedConversationIds())
       }
-   }, [selectedConversationIds, dispatch, handleCloseModal, isEdit])
+   }, [selectedLikedMessageIds, dispatch, isEdit])
 
    const handleToggle = () => {
       dispatch(toggleSearch(!isSearch))
    }
+
+   const handleOpenModal = useCallback(() => {
+      if (selectedLikedMessageIds.length) {
+         dispatch(
+            openModal({
+               isVisible: true,
+               type: ModalTypes.DELETE_LIKED_MULTIPLE,
+               onPress: handleDelete,
+            })
+         )
+      }
+   }, [dispatch, handleDelete, selectedLikedMessageIds.length])
 
    return (
       <LikedHeaderContainer>
@@ -87,7 +91,7 @@ const LikedHeader = memo(() => {
                   style={{ opacity: opacityAnim }}
                   onPress={isEdit ? handleOpenModal : toggleEdit}
                   isEdit={isEdit}
-                  isDisabled={!selectedConversationIds.length}
+                  isDisabled={!selectedLikedMessageIds.length}
                >
                   {isEdit ? 'Delete' : 'Edit'}
                </AnimatedText>

@@ -1,22 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react'
-import styled from 'styled-components/native'
-import { Dimensions, View } from 'react-native'
+import { Dimensions } from 'react-native'
 import LikedMessageContent from './components/LikedMessageContent/LikedMessageContent'
-import { useAppDispatch } from '../../../hooks'
+import { useAppDispatch, useAppSelector } from '../../../hooks'
 import * as Haptics from 'expo-haptics'
 import LikedMessageContextModal from './components/LikedMessageContextModal/LikedMessageContextModal'
 import { selectLikedMessage } from '../../../store/slices/likedSlice'
-import { ILikedMessage } from '../../../models/storeModels/ILiked'
-
-const LikedMessageWrapper = styled(View)``
-
-interface Props {
-   message: ILikedMessage
-   createScrollRef: any
-}
+import { LikedMessageWrapper } from './styled'
+import { getIsEdit } from '../../../store/slices/conversationSlice'
 
 const LikedMessage = ({ message, createScrollRef }) => {
-   const { interlocutor_name, text, createdAt: date } = message
+   const { interlocutor_name, text, createdAt: date, id } = message
    const [menuVisible, setMenuVisible] = useState<boolean>(false)
    const [modalStyle, setModalStyle] = useState(null)
    const [messageModalStyle, setMessageModalStyle] = useState(null)
@@ -24,9 +17,11 @@ const LikedMessage = ({ message, createScrollRef }) => {
    const windowWidth = Dimensions.get('window').width
    const messageRef = useRef(null)
    const scrollRef = createScrollRef(message.id)
+   const isEdit = useAppSelector(getIsEdit)
    const dispatch = useAppDispatch()
 
    const toggleMenu = () => {
+      if (isEdit) return
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
       dispatch(selectLikedMessage(message))
       setMenuVisible(!menuVisible)
@@ -84,13 +79,14 @@ const LikedMessage = ({ message, createScrollRef }) => {
       date: date,
       messageStyle: messageModalStyle,
       name: interlocutor_name,
+      id,
    }
 
    return (
       <LikedMessageWrapper ref={scrollRef}>
          <LikedMessageContent {...messageProps} />
          <LikedMessageContextModal
-            visible={menuVisible}
+            visible={menuVisible && !isEdit}
             onClose={toggleMenu}
             style={modalStyle}
             messageProps={messageProps}

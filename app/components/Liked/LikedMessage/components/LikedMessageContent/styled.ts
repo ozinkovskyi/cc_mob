@@ -1,9 +1,10 @@
 import styled from 'styled-components/native'
 import { LinearGradient } from 'expo-linear-gradient'
 import theme from '../../../../../../theme'
-import { Text, View } from 'react-native'
+import { Animated, Text, TouchableWithoutFeedback, View } from 'react-native'
 
 export const GradientBorder = styled(View)`
+   flex: 1;
    position: relative;
    padding: 1px;
    border-radius: 20px;
@@ -36,3 +37,8 @@ export const GradientOverlay = styled(LinearGradient)`
    bottom: 0;
    border-radius: 20px;
 `
+
+export const LikedMessageWrapperAnimated = styled(Animated.View)`
+   flex-direction: row;
+`
+export const LikedTouchableWithoutFeedback = styled(TouchableWithoutFeedback)``

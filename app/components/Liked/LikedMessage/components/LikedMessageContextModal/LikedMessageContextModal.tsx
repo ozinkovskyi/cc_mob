@@ -4,7 +4,6 @@ import MessageContextMenuItem from '../../../../Message/components/MessageContex
 import { useAppDispatch, useAppSelector } from '../../../../../hooks'
 import * as Clipboard from 'expo-clipboard'
 import Toast from 'react-native-toast-message'
-import { openModal } from '../../../../../store/slices/modalSlice.ts.tsx'
 import LikedMessageContent from '../LikedMessageContent/LikedMessageContent'
 import {
    CONTEXT_MENU_LABELS,
@@ -23,6 +22,7 @@ import {
    getSelectedLikedMessageId,
    removeLikedMessage,
 } from '../../../../../store/slices/likedSlice'
+import { openModal } from '../../../../../store/slices/modalSlice.ts'
 
 const LikedMessageContextModal = ({
    visible,

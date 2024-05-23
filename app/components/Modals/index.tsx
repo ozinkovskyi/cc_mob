@@ -11,6 +11,9 @@ import { ModalType } from '../../../constants'
 const MODALS = {
    DELETE_MESSAGE: lazy(() => import('./BaseDeleteModal/BaseDeleteModal')),
    DELETE_LIKED: lazy(() => import('./BaseDeleteModal/BaseDeleteModal')),
+   DELETE_LIKED_MULTIPLE: lazy(
+      () => import('./BaseDeleteModal/BaseDeleteModal')
+   ),
    DELETE_LIKED_FROM_MESSAGE: lazy(
       () => import('./DeleteTextModal/DeleteTextModal')
    ),

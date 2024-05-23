@@ -91,6 +91,23 @@ const likedSlice = createSlice({
       selectLikedMessage: (state, action: PayloadAction<ILikedMessage>) => {
          state.selectedLikedMessage = action.payload
       },
+      removeItemFromSelectedLikedMessageIds: (
+         state,
+         action: PayloadAction<string>
+      ) => {
+         state.selectedLikedMessageIds = state.selectedLikedMessageIds.filter(
+            item => item !== action.payload
+         )
+      },
+      addItemToSelectedLikedMessageIds: (
+         state,
+         action: PayloadAction<string>
+      ) => {
+         state.selectedLikedMessageIds.push(action.payload)
+      },
+      clearSelectedLikedMessageIds: state => {
+         state.selectedLikedMessageIds = []
+      },
    },
    extraReducers: builder => {
       builder
@@ -104,7 +121,9 @@ const likedSlice = createSlice({
                state.loading = false
                state.error = null
                state.likedMessages = action.payload
-               state.likedMessageIds = action.payload.map(({ message_id }) => message_id)
+               state.likedMessageIds = action.payload.map(
+                  ({ message_id }) => message_id
+               )
             }
          )
          .addCase(
@@ -177,11 +196,21 @@ const likedSlice = createSlice({
    },
 })
 
-export const { selectLikedMessage } = likedSlice.actions
+export const {
+   selectLikedMessage,
+   removeItemFromSelectedLikedMessageIds,
+   addItemToSelectedLikedMessageIds,
+   clearSelectedLikedMessageIds,
+} = likedSlice.actions
 
 export const getSelectedLikedMessage = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.liked.selectedLikedMessage
+)
+
+export const getSelectedLikedMessageIds = createSelector(
+   (state: IGlobalState) => state,
+   (state: IGlobalState) => state.liked.selectedLikedMessageIds
 )
 
 export const getSelectedLikedMessageId = createSelector(

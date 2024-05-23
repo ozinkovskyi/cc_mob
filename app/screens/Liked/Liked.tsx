@@ -11,11 +11,13 @@ import { useScrollToRef } from '../../utils/hooks/useScrollToRef'
 import SearchBar from '../../components/SearchBar/SearchBar'
 import { getIsSearch } from '../../store/slices/searchSlice'
 import { Platform, ScrollView } from 'react-native'
+import { getIsEdit } from '../../store/slices/conversationSlice'
 
 const Liked = () => {
    const isSearch = useAppSelector(getIsSearch)
    const likedList = useAppSelector(getLikedMessages)
    const scrollViewRef = useRef<ScrollView>(null)
+   const isEdit = useAppSelector(getIsEdit)
    const { createRef, scrollToRef } = useScrollToRef()
    const dispatch = useAppDispatch()
 
@@ -30,7 +32,7 @@ const Liked = () => {
          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
          keyboardVerticalOffset={Platform.OS === 'ios' ? 65 : 0}
       >
-         <LikedContainer ref={scrollViewRef}>
+         <LikedContainer ref={scrollViewRef} isEdit={isEdit}>
             {likedList.map(msg => (
                <LikedMessage
                   key={msg.id}
