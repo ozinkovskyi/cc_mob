@@ -11,6 +11,7 @@ import {
 import { highlightSearchText } from '../../../../utils/highlightSearchText'
 import { useAppSelector } from '../../../../hooks'
 import { getSearchText } from '../../../../store/slices/searchSlice'
+import MessageTail from '../MessageTail/MessageTail'
 
 interface IMessageContentProps {
    onLongPress: () => void
@@ -39,20 +40,23 @@ const MessageContent: React.FC<IMessageContentProps> = ({
    const isOpen = isLiked && !isModal
    const searchText = useAppSelector(getSearchText)
    return (
-      <MessageContentWrapper onLongPress={onLongPress}>
-         <MessageContainer
-            ref={messageRef}
-            role={role}
-            shiftDate={true}
-            elevated={elevated}
-         >
-            <MessageText>
-               {searchText ? highlightSearchText(text, searchText) : text}
-            </MessageText>
-            <DateText>{formattedDate(date)}</DateText>
-            {isOpen && <LikeHeart messageId={messageId} />}
-         </MessageContainer>
-      </MessageContentWrapper>
+      <>
+         <MessageTail role={role}/>
+         <MessageContentWrapper onLongPress={onLongPress}>
+            <MessageContainer
+               ref={messageRef}
+               role={role}
+               shiftDate={true}
+               elevated={elevated}
+            >
+               <MessageText>
+                  {searchText ? highlightSearchText(text, searchText) : text}
+               </MessageText>
+               <DateText>{formattedDate(date)}</DateText>
+               {isOpen && <LikeHeart messageId={messageId} />}
+            </MessageContainer>
+         </MessageContentWrapper>
+      </>
    )
 }
 
