@@ -41,7 +41,7 @@ const MessageContent: React.FC<IMessageContentProps> = ({
    const searchText = useAppSelector(getSearchText)
    return (
       <>
-         <MessageTail role={role}/>
+         <MessageTail role={role} />
          <MessageContentWrapper onLongPress={onLongPress}>
             <MessageContainer
                ref={messageRef}
