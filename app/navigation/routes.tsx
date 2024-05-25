@@ -8,6 +8,7 @@ import { SCREENS_NAME } from '../../constants'
 import Conversation from '../screens/Conversation/Conversation'
 import CreateConversationNavigator from './CreateConversationNavigator/CreateConversationNavigator'
 import ConversationHeader from '../components/Header/ConversationHeader/ConversationHeader'
+import RecoveryPassword from '../screens/RecoveryPassword/RecoveryPassword'
 
 export const routes: IRoute[] = [
    {
@@ -23,6 +24,22 @@ export const routes: IRoute[] = [
             fontWeight: 'bold',
          },
          headerShadowVisible: false,
+      },
+   },
+   {
+      name: SCREENS_NAME.RECOVERY_PASSWORD,
+      component: RecoveryPassword,
+      options: {
+         title: 'Password recovery',
+         headerStyle: {
+            backgroundColor: theme.colors.background,
+         },
+         headerTintColor: theme.colors.text,
+         headerTitleStyle: {
+            fontWeight: 'bold',
+         },
+         headerShadowVisible: false,
+         headerBackTitle: 'Back',
       },
    },
    {

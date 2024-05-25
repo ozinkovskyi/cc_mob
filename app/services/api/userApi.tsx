@@ -75,9 +75,9 @@ export const resetPass = async (token: string, newPassword: string) => {
    }
 }
 
-export const checkMail = async (email: string): Promise<AxiosResponse> => {
+export const checkMail = async (email: string) => {
    try {
-      return await axios.get<AuthResponse>(`${API_URL}/user/recovery`, {
+      return await api.get(`/user/recovery`, {
          params: {
             email,
          },

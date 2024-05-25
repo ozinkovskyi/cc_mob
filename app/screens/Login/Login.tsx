@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { loginUser, selectLoading } from '../../store/slices/userSlice'
 import theme from '../../../theme'
@@ -16,12 +16,15 @@ import {
    LoginContainer,
    LoginFormContainer,
 } from './styled'
+import useKeyboardHeight from '../../utils/hooks/useKeyboardHeight'
+import { useFocusEffect } from '@react-navigation/native'
 
-const Signup = ({ navigation }) => {
+const Login = ({ navigation }) => {
    const [showPassword, setShowPassword] = useState<boolean>(false)
    const focusRef = useRef(null)
    const loading = useAppSelector(selectLoading)
    const dispatch = useAppDispatch()
+   const usableHeight = useKeyboardHeight()
 
    const validationSchema = Yup.object().shape({
       email: Yup.string()
@@ -36,6 +39,7 @@ const Signup = ({ navigation }) => {
       control,
       handleSubmit,
       formState: { errors },
+      reset,
    } = useForm({
       resolver: yupResolver(validationSchema),
       mode: 'onSubmit',
@@ -51,6 +55,21 @@ const Signup = ({ navigation }) => {
       }
    }
 
+   useFocusEffect(
+      useCallback(() => {
+         if (focusRef.current) {
+            focusRef.current.focus()
+         }
+
+         return () => {
+            reset({
+               email: '',
+               password: '',
+            })
+         }
+      }, [reset])
+   )
+
    useEffect(() => {
       if (focusRef.current) {
          focusRef.current.focus()
@@ -58,7 +77,7 @@ const Signup = ({ navigation }) => {
    }, [])
 
    return (
-      <LoginContainer>
+      <LoginContainer usableHeight={usableHeight}>
          <LoginFormContainer>
             <Controller
                name="email"
@@ -100,6 +119,7 @@ const Signup = ({ navigation }) => {
                      error={!!errors.password}
                      activeOutlineColor={theme.colors.accent}
                      outlineColor={'transparent'}
+                     //TODO:: replace FormInput.Icon
                      right={
                         <FormInput.Icon
                            icon={showPassword ? 'eye-off' : 'eye'}
@@ -112,7 +132,13 @@ const Signup = ({ navigation }) => {
             {errors.password && (
                <ErrorFormText>{errors.password.message}</ErrorFormText>
             )}
-            <ForgotPassContainer>Forgot your password?</ForgotPassContainer>
+            <ForgotPassContainer
+               onPress={() =>
+                  navigation.navigate(SCREENS_NAME.RECOVERY_PASSWORD)
+               }
+            >
+               Forgot your password?
+            </ForgotPassContainer>
             <Link>
                How to Be {'>'} Closer?{'  '}
                <LinkText
@@ -127,10 +153,11 @@ const Signup = ({ navigation }) => {
                onPress={handleSubmit(onSubmit)}
                title={'Continue'}
                loading={loading}
+               borderRadius={'14'}
             />
          </BtnWrapper>
       </LoginContainer>
    )
 }
 
-export default Signup
+export default Login

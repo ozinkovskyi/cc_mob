@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { registerUser, selectLoading } from '../../store/slices/userSlice'
 import theme from '../../../theme'
@@ -17,6 +17,7 @@ import {
    SignupContainer,
    SignupFormContainer,
 } from './styled'
+import { useFocusEffect } from '@react-navigation/native'
 
 const Signup = ({ navigation }) => {
    const dispatch = useAppDispatch()
@@ -37,6 +38,7 @@ const Signup = ({ navigation }) => {
       control,
       handleSubmit,
       formState: { errors },
+      reset,
    } = useForm({
       resolver: yupResolver(validationSchema),
       mode: 'onSubmit',
@@ -50,6 +52,20 @@ const Signup = ({ navigation }) => {
          console.error('Failed to login:', error)
       }
    }
+
+   useFocusEffect(
+      useCallback(() => {
+         if (focusRef.current) {
+            focusRef.current.focus()
+         }
+         return () => {
+            reset({
+               email: '',
+               password: '',
+            })
+         }
+      }, [reset])
+   )
 
    useEffect(() => {
       if (focusRef.current) {
@@ -99,6 +115,7 @@ const Signup = ({ navigation }) => {
                      outlineColor={'transparent'}
                      secureTextEntry={!showPassword}
                      multiline={false}
+                     //TODO:: replace FormInput.Icon
                      right={
                         <FormInput.Icon
                            icon={showPassword ? 'eye-off' : 'eye'}
@@ -129,6 +146,7 @@ const Signup = ({ navigation }) => {
                onPress={handleSubmit(onSubmit)}
                title={'Continue'}
                loading={loading}
+               borderRadius={'14'}
             />
          </BtnWrapper>
       </SignupContainer>

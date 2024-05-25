@@ -16,11 +16,11 @@ export const SignupFormContainer = styled(View)`
 export const HintContainer = styled(Text)`
    margin: 6px 0 6px 16px;
    ${theme.typography.body2};
-   ${theme.fonts.bold};
+   ${theme.fonts.regular};
    color: ${theme.colors.textSecondary};
 `
 
 export const BtnWrapper = styled(View)`
    width: 100%;
-   margin: 32px 0 0 0;
+   margin: 12px 0 0 0;
 `
