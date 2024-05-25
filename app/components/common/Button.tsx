@@ -26,9 +26,11 @@ const Btn = styled(View)`
    align-items: center;
 `
 
-export const SignButtonText = styled(Text)`
+export const SignButtonText = styled(Text)<{ isDelete: boolean }>`
    ${theme.typography.body1};
    ${theme.fonts.bold};
+   color: ${({ isDelete }) =>
+      isDelete ? theme.colors.error : theme.colors.text};
 `
 
 const Button = ({
@@ -38,6 +40,7 @@ const Button = ({
    loading = false,
    style = {},
    borderRadius = '24',
+   isDelete = false,
 }) => {
    const iconComponent = icon
       ? () => (
@@ -61,7 +64,7 @@ const Button = ({
       >
          <BlurWrapper intensity={20}>
             <Btn icon={iconComponent} loading={loading} title={title}>
-               <SignButtonText>{title}</SignButtonText>
+               <SignButtonText isDelete={isDelete}>{title}</SignButtonText>
             </Btn>
          </BlurWrapper>
       </BtnWrapper>

@@ -55,6 +55,7 @@ const tabScreens: ITab[] = [
          headerTitleStyle: {
             fontWeight: 'bold',
          },
+         headerShadowVisible: false,
       },
    },
 ]

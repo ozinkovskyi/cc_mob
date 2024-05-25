@@ -14,6 +14,11 @@ export interface ITab {
 }
 
 export type RootStackParamList = {
+   REPORT_BUG: undefined
+   LANGUAGE: undefined
+   PRIVACY_AND_SECURITY: undefined
+   PROFILE: undefined
+   RECOVERY_PASSWORD: undefined
    HOME: undefined
    MAIN: undefined
    LOGIN: undefined

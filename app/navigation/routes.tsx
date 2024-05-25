@@ -9,6 +9,10 @@ import Conversation from '../screens/Conversation/Conversation'
 import CreateConversationNavigator from './CreateConversationNavigator/CreateConversationNavigator'
 import ConversationHeader from '../components/Header/ConversationHeader/ConversationHeader'
 import RecoveryPassword from '../screens/RecoveryPassword/RecoveryPassword'
+import Profile from '../screens/Profile/Profile'
+import PrivacyAndSecurity from '../screens/PrivacyAndSecurity/PrivacyAndSecurity'
+import Language from '../screens/Language/Language'
+import ReportBug from '../screens/ReportBug/ReportBug'
 
 export const routes: IRoute[] = [
    {
@@ -55,6 +59,70 @@ export const routes: IRoute[] = [
             fontWeight: 'bold',
          },
          headerShadowVisible: false,
+      },
+   },
+   {
+      name: SCREENS_NAME.PROFILE,
+      component: Profile,
+      options: {
+         title: 'Profile',
+         headerStyle: {
+            backgroundColor: theme.colors.background,
+         },
+         headerTintColor: theme.colors.text,
+         headerTitleStyle: {
+            fontWeight: 'bold',
+         },
+         headerShadowVisible: false,
+         headerBackTitle: 'Back',
+      },
+   },
+   {
+      name: SCREENS_NAME.PRIVACY_AND_SECURITY,
+      component: PrivacyAndSecurity,
+      options: {
+         title: 'Privacy and Security',
+         headerStyle: {
+            backgroundColor: theme.colors.background,
+         },
+         headerTintColor: theme.colors.text,
+         headerTitleStyle: {
+            fontWeight: 'bold',
+         },
+         headerShadowVisible: false,
+         headerBackTitle: 'Back',
+      },
+   },
+   {
+      name: SCREENS_NAME.LANGUAGE,
+      component: Language,
+      options: {
+         title: 'Language',
+         headerStyle: {
+            backgroundColor: theme.colors.background,
+         },
+         headerTintColor: theme.colors.text,
+         headerTitleStyle: {
+            fontWeight: 'bold',
+         },
+         headerShadowVisible: false,
+         headerBackTitle: 'Back',
+      },
+   },
+   {
+      name: SCREENS_NAME.REPORT_BUG,
+      component: ReportBug,
+      options: {
+         title: 'Report Bug',
+         headerStyle: {
+            backgroundColor: theme.colors.background,
+         },
+         headerTintColor: theme.colors.text,
+         headerTitleStyle: {
+            fontWeight: 'bold',
+         },
+         headerShadowVisible: false,
+         headerBackTitle: 'Back',
       },
    },
    {

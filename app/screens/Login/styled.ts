@@ -21,4 +21,5 @@ export const ForgotPassContainer = styled(Text)`
 
 export const BtnWrapper = styled(View)`
    width: 100%;
+   padding: 0 0 32px 0;
 `

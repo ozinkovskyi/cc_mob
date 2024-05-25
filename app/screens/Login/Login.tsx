@@ -77,7 +77,7 @@ const Login = ({ navigation }) => {
    }, [])
 
    return (
-      <LoginContainer usableHeight={usableHeight}>
+      <LoginContainer>
          <LoginFormContainer>
             <Controller
                name="email"
@@ -111,7 +111,7 @@ const Login = ({ navigation }) => {
                   <FormInput
                      mode={'outlined'}
                      label="Password"
-                     accessibilityLabel={'Email'}
+                     accessibilityLabel={'Password'}
                      value={value}
                      onBlur={onBlur}
                      onChangeText={onChange}

@@ -21,6 +21,7 @@ const MODALS = {
    DELETE_CONVERSATION_MULTIPLE: lazy(
       () => import('./BaseDeleteModal/BaseDeleteModal')
    ),
+   DELETE_PROFILE: lazy(() => import('./DeleteTextModal/DeleteTextModal')),
 }
 
 const GlobalModal: FC = () => {
