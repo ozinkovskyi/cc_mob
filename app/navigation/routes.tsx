@@ -14,6 +14,7 @@ import PrivacyAndSecurity from '../screens/PrivacyAndSecurity/PrivacyAndSecurity
 import Language from '../screens/Language/Language'
 import ReportBug from '../screens/ReportBug/ReportBug'
 import ProfileHeader from '../components/Header/ProfileHeader/ProfileHeader'
+import ReportBugHeader from '../components/Header/ReportBugHeader/ReportBugHeader'
 
 export const routes: IRoute[] = [
    {
@@ -111,16 +112,13 @@ export const routes: IRoute[] = [
       name: SCREENS_NAME.REPORT_BUG,
       component: ReportBug,
       options: {
+         header: () => <ReportBugHeader />,
          title: 'Report Bug',
          headerStyle: {
-            backgroundColor: theme.colors.background,
+            backgroundColor: theme.colors.surface,
          },
          headerTintColor: theme.colors.text,
-         headerTitleStyle: {
-            fontWeight: 'bold',
-         },
-         headerShadowVisible: false,
-         headerBackTitle: 'Back',
+         headerBackVisible: false,
       },
    },
    {

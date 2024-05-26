@@ -1,5 +1,10 @@
 import React, { memo } from 'react'
-import { AnimatedText, ProfileHeaderContainer, ProfileTitle } from './styled'
+import {
+   AnimatedText,
+   ProfileHeaderContainer,
+   ProfileHeaderLine,
+   ProfileTitle,
+} from './styled'
 import BackButton from '../BackButton/BackButton'
 import {
    selectProfile,
@@ -26,13 +31,16 @@ const ProfileHeader = memo(() => {
       }
    }
    return (
-      <ProfileHeaderContainer>
-         <BackButton label="Cancel" />
-         <ProfileTitle>Profile</ProfileTitle>
-         <AnimatedText onPress={handleDonePress} isDisabled={isDisabled}>
-            Done
-         </AnimatedText>
-      </ProfileHeaderContainer>
+      <>
+         <ProfileHeaderContainer>
+            <BackButton label="Cancel" />
+            <ProfileTitle>Profile</ProfileTitle>
+            <AnimatedText onPress={handleDonePress} isDisabled={isDisabled}>
+               Done
+            </AnimatedText>
+         </ProfileHeaderContainer>
+         <ProfileHeaderLine />
+      </>
    )
 })
 

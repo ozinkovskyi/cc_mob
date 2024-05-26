@@ -9,6 +9,7 @@ import messageSlice from './slices/messageSlice'
 import conversationSlice from './slices/conversationSlice'
 import modalSlice from './slices/modalSlice.ts'
 import likedSlice from './slices/likedSlice'
+import reportSlice from './slices/reportSlice'
 
 const reducers = combineReducers({
    user: userSlice,
@@ -20,6 +21,7 @@ const reducers = combineReducers({
    search: searchSlice,
    settings: settingsSlice,
    modal: modalSlice,
+   report: reportSlice,
 })
 
 const rootReducer = (
@@ -40,9 +42,17 @@ const store = configureStore({
       getDefaultMiddleware({
          serializableCheck: {
             // Ignore actions with these action types
-            ignoredActions: ['modal/openModal', 'profile/setOnSubmitCallback'],
+            ignoredActions: [
+               'modal/openModal',
+               'profile/setOnSubmitCallback',
+               'report/setOnSubmitCallback',
+            ],
             // Ignore these paths in the state
-            ignoredPaths: ['modal.onPress', 'profile.callback'],
+            ignoredPaths: [
+               'modal.onPress',
+               'profile.callback',
+               'report.callback',
+            ],
          },
       }),
 })
