@@ -9,7 +9,7 @@ import { useAppDispatch, useAppSelector } from '../../../hooks'
 import SearchBtn from '../ConversationHeader/components/SearchBtn/SearchBtn'
 import {
    AnimatedText,
-   CreateBtnWrapper,
+   BtnWrapper,
    DoneText,
    DoneWrapper,
    LikedHeaderContainer,
@@ -22,6 +22,7 @@ import InputSearch from '../Search/Search'
 import { ModalTypes, SearchTypes } from '../../../../constants'
 import {
    clearSelectedLikedMessageIds,
+   getLikedMessages,
    getSelectedLikedMessageIds,
    removeLikedMessages,
 } from '../../../store/slices/likedSlice'
@@ -33,6 +34,7 @@ const LikedHeader = memo(() => {
    const selectedLikedMessageIds = useAppSelector(getSelectedLikedMessageIds)
    const isSearch = useAppSelector(getIsSearch)
    const dispatch = useAppDispatch()
+   const likedList = useAppSelector(getLikedMessages)
 
    const animateOpacity = useCallback(
       (toValue, onComplete) => {
@@ -106,9 +108,9 @@ const LikedHeader = memo(() => {
                      </DoneText>
                   </DoneWrapper>
                ) : (
-                  <CreateBtnWrapper>
+                  <BtnWrapper>
                      <SearchBtn onPress={handleToggle} />
-                  </CreateBtnWrapper>
+                  </BtnWrapper>
                )}
             </Row>
          )}

@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, Text, View } from 'react-native'
 import theme from '../../../theme'
 
 export const ProfileContainer = styled(KeyboardAvoidingView)`
-   padding: 0 20px 20px 20px;
+   padding: 0 16px 20px 16px;
    flex: 1;
    background-color: ${theme.colors.background};
    align-items: center;

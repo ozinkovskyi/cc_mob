@@ -13,6 +13,7 @@ import Profile from '../screens/Profile/Profile'
 import PrivacyAndSecurity from '../screens/PrivacyAndSecurity/PrivacyAndSecurity'
 import Language from '../screens/Language/Language'
 import ReportBug from '../screens/ReportBug/ReportBug'
+import ProfileHeader from '../components/Header/ProfileHeader/ProfileHeader'
 
 export const routes: IRoute[] = [
    {
@@ -65,16 +66,13 @@ export const routes: IRoute[] = [
       name: SCREENS_NAME.PROFILE,
       component: Profile,
       options: {
+         header: () => <ProfileHeader />,
          title: 'Profile',
          headerStyle: {
-            backgroundColor: theme.colors.background,
+            backgroundColor: theme.colors.surface,
          },
          headerTintColor: theme.colors.text,
-         headerTitleStyle: {
-            fontWeight: 'bold',
-         },
-         headerShadowVisible: false,
-         headerBackTitle: 'Back',
+         headerBackVisible: false,
       },
    },
    {

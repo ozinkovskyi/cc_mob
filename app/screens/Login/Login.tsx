@@ -16,7 +16,6 @@ import {
    LoginContainer,
    LoginFormContainer,
 } from './styled'
-import useKeyboardHeight from '../../utils/hooks/useKeyboardHeight'
 import { useFocusEffect } from '@react-navigation/native'
 
 const Login = ({ navigation }) => {
@@ -24,7 +23,6 @@ const Login = ({ navigation }) => {
    const focusRef = useRef(null)
    const loading = useAppSelector(selectLoading)
    const dispatch = useAppDispatch()
-   const usableHeight = useKeyboardHeight()
 
    const validationSchema = Yup.object().shape({
       email: Yup.string()

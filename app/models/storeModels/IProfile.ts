@@ -10,4 +10,6 @@ export interface IProfileState {
    bio: string | null
    loading: boolean
    error: string | null
+   isDisabled: boolean
+   callback?: () => void | null
 }

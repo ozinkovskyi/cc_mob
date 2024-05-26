@@ -2,7 +2,12 @@ import {
    getProfile,
    updateProfile as update,
 } from '../../services/api/profileApi'
-import { createAsyncThunk, createSelector, createSlice } from '@reduxjs/toolkit'
+import {
+   createAsyncThunk,
+   createSelector,
+   createSlice,
+   PayloadAction,
+} from '@reduxjs/toolkit'
 import { IProfileState, ProfileData } from '../../models/storeModels/IProfile'
 import { IGlobalState } from '../../models/storeModels'
 
@@ -12,6 +17,8 @@ const initialState: IProfileState = {
    bio: '',
    loading: false,
    error: null,
+   isDisabled: true,
+   callback: null,
 }
 
 export const fetchProfile = createAsyncThunk(
@@ -37,7 +44,14 @@ export const updateProfile = createAsyncThunk<
 const profileSlice = createSlice({
    name: 'profile',
    initialState,
-   reducers: {},
+   reducers: {
+      setOnSubmitCallback: (state, action: PayloadAction<any>) => {
+         state.callback = action.payload
+      },
+      setIsDisabled: (state, action: PayloadAction<boolean>) => {
+         state.isDisabled = action.payload
+      },
+   },
    extraReducers: builder => {
       builder
          .addCase(fetchProfile.pending, state => {
@@ -70,6 +84,8 @@ const profileSlice = createSlice({
          })
    },
 })
+
+export const { setOnSubmitCallback, setIsDisabled } = profileSlice.actions
 
 export const selectProfile = createSelector(
    (state: IGlobalState) => state,

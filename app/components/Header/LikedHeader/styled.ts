@@ -25,7 +25,7 @@ export const LikedHeaderText = styled(Text)`
    ${theme.fonts.bold};
 `
 
-export const CreateBtnWrapper = styled(View)`
+export const BtnWrapper = styled(View)`
    margin-right: -16px;
 `
 

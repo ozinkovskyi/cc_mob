@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import {
    BtnWrapper,
    ProfileContainer,
@@ -6,10 +6,15 @@ import {
    ProfileInputText,
 } from './styled'
 import { useAppDispatch, useAppSelector } from '../../hooks'
-import { deleteAccount, selectLoading } from '../../store/slices/userSlice'
+import { deleteAccount } from '../../store/slices/userSlice'
 import * as Yup from 'yup'
 import { shallowEqual } from 'react-redux'
-import { selectProfile, updateProfile } from '../../store/slices/profileSlice'
+import {
+   selectProfile,
+   setIsDisabled,
+   setOnSubmitCallback,
+   updateProfile,
+} from '../../store/slices/profileSlice'
 import { Controller, useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { FormInput } from '../../components/common/Form/FormInput'
@@ -30,7 +35,6 @@ interface FormFields {
 
 const Profile = () => {
    const focusRef = useRef(null)
-   const loading = useAppSelector(selectLoading)
    const dispatch = useAppDispatch()
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
    const { username, bio } = useAppSelector(selectProfile, shallowEqual)
@@ -46,6 +50,7 @@ const Profile = () => {
       formState: { errors, isValid, isDirty, isLoading },
       setError,
       setValue,
+      watch,
    } = useForm({
       resolver: yupResolver(validationSchema),
       mode: 'onChange',
@@ -60,12 +65,16 @@ const Profile = () => {
       setValue('bio', bio || '')
    }, [username, bio, setValue])
 
-   const disabled = !isValid || !isDirty || isLoading
+   useEffect(() => {
+      const disabled = !isValid || !isDirty || isLoading
+      dispatch(setIsDisabled(disabled))
+   }, [watch, isValid, isDirty, dispatch, isLoading])
 
-   const onSubmit = useCallback(
-      async (formData: FormFields) => {
+   useEffect(() => {
+      const onSubmit = async (formData: FormFields) => {
          try {
             await dispatch(updateProfile(formData))
+            navigation.navigate(SCREENS_NAME.SETTINGS)
          } catch (e) {
             setError('username', {
                type: 'manual',
@@ -77,9 +86,10 @@ const Profile = () => {
             })
             console.error(e)
          }
-      },
-      [dispatch, setError]
-   )
+      }
+
+      dispatch(setOnSubmitCallback(handleSubmit(onSubmit)))
+   }, [dispatch, handleSubmit, navigation, setError])
 
    const handleDelete = async () => {
       try {
@@ -164,7 +174,6 @@ const Profile = () => {
             </ProfileFormContainer>
             <BtnWrapper>
                <Button
-                  // onPress={handleSubmit(onSubmit)
                   onPress={handleOpenModal}
                   title={'Delete'}
                   borderRadius={'14'}

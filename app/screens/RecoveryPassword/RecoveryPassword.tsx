@@ -16,6 +16,7 @@ import {
 } from './styled'
 import { checkMail } from '../../services/api/userApi'
 import { SCREENS_NAME } from '../../../constants'
+import Toast from 'react-native-toast-message'
 
 const RecoveryPassword = ({ navigation }) => {
    const focusRef = useRef(null)
@@ -45,6 +46,14 @@ const RecoveryPassword = ({ navigation }) => {
                .then(res => {
                   if (res.data?.isExist) {
                      navigation.navigate(SCREENS_NAME.LOGIN)
+                     setTimeout(() => {
+                        Toast.show({
+                           type: 'success',
+                           text1: 'The reset link sent to your email',
+                           position: 'bottom',
+                           visibilityTime: 1000,
+                        })
+                     }, 900)
                   }
                })
                .catch(e => {

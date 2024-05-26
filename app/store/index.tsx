@@ -40,9 +40,9 @@ const store = configureStore({
       getDefaultMiddleware({
          serializableCheck: {
             // Ignore actions with these action types
-            ignoredActions: ['modal/openModal'],
+            ignoredActions: ['modal/openModal', 'profile/setOnSubmitCallback'],
             // Ignore these paths in the state
-            ignoredPaths: ['modal.onPress'],
+            ignoredPaths: ['modal.onPress', 'profile.callback'],
          },
       }),
 })
