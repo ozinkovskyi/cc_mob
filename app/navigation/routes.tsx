@@ -22,12 +22,15 @@ import Step3 from '../screens/ChangePassword/Step3/Step3'
 import Step4 from '../screens/ChangePassword/Step4/Step4'
 import ChangePasswordHeader from '../components/Header/ChangePasswordHeader/ChangePasswordHeader'
 import LanguageHeader from '../components/Header/LanguageHeader/LanguageHeader'
+import SignUpHeader from '../components/Header/SignUpHeader/SignUpHeader'
+import LoginHeader from '../components/Header/LoginHeader/LoginHeader'
 
 export const routes: IRoute[] = [
    {
       name: SCREENS_NAME.LOGIN,
       component: Login,
       options: {
+         header: () => <LoginHeader />,
          title: 'Log in',
          headerStyle: {
             backgroundColor: theme.colors.background,
@@ -59,6 +62,7 @@ export const routes: IRoute[] = [
       name: SCREENS_NAME.SIGNUP,
       component: Signup,
       options: {
+         header: () => <SignUpHeader />,
          title: 'Sign up',
          headerStyle: {
             backgroundColor: theme.colors.background,

@@ -4,7 +4,7 @@ import { BlurView } from 'expo-blur'
 import { Text, TouchableOpacity, View } from 'react-native'
 import theme from '../../../theme'
 import * as Haptics from 'expo-haptics'
-import { MaterialCommunityIcons } from '@expo/vector-icons'
+import { SvgXml } from 'react-native-svg'
 
 const BtnWrapper = styled(TouchableOpacity)<{ borderRadius: string }>`
    width: 100%;
@@ -24,6 +24,8 @@ const Btn = styled(View)`
    height: 48px;
    justify-content: center;
    align-items: center;
+    flex-direction: row;
+    gap: 16px;
 `
 
 export const SignButtonText = styled(Text)<{ isDelete: boolean }>`
@@ -42,16 +44,6 @@ const Button = ({
    borderRadius = '24',
    isDelete = false,
 }) => {
-   const iconComponent = icon
-      ? () => (
-           <MaterialCommunityIcons
-              name={icon}
-              size={24}
-              color={theme.colors.text}
-              style={{ marginBottom: 5, marginRight: 4 }}
-           />
-        )
-      : null
 
    return (
       <BtnWrapper
@@ -63,8 +55,11 @@ const Button = ({
          }}
       >
          <BlurWrapper intensity={20}>
-            <Btn icon={iconComponent} loading={loading} title={title}>
-               <SignButtonText isDelete={isDelete}>{title}</SignButtonText>
+            <Btn loading={loading} title={title}>
+               {icon ? <SvgXml xml={icon} /> : null}
+               <SignButtonText isDelete={isDelete}>
+                  {title}
+               </SignButtonText>
             </Btn>
          </BlurWrapper>
       </BtnWrapper>

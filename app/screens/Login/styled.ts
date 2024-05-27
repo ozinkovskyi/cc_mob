@@ -14,7 +14,7 @@ export const LoginFormContainer = styled(View)`
 `
 
 export const ForgotPassContainer = styled(Text)`
-   margin: 6px 0 6px 16px;
+   margin: 6px 0;
    ${theme.typography.body3};
    ${theme.fonts.semiBold};
 `

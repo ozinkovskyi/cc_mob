@@ -4,6 +4,11 @@ import { SCREENS_NAME } from '../../../../../constants'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../../../models/navigation'
 import theme from '../../../../../theme'
+import {
+   appleIco,
+   emailIco,
+   googleIco,
+} from '../../../../components/Svg/SvgIcons'
 
 const HomeButtons = () => {
    const [isOpen, setIsOpen] = useState(false)
@@ -11,18 +16,18 @@ const HomeButtons = () => {
    const btnData = [
       {
          title: 'Continue with Apple',
-         icon: 'apple',
+         icon: appleIco,
          onPress: () => {},
       },
       { title: 'Other options', icon: '', onPress: () => setIsOpen(true) },
       {
          title: 'Continue with Google',
-         icon: 'google',
+         icon: googleIco,
          onPress: () => {},
       },
       {
          title: 'Continue with Email',
-         icon: 'email',
+         icon: emailIco,
          onPress: () => navigation.navigate(SCREENS_NAME.SIGNUP),
       },
    ]

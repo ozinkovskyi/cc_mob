@@ -138,7 +138,7 @@ const Login = ({ navigation }) => {
                Forgot your password?
             </ForgotPassContainer>
             <Link>
-               How to Be {'>'} Closer?{'  '}
+               How to Be Closer?{'  '}
                <LinkText
                   onPress={() => navigation.navigate(SCREENS_NAME.SIGNUP)}
                >
