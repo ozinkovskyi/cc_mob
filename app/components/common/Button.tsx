@@ -24,8 +24,8 @@ const Btn = styled(View)`
    height: 48px;
    justify-content: center;
    align-items: center;
-    flex-direction: row;
-    gap: 16px;
+   flex-direction: row;
+   gap: 16px;
 `
 
 export const SignButtonText = styled(Text)<{ isDelete: boolean }>`
@@ -44,7 +44,6 @@ const Button = ({
    borderRadius = '24',
    isDelete = false,
 }) => {
-
    return (
       <BtnWrapper
          style={style}
@@ -57,9 +56,7 @@ const Button = ({
          <BlurWrapper intensity={20}>
             <Btn loading={loading} title={title}>
                {icon ? <SvgXml xml={icon} /> : null}
-               <SignButtonText isDelete={isDelete}>
-                  {title}
-               </SignButtonText>
+               <SignButtonText isDelete={isDelete}>{title}</SignButtonText>
             </Btn>
          </BlurWrapper>
       </BtnWrapper>
