@@ -46,12 +46,14 @@ const store = configureStore({
                'modal/openModal',
                'profile/setOnSubmitCallback',
                'report/setOnSubmitCallback',
+               'password/setOnSubmitCallback',
             ],
             // Ignore these paths in the state
             ignoredPaths: [
                'modal.onPress',
                'profile.callback',
                'report.callback',
+               'password.callback',
             ],
          },
       }),

@@ -15,6 +15,13 @@ import Language from '../screens/Language/Language'
 import ReportBug from '../screens/ReportBug/ReportBug'
 import ProfileHeader from '../components/Header/ProfileHeader/ProfileHeader'
 import ReportBugHeader from '../components/Header/ReportBugHeader/ReportBugHeader'
+import PrivacyAndSecurityHeader from '../components/Header/PrivacyAndSecurityHeader/PrivacyAndSecurityHeader'
+import Step1 from '../screens/ChangePassword/Step1/Step1'
+import Step2 from '../screens/ChangePassword/Step2/Step2'
+import Step3 from '../screens/ChangePassword/Step3/Step3'
+import Step4 from '../screens/ChangePassword/Step4/Step4'
+import ChangePasswordHeader from '../components/Header/ChangePasswordHeader/ChangePasswordHeader'
+import LanguageHeader from '../components/Header/LanguageHeader/LanguageHeader'
 
 export const routes: IRoute[] = [
    {
@@ -80,7 +87,81 @@ export const routes: IRoute[] = [
       name: SCREENS_NAME.PRIVACY_AND_SECURITY,
       component: PrivacyAndSecurity,
       options: {
+         header: () => <PrivacyAndSecurityHeader />,
+
          title: 'Privacy and Security',
+         headerStyle: {
+            backgroundColor: theme.colors.background,
+         },
+         headerTintColor: theme.colors.text,
+         headerTitleStyle: {
+            fontWeight: 'bold',
+         },
+         headerShadowVisible: false,
+         headerBackTitle: 'Back',
+      },
+   },
+   {
+      name: SCREENS_NAME.CHANGE_PASSWORD_STEP_1,
+      component: Step1,
+      options: {
+         header: () => <ChangePasswordHeader />,
+
+         title: 'Change Password',
+         headerStyle: {
+            backgroundColor: theme.colors.background,
+         },
+         headerTintColor: theme.colors.text,
+         headerTitleStyle: {
+            fontWeight: 'bold',
+         },
+         headerShadowVisible: false,
+         headerBackTitle: 'Back',
+      },
+   },
+   {
+      component: Step2,
+      name: SCREENS_NAME.CHANGE_PASSWORD_STEP_2,
+      options: {
+         header: () => <ChangePasswordHeader />,
+
+         title: 'Change Password',
+         headerStyle: {
+            backgroundColor: theme.colors.background,
+         },
+         headerTintColor: theme.colors.text,
+         headerTitleStyle: {
+            fontWeight: 'bold',
+         },
+         headerShadowVisible: false,
+         headerBackTitle: 'Back',
+      },
+   },
+   {
+      name: SCREENS_NAME.CHANGE_PASSWORD_STEP_3,
+      component: Step3,
+      options: {
+         header: () => <ChangePasswordHeader />,
+
+         title: 'Change Password',
+         headerStyle: {
+            backgroundColor: theme.colors.background,
+         },
+         headerTintColor: theme.colors.text,
+         headerTitleStyle: {
+            fontWeight: 'bold',
+         },
+         headerShadowVisible: false,
+         headerBackTitle: 'Back',
+      },
+   },
+   {
+      name: SCREENS_NAME.CHANGE_PASSWORD_STEP_4,
+      component: Step4,
+      options: {
+         header: () => <ChangePasswordHeader />,
+
+         title: 'Change Password',
          headerStyle: {
             backgroundColor: theme.colors.background,
          },
@@ -96,6 +177,8 @@ export const routes: IRoute[] = [
       name: SCREENS_NAME.LANGUAGE,
       component: Language,
       options: {
+         header: () => <LanguageHeader />,
+
          title: 'Language',
          headerStyle: {
             backgroundColor: theme.colors.background,

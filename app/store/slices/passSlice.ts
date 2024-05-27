@@ -1,6 +1,6 @@
 import { checkOldPass, updatePass } from '../../services/api/passApi'
 import { AuthResponse } from '../../models/response/authResponse'
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { IPassState } from '../../models/storeModels/IPass'
 import { IGlobalState } from '../../models/storeModels'
 
@@ -8,10 +8,14 @@ const initialState: IPassState = {
    isMatched: false,
    loading: false,
    error: null,
+   isDisabled: true,
+   callback: null,
+   newPassword: null,
+   confirmNewPassword: null,
 }
 
 export const checkPassword = createAsyncThunk<
-   AuthResponse,
+   any,
    { password: string },
    { rejectValue: string }
 >('password/check', async (payload, { rejectWithValue }) => {
@@ -39,7 +43,32 @@ export const changePassword = createAsyncThunk<
 const passSlice = createSlice({
    name: 'password',
    initialState,
-   reducers: {},
+   reducers: {
+      setOnSubmitCallback: (state, action: PayloadAction<any>) => {
+         state.callback = action.payload
+      },
+      setIsDisabled: (state, action: PayloadAction<boolean>) => {
+         state.isDisabled = action.payload
+      },
+      setNewPassword: (state, action: PayloadAction<string>) => {
+         state.newPassword = action.payload
+      },
+      setConfirmNewPassword: (state, action: PayloadAction<string>) => {
+         state.confirmNewPassword = action.payload
+         state.isMatched = state.newPassword === action.payload
+      },
+      resetFormState: state => {
+         state.isDisabled = initialState.isDisabled
+         state.callback = initialState.callback
+      },
+      resetAllStates: state => {
+         state.callback = initialState.callback
+         state.isDisabled = initialState.isDisabled
+         state.newPassword = initialState.newPassword
+         state.confirmNewPassword = initialState.confirmNewPassword
+         state.isMatched = initialState.isMatched
+      },
+   },
    extraReducers: builder => {
       builder
          .addCase(checkPassword.pending, state => {
@@ -72,8 +101,15 @@ const passSlice = createSlice({
    },
 })
 
-export const selectIsMatched = (state: IGlobalState) => state.password.isMatched
-export const selectLoading = (state: IGlobalState) => state.password.loading
-export const selectError = (state: IGlobalState) => state.password.error
+export const {
+   setOnSubmitCallback,
+   setIsDisabled,
+   setNewPassword,
+   setConfirmNewPassword,
+   resetFormState,
+   resetAllStates,
+} = passSlice.actions
+
+export const selectPasswordStates = (state: IGlobalState) => state.password
 
 export default passSlice.reducer

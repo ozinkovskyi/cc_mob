@@ -2,9 +2,7 @@ import { AuthResponse } from '../../models/response/authResponse'
 import { AxiosResponse } from 'axios'
 import api from '../apiService'
 
-export const checkOldPass = async (
-   password: string
-): Promise<AxiosResponse<AuthResponse>> => {
+export const checkOldPass = async (password: string) => {
    try {
       return await api.post<AuthResponse>('/password/check', {
          password,

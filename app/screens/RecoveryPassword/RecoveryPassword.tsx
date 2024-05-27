@@ -57,7 +57,6 @@ const RecoveryPassword = ({ navigation }) => {
                   }
                })
                .catch(e => {
-                  console.log(e.response)
                   setError('email', {
                      type: 'manual',
                      message: e.response?.data?.message || e?.data?.message,
