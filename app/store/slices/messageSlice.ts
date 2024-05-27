@@ -91,6 +91,9 @@ const messageSlice = createSlice({
       setMessages: (state, action: PayloadAction<IMessage[]>) => {
          state.messages = action.payload
       },
+      clearMessages: state => {
+         state.messages = initialState.messages
+      },
       setLoading: (state, action: PayloadAction<boolean>) => {
          state.loading = action.payload
       },
@@ -178,7 +181,7 @@ const messageSlice = createSlice({
    },
 })
 
-export const { setMessages, setLoading, selectMessage } = messageSlice.actions
+export const { setMessages, setLoading, selectMessage, clearMessages } = messageSlice.actions
 
 export const getSelectedMessageId = createSelector(
    (state: IGlobalState) => state,

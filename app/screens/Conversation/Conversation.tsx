@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Platform, ScrollView } from 'react-native'
 import { fetchMessages, selectMessages } from '../../store/slices/messageSlice'
 import { useAppDispatch, useAppSelector } from '../../hooks'
@@ -18,6 +18,8 @@ const Conversation = () => {
    const {
       params: { conversationId },
    } = useRoute<ConversationScreenRouteProp>()
+   const [hasScrolledInitially, setHasScrolledInitially] =
+      useState<boolean>(false)
    const isSearch = useAppSelector(getIsSearch)
    const list = useAppSelector(selectMessages)
    const scrollViewRef = useRef<ScrollView>(null)
@@ -32,12 +34,24 @@ const Conversation = () => {
       dispatch(fetchLikedMessages())
    }, [dispatch])
 
+   const handleContentSizeChange = () => {
+      if (scrollViewRef.current && list.length) {
+         scrollViewRef.current.scrollToEnd({ animated: hasScrolledInitially })
+         if (!hasScrolledInitially) {
+            setHasScrolledInitially(true)
+         }
+      }
+   }
+
    return (
       <KeyboardAvoidingContainer
          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
          keyboardVerticalOffset={Platform.OS === 'ios' ? 70 : 0}
       >
-         <MessageScrollContainer ref={scrollViewRef}>
+         <MessageScrollContainer
+            ref={scrollViewRef}
+            onContentSizeChange={handleContentSizeChange}
+         >
             {list.map(msg => (
                <Message
                   key={msg.id}

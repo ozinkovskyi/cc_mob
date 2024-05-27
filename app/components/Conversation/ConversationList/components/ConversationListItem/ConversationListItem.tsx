@@ -35,6 +35,7 @@ import {
    PinWrapper,
 } from './styled'
 import { openModal } from '../../../../../store/slices/modalSlice.ts'
+import { clearMessages } from '../../../../../store/slices/messageSlice'
 
 interface Props {
    conversation: IConversation
@@ -59,6 +60,7 @@ const ConversationListItem: React.FC<Props> = memo(
       const { label } = stringAvatar(name)
 
       const handlePress = () => {
+         dispatch(clearMessages())
          dispatch(selectInterlocutor({ name, description, id }))
          navigation.navigate(SCREENS_NAME.CONVERSATION, { conversationId: id })
       }
