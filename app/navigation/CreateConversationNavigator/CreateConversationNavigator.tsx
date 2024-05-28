@@ -8,7 +8,7 @@ const Stack = createNativeStackNavigator()
 const CreateConversationNavigator = () => {
    return (
       <Stack.Navigator
-         initialRouteName={SCREENS_NAME.CREATE_CONVERSATION_STEP_1}
+         initialRouteName={SCREENS_NAME.CREATE_CONVERSATION_STEP_2_BY_NAME}
       >
          {routes.map(route => (
             <Stack.Screen
