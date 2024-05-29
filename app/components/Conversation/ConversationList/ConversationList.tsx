@@ -8,6 +8,7 @@ import {
 } from '../../../store/slices/searchSlice'
 import { selectConversationLoading } from '../../../store/slices/conversationSlice'
 import { ConversationListContainer, SearchEmptyState } from './styled'
+import ChatsSkeleton from '../../Skeletons/ChatsSkeleton/ChatsSkeleton'
 
 const ConversationsList = memo(() => {
    const [openSwipeableId, setOpenSwipeableId] = useState(null)
@@ -25,6 +26,10 @@ const ConversationsList = memo(() => {
    )
 
    const listContent = useMemo(() => {
+      if (loading && !filteredList.length) {
+         return <ChatsSkeleton />
+      }
+
       if (searchText && !filteredList.length) {
          return <SearchEmptyState>No search results found</SearchEmptyState>
       }

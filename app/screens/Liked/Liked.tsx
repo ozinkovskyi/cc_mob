@@ -5,6 +5,7 @@ import { useAppDispatch, useAppSelector } from '../../hooks'
 import {
    fetchLikedMessages,
    getLikedMessages,
+   getSelectedLikedLoading,
 } from '../../store/slices/likedSlice'
 import { KeyboardAvoidingContainer, LikedContainer } from './styled'
 import { useScrollToRef } from '../../utils/hooks/useScrollToRef'
@@ -12,10 +13,12 @@ import SearchBar from '../../components/SearchBar/SearchBar'
 import { getIsSearch } from '../../store/slices/searchSlice'
 import { Platform, ScrollView } from 'react-native'
 import { getIsEdit } from '../../store/slices/conversationSlice'
+import LikedSkeleton from '../../components/Skeletons/LikedSkeleton/LikedSkeleton'
 
 const Liked = () => {
    const isSearch = useAppSelector(getIsSearch)
    const likedList = useAppSelector(getLikedMessages)
+   const loading = useAppSelector(getSelectedLikedLoading)
    const scrollViewRef = useRef<ScrollView>(null)
    const isEdit = useAppSelector(getIsEdit)
    const { createRef, scrollToRef } = useScrollToRef()
@@ -24,6 +27,18 @@ const Liked = () => {
    useEffect(() => {
       dispatch(fetchLikedMessages())
    }, [dispatch])
+
+   if (!likedList.length && loading)
+      return (
+         <KeyboardAvoidingContainer
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            keyboardVerticalOffset={Platform.OS === 'ios' ? 65 : 0}
+         >
+            <LikedContainer ref={scrollViewRef} isEdit={isEdit}>
+               <LikedSkeleton />
+            </LikedContainer>
+         </KeyboardAvoidingContainer>
+      )
 
    if (!likedList.length) return <LikedEmpty />
 

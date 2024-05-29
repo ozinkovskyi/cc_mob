@@ -196,7 +196,7 @@ export const selectMessages = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.message.messages
 )
-export const selectLoading = createSelector(
+export const selectMessageLoading = createSelector(
    (state: IGlobalState) => state,
    (state: IGlobalState) => state.message.loading
 )

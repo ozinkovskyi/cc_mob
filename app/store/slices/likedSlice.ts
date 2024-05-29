@@ -203,9 +203,9 @@ export const {
    clearSelectedLikedMessageIds,
 } = likedSlice.actions
 
-export const getSelectedLikedMessage = createSelector(
+export const getSelectedLikedLoading = createSelector(
    (state: IGlobalState) => state,
-   (state: IGlobalState) => state.liked.selectedLikedMessage
+   (state: IGlobalState) => state.liked.loading
 )
 
 export const getSelectedLikedMessageIds = createSelector(
