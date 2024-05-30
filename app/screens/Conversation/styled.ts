@@ -7,4 +7,5 @@ export const KeyboardAvoidingContainer = styled(KeyboardAvoidingView)`
    background-color: ${theme.colors.background};
 `
 
-export const MessageScrollContainer = styled(ScrollView)``
+export const MessageScrollContainer = styled(ScrollView)`
+margin: 4px 0;`

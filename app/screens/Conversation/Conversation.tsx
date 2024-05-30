@@ -78,4 +78,4 @@ const Conversation = () => {
    )
 }
 
-export default Conversation
+export default React.memo(Conversation)
