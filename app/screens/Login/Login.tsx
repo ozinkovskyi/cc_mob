@@ -1,6 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../hooks'
-import { loginUser, selectLoading } from '../../store/slices/userSlice'
+import {
+   loginUser,
+   selectError,
+   selectLoading,
+} from '../../store/slices/userSlice'
 import theme from '../../../theme'
 import Button from '../../components/common/Button'
 import { Controller, useForm } from 'react-hook-form'
@@ -22,6 +26,7 @@ const Login = ({ navigation }) => {
    const [showPassword, setShowPassword] = useState<boolean>(false)
    const focusRef = useRef(null)
    const loading = useAppSelector(selectLoading)
+   const error = useAppSelector(selectError)
    const dispatch = useAppDispatch()
 
    const validationSchema = Yup.object().shape({
@@ -38,6 +43,7 @@ const Login = ({ navigation }) => {
       handleSubmit,
       formState: { errors },
       reset,
+      setError,
    } = useForm({
       resolver: yupResolver(validationSchema),
       mode: 'onSubmit',
@@ -48,10 +54,22 @@ const Login = ({ navigation }) => {
          const { email, password } = data
          await dispatch(loginUser({ email, password })).unwrap()
          navigation.navigate(SCREENS_NAME.MAIN)
-      } catch (error) {
-         console.error('Failed to login:', error)
+      } catch (e) {
+         console.error('Failed to login:', e)
       }
    }
+
+   useEffect(() => {
+      if (error) {
+         setError('email', {
+            type: 'manual',
+         })
+         setError('password', {
+            type: 'manual',
+            message: error?.message,
+         })
+      }
+   }, [error, setError])
 
    useFocusEffect(
       useCallback(() => {

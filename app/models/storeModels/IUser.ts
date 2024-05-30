@@ -8,5 +8,5 @@ export interface IUserState {
    isAuth: boolean
    user: IUser | null
    loading: boolean
-   error: object | null
+   error: any | null
 }

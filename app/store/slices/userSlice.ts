@@ -28,7 +28,7 @@ export const registerUser = createAsyncThunk<
       await setAccessToken(response.data.accessToken)
       return response.data
    } catch (error: any) {
-      return rejectWithValue(error.response?.data)
+      return rejectWithValue(error.response?.data || error?.data)
    }
 })
 
