@@ -8,12 +8,18 @@ import theme from './theme'
 import store from './app/store'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { useFonts } from 'expo-font'
-import Splash from './app/screens/Splash/Splash'
+import * as SplashScreen from 'expo-splash-screen'
 import ToastMessage from './app/components/ToastMessage/ToastMessage'
 import GlobalModal from './app/components/Modals'
 
+SplashScreen.preventAutoHideAsync()
+   .then(result =>
+      console.log(`SplashScreen.preventAutoHideAsync() succeeded: ${result}`)
+   )
+   .catch(console.warn)
+
 export default function App() {
-   const [isLoading, setIsLoading] = useState<boolean>(true)
+   const [appIsReady, setAppIsReady] = useState<boolean>(false)
    const [fontsLoaded] = useFonts({
       'Manrope-Regular': require('./app/assets/fonts/Manrope-Regular.ttf'),
       'Manrope-Medium': require('./app/assets/fonts/Manrope-Medium.ttf'),
@@ -23,14 +29,13 @@ export default function App() {
 
    useEffect(() => {
       if (fontsLoaded) {
-         setIsLoading(false)
+         setAppIsReady(true)
+         setTimeout(() => SplashScreen.hideAsync(), 500)
       }
    }, [fontsLoaded])
 
-   if (isLoading || !fontsLoaded) {
-      return <Splash />
-   }
-
+   if (!appIsReady) return null
+   
    return (
       <Provider store={store}>
          <PaperProvider theme={theme}>
