@@ -97,6 +97,11 @@ const typography = {
       fontSize: 12,
       color: colors.text,
    },
+   body7: {
+      fontFamily: 'Manrope-Regular',
+      fontSize: 10,
+      color: colors.textSecondary,
+   },
 }
 
 const theme = {

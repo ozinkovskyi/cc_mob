@@ -1,4 +1,4 @@
-import React, { memo } from 'react'
+import React, { memo, useEffect, useState } from 'react'
 import { getSelectedInterlocutorName } from '../../../store/slices/conversationSlice'
 import { useAppDispatch, useAppSelector } from '../../../hooks'
 import {
@@ -8,6 +8,7 @@ import {
    ConversationHeaderName,
    ConversationHeaderNameWrapper,
    ConversationHeaderRow,
+   ConversationNoNetworkText,
    ConversationSearchWrapper,
 } from './styled'
 import { getIsSearch, toggleSearch } from '../../../store/slices/searchSlice'
@@ -16,8 +17,10 @@ import { truncateStr } from '../../../utils'
 import SearchBtn from './components/SearchBtn/SearchBtn'
 import InputSearch from '../Search/Search'
 import { SearchTypes } from '../../../../constants'
+import NetInfo from '@react-native-community/netinfo'
 
 const ConversationHeader = memo(() => {
+   const [isConnected, setIsConnected] = useState(true)
    const name = useAppSelector(getSelectedInterlocutorName)
    const isSearch = useAppSelector(getIsSearch)
    const dispatch = useAppDispatch()
@@ -25,6 +28,16 @@ const ConversationHeader = memo(() => {
    const handleToggle = () => {
       dispatch(toggleSearch(!isSearch))
    }
+
+   useEffect(() => {
+      const unsubscribe = NetInfo.addEventListener(state => {
+         setIsConnected(state.isConnected)
+      })
+
+      return () => {
+         unsubscribe()
+      }
+   }, [])
 
    return (
       <ConversationHeaderContainer>
@@ -39,6 +52,11 @@ const ConversationHeader = memo(() => {
                   <ConversationHeaderName>
                      {truncateStr(name, 30)}
                   </ConversationHeaderName>
+                  {!isConnected ? (
+                     <ConversationNoNetworkText>
+                        Waiting for Network...
+                     </ConversationNoNetworkText>
+                  ) : null}
                </ConversationHeaderNameWrapper>
                <BtnWrapper>
                   <SearchBtn onPress={handleToggle} />

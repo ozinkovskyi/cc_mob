@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useRef } from 'react'
+import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { Animated } from 'react-native'
 import {
    clearSelectedConversationIds,
@@ -22,19 +22,19 @@ import InputSearch from '../Search/Search'
 import { ModalTypes, SearchTypes } from '../../../../constants'
 import {
    clearSelectedLikedMessageIds,
-   getLikedMessages,
    getSelectedLikedMessageIds,
    removeLikedMessages,
 } from '../../../store/slices/likedSlice'
 import { openModal } from '../../../store/slices/modalSlice.ts'
+import NetInfo from '@react-native-community/netinfo'
 
 const LikedHeader = memo(() => {
+   const [isConnected, setIsConnected] = useState<boolean>(true)
    const isEdit = useAppSelector(getIsEdit)
    const opacityAnim = useRef(new Animated.Value(1)).current
    const selectedLikedMessageIds = useAppSelector(getSelectedLikedMessageIds)
    const isSearch = useAppSelector(getIsSearch)
    const dispatch = useAppDispatch()
-   const likedList = useAppSelector(getLikedMessages)
 
    const animateOpacity = useCallback(
       (toValue, onComplete) => {
@@ -81,6 +81,16 @@ const LikedHeader = memo(() => {
       }
    }, [dispatch, handleDelete, selectedLikedMessageIds.length])
 
+   useEffect(() => {
+      const unsubscribe = NetInfo.addEventListener(state => {
+         setIsConnected(state.isConnected)
+      })
+
+      return () => {
+         unsubscribe()
+      }
+   }, [])
+
    return (
       <LikedHeaderContainer>
          {isSearch ? (
@@ -97,7 +107,11 @@ const LikedHeader = memo(() => {
                >
                   {isEdit ? 'Delete' : 'Edit'}
                </AnimatedText>
-               <LikedHeaderText>Liked</LikedHeaderText>
+               {isConnected ? (
+                  <LikedHeaderText>Liked</LikedHeaderText>
+               ) : (
+                  <LikedHeaderText>Waiting for Network</LikedHeaderText>
+               )}
                {isEdit ? (
                   <DoneWrapper>
                      <DoneText

@@ -36,6 +36,13 @@ export const ConversationHeaderName = styled(Text)`
    ${theme.fonts.bold};
    text-align: center;
 `
+
+export const ConversationNoNetworkText = styled(Text)`
+    ${theme.typography.body7};
+    ${theme.fonts.semiBold};
+    color: ${theme.colors.textSecondary};
+    text-align: center;
+`
 export const ConversationHeaderNameWrapper = styled(View)``
 
 export const BtnWrapper = styled(View)`

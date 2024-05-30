@@ -7,11 +7,9 @@ export const KeyboardAvoidingContainer = styled(KeyboardAvoidingView)`
    background-color: ${theme.colors.background};
 `
 
-export const MessageScrollContainer = styled(ScrollView)`
-   margin: 4px 0;
-`
+export const MessageScrollContainer = styled(ScrollView)``
 
 export const TypingIndicatorContainer = styled(View)`
-   margin: 10px;
+   margin: 15px 10px;
    justify-content: center;
 `

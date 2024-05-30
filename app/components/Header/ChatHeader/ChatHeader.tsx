@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useRef } from 'react'
+import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { Animated } from 'react-native'
 import InputSearch from '../Search/Search'
 import {
@@ -22,12 +22,24 @@ import {
    DoneWrapper,
    Row,
 } from './styled'
+import NetInfo from '@react-native-community/netinfo'
 
 const ChatHeader = memo(() => {
+   const [isConnected, setIsConnected] = useState(true)
    const opacityAnim = useRef(new Animated.Value(1)).current
    const selectedConversationIds = useAppSelector(getSelectedConversationIds)
    const isEdit = useAppSelector(getIsEdit)
    const dispatch = useAppDispatch()
+
+   useEffect(() => {
+      const unsubscribe = NetInfo.addEventListener(state => {
+         setIsConnected(state.isConnected)
+      })
+
+      return () => {
+         unsubscribe()
+      }
+   }, [])
 
    const animateOpacity = useCallback(
       (toValue, onComplete) => {
@@ -81,7 +93,11 @@ const ChatHeader = memo(() => {
             >
                {isEdit ? 'Delete' : 'Edit'}
             </AnimatedText>
-            <ChatHeaderText>Chats</ChatHeaderText>
+            {isConnected ? (
+               <ChatHeaderText>Chats</ChatHeaderText>
+            ) : (
+               <ChatHeaderText>Waiting for Network</ChatHeaderText>
+            )}
             {isEdit ? (
                <DoneWrapper>
                   <DoneText

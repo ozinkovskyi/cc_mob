@@ -19,8 +19,6 @@ export const Row = styled(View)`
 `
 
 export const ChatHeaderText = styled(Text)`
-   position: absolute;
-   right: 42%;
    ${theme.typography.body5};
    ${theme.fonts.bold};
 `
