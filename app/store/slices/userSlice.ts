@@ -72,7 +72,11 @@ export const checkAuthUser = createAsyncThunk(
 const userSlice = createSlice({
    name: 'user',
    initialState,
-   reducers: {},
+   reducers: {
+      clearError: state => {
+         state.error = null
+      },
+   },
    extraReducers: builder => {
       builder
          .addCase(checkAuthUser.pending, state => {
@@ -149,6 +153,7 @@ const userSlice = createSlice({
    },
 })
 
+export const { clearError } = userSlice.actions
 export const selectIsAuth = (state: IGlobalState) => state.user.isAuth
 export const selectLoading = (state: IGlobalState) => state.user.loading
 export const selectError = (state: IGlobalState) => state.user.error

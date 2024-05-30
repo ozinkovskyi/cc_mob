@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Platform, ScrollView } from 'react-native'
 import {
    fetchMessages,
+   selectInterlocutorLoading,
    selectMessageLoading,
    selectMessages,
 } from '../../store/slices/messageSlice'
@@ -9,12 +10,17 @@ import { useAppDispatch, useAppSelector } from '../../hooks'
 import { RouteProp, useRoute } from '@react-navigation/native'
 import { RootStackParamList } from '../../models/navigation'
 import { fetchLikedMessages } from '../../store/slices/likedSlice'
-import { KeyboardAvoidingContainer, MessageScrollContainer } from './styled'
+import {
+   KeyboardAvoidingContainer,
+   MessageScrollContainer,
+   TypingIndicatorContainer,
+} from './styled'
 import { getIsSearch } from '../../store/slices/searchSlice'
 import ConversationInput from '../../components/Conversation/ConversationInput/ConversationInput'
 import { useScrollToRef } from '../../utils/hooks/useScrollToRef'
 import SearchBar from '../../components/SearchBar/SearchBar'
 import Message from '../../components/Message/Message'
+import TypingIndicator from '../../components/TypingIndicator/TypingIndicator'
 
 type ConversationScreenRouteProp = RouteProp<RootStackParamList, 'CONVERSATION'>
 
@@ -26,6 +32,7 @@ const Conversation = () => {
       useState<boolean>(false)
    const isSearch = useAppSelector(getIsSearch)
    const loading = useAppSelector(selectMessageLoading)
+   const interlocutorLoading = useAppSelector(selectInterlocutorLoading)
    const list = useAppSelector(selectMessages)
    const scrollViewRef = useRef<ScrollView>(null)
    const { createRef, scrollToRef } = useScrollToRef()
@@ -64,6 +71,11 @@ const Conversation = () => {
                   createScrollRef={createRef}
                />
             ))}
+            {interlocutorLoading ? (
+               <TypingIndicatorContainer>
+                  <TypingIndicator />
+               </TypingIndicatorContainer>
+            ) : null}
          </MessageScrollContainer>
          {isSearch ? (
             <SearchBar

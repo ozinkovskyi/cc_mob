@@ -54,7 +54,7 @@ const TypingIndicator = () => {
       startBouncing(dot1, 0)
       startBouncing(dot2, 300)
       startBouncing(dot3, 600)
-   }, [])
+   }, [dot1, dot2, dot3])
 
    return (
       <View style={{ flexDirection: 'row' }}>
