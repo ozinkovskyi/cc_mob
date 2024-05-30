@@ -35,7 +35,7 @@ export default function App() {
    }, [fontsLoaded])
 
    if (!appIsReady) return null
-   
+
    return (
       <Provider store={store}>
          <PaperProvider theme={theme}>
