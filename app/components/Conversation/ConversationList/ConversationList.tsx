@@ -34,10 +34,6 @@ const ConversationsList = memo(() => {
          return <SearchEmptyState>No search results found</SearchEmptyState>
       }
 
-      if (!loading && !filteredList.length) {
-         return <ConversationEmptyState />
-      }
-
       return filteredList.map(conversation => (
          <ConversationListItem
             key={conversation.id}
@@ -47,6 +43,10 @@ const ConversationsList = memo(() => {
          />
       ))
    }, [filteredList, searchText, loading, handleSwipeableOpen, openSwipeableId])
+
+   if (!loading && !filteredList.length) {
+      return <ConversationEmptyState />
+   }
 
    return <ConversationListContainer>{listContent}</ConversationListContainer>
 })

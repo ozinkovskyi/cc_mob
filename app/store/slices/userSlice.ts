@@ -129,12 +129,27 @@ const userSlice = createSlice({
             state.loading = false
             state.error = null
          })
+         .addCase(logoutUser.rejected, (state, action: any) => {
+            state.error = action.payload
+         })
+         .addCase(deleteAccount.pending, state => {
+            state.loading = true
+            state.error = null
+         })
+         .addCase(deleteAccount.fulfilled, state => {
+            state.isAuth = false
+            state.user = null
+            state.loading = false
+            state.error = null
+         })
+         .addCase(deleteAccount.rejected, (state, action: any) => {
+            state.loading = false
+            state.error = action.payload
+         })
    },
 })
 
 export const selectIsAuth = (state: IGlobalState) => state.user.isAuth
-export const selectUser = (state: IGlobalState) => state.user.user
-export const selectUserId = (state: IGlobalState) => state.user.user?.id
 export const selectLoading = (state: IGlobalState) => state.user.loading
 export const selectError = (state: IGlobalState) => state.user.error
 

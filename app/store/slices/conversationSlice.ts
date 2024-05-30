@@ -228,7 +228,7 @@ const conversationSlice = createSlice({
                state.loading = false
                state.fetchStatus = SUCCEEDED
                state.list = action.payload
-               if (action.payload[0].isPinned) {
+               if (action.payload[0]?.isPinned) {
                   state.pinnedConversation = action.payload[0]
                }
             }

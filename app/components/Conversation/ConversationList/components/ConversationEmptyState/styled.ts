@@ -13,7 +13,7 @@ export const ImageContainer = styled(ImageBackground)`
    padding: 0 0 20px 0;
    background-color: ${theme.colors.background};
    width: 100%;
-   height: 65%;
+   height: 70%;
    position: absolute;
    top: 20px;
 `
