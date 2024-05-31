@@ -1,38 +1,49 @@
 {
-   "expo": {
-      "name": "Be Closer",
-      "slug": "cc_mob",
-      "version": "1.0.0",
-      "orientation": "portrait",
-      "icon": "./app/assets/icon.png",
-      "userInterfaceStyle": "dark",
-      "assetBundlePatterns": ["**/*"],
-      "splash": {
-         "image": "./app/assets/img/splash.png",
-         "resizeMode": "contain",
-         "backgroundColor": "#121212"
-      },
-      "ios": {
-         "supportsTablet": true,
-         "bundleIdentifier": "me.becloser.app",
-         "infoPlist": {
-            "UIAppFonts": [
-               "Manrope-Regular.ttf",
-               "Manrope-Medium.ttf",
-               "Manrope-SemiBold.ttf",
-               "Manrope-Bold.ttf"
-            ]
-         }
-      },
-      "android": {
-         "adaptiveIcon": {
-            "foregroundImage": "./app/assets/adaptive-icon.png",
-            "backgroundColor": "#121212"
-         },
-         "package": "me.becloser.app"
-      },
-      "web": {
-         "favicon": "./app/assets/favicon.png"
+  "expo": {
+    "name": "Be Closer",
+    "slug": "cc_mob",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./app/assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "splash": {
+      "image": "./app/assets/img/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#121212"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "me.becloser.app",
+      "infoPlist": {
+        "UIAppFonts": [
+          "Manrope-Regular.ttf",
+          "Manrope-Medium.ttf",
+          "Manrope-SemiBold.ttf",
+          "Manrope-Bold.ttf"
+        ]
       }
-   }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./app/assets/adaptive-icon.png",
+        "backgroundColor": "#121212"
+      },
+      "package": "me.becloser.app"
+    },
+    "web": {
+      "favicon": "./app/assets/favicon.png"
+    },
+    "plugins": [
+      "@react-native-google-signin/google-signin"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "cb9fff6d-1234-4e57-b6bc-52ddebd091c6"
+      }
+    },
+    "owner": "vozinkovskyi"
+  }
 }
