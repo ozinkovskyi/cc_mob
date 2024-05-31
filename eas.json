@@ -5,10 +5,18 @@
   "build": {
     "development": {
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "API_URL": "https://api.becloser.me/api",
+        "BE_CLOSER_IOS_CLIENT_ID": "865462534653-j5n85udmf1abc8oinios47759rh6265n.apps.googleusercontent.com"
+      }
     },
     "preview": {
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "API_URL": "https://api.becloser.me/api",
+        "BE_CLOSER_IOS_CLIENT_ID": "865462534653-j5n85udmf1abc8oinios47759rh6265n.apps.googleusercontent.com"
+      }
     },
     "production": {}
   },

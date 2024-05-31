@@ -1,5 +1,5 @@
 import React from 'react'
-import SkeletonLoader from 'expo-skeleton-loader'
+import SkeletonLoader from '../Loader'
 import theme from '../../../../theme'
 import { Dimensions } from 'react-native'
 

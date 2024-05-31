@@ -1,6 +1,6 @@
 import React from 'react'
 import { Dimensions } from 'react-native'
-import SkeletonLoader from 'expo-skeleton-loader'
+import SkeletonLoader from '../Loader'
 import theme from '../../../../theme'
 import {
    MessageSkeletonContainer,

@@ -37,7 +37,8 @@
       "favicon": "./app/assets/favicon.png"
     },
     "plugins": [
-      "@react-native-google-signin/google-signin"
+      "@react-native-google-signin/google-signin",
+      "expo-dev-client"
     ],
     "extra": {
       "eas": {
