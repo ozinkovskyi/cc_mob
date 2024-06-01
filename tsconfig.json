@@ -4,6 +4,16 @@
       "moduleResolution": "node",
       "module": "esnext",
       "target": "es6",
-      "esModuleInterop": true
-   }
+      "esModuleInterop": true,
+      "baseUrl": "./",
+      "paths": {
+         "@env": [
+            ".env"
+         ]
+      }
+   },
+   "include": [
+      "app",
+      "index.d.ts"
+   ]
 }

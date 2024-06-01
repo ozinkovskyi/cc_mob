@@ -1,8 +1,8 @@
+import { API_URL } from '@env'
 import { AuthResponse } from '../../models/response/authResponse'
 import axios, { AxiosResponse } from 'axios'
 import api from '../apiService'
 
-const API_URL = 'https://api.becloser.me'
 export const registration = async (
    email: string,
    password: string
