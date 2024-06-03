@@ -68,7 +68,7 @@ export const HERO_LABELS: string[] = [
    'Historical Figures',
    'Fictional Characters',
    'Philanthropists',
-   'Anyone from your idols',
+   'Any of your idols',
 ]
 
 export enum ROLES {
