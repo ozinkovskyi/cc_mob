@@ -10,16 +10,41 @@ import {
 } from '../../../../components/Svg/SvgIcons'
 import { SvgXml } from 'react-native-svg'
 import { AppleButton, AppleButtonText } from './styled'
+import * as AppleAuthentication from 'expo-apple-authentication'
+import {
+   loginAppleUser,
+   selectLoading,
+} from '../../../../store/slices/userSlice'
+import { useAppDispatch, useAppSelector } from '../../../../hooks'
 
 const HomeButtons = () => {
    const [isOpen, setIsOpen] = useState(false)
+   const loading = useAppSelector(selectLoading)
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
+   const dispatch = useAppDispatch()
+   const handleAppleSignIn = async () => {
+      try {
+         const { identityToken, fullName } =
+            await AppleAuthentication.signInAsync({
+               requestedScopes: [
+                  AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+                  AppleAuthentication.AppleAuthenticationScope.EMAIL,
+               ],
+            })
+
+         await dispatch(loginAppleUser({ identityToken, fullName })).unwrap()
+         navigation.navigate(SCREENS_NAME.MAIN)
+      } catch (e) {
+         console.error(e)
+      }
+   }
+
    const btnData = [
       { title: 'Other options', icon: '', onPress: () => setIsOpen(true) },
       {
          title: 'Continue with Apple',
          icon: appleIco,
-         onPress: () => {},
+         onPress: handleAppleSignIn,
       },
       {
          title: 'Continue with Google',
@@ -45,6 +70,7 @@ const HomeButtons = () => {
                               title={item.title}
                               icon={item.icon}
                               onPress={item.onPress}
+                              loading={loading}
                            />
                         </React.Fragment>
                      )
@@ -68,4 +94,3 @@ const HomeButtons = () => {
 }
 
 export default HomeButtons
-

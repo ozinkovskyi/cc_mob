@@ -1,6 +1,7 @@
 import {
    deleteUser,
    login,
+   loginApple,
    logout,
    registration,
 } from '../../services/api/userApi'
@@ -10,6 +11,7 @@ import { AuthResponse } from '../../models/response/authResponse'
 import { IUserState } from '../../models/storeModels/IUser'
 import { IGlobalState } from '../../models/storeModels'
 import { checkAuth } from '../../services/apiService'
+import * as AppleAuthentication from 'expo-apple-authentication'
 
 const initialState: IUserState = {
    isAuth: false,
@@ -45,6 +47,26 @@ export const loginUser = createAsyncThunk<
       return rejectWithValue(error.response?.data)
    }
 })
+
+export const loginAppleUser = createAsyncThunk<
+   AuthResponse,
+   {
+      identityToken: string
+      fullName: AppleAuthentication.AppleAuthenticationFullName
+   },
+   { rejectValue: string }
+>(
+   'user/loginApple',
+   async ({ identityToken, fullName }, { rejectWithValue }) => {
+      try {
+         const response = await loginApple(identityToken, fullName)
+         await setAccessToken(response.data.accessToken)
+         return response.data
+      } catch (error: any) {
+         return rejectWithValue(error.response?.data)
+      }
+   }
+)
 
 export const logoutUser = createAsyncThunk('user/logout', async () => {
    await logout()
@@ -120,6 +142,20 @@ const userSlice = createSlice({
             state.error = null
          })
          .addCase(loginUser.rejected, (state, action: any) => {
+            state.loading = false
+            state.error = action.payload
+         })
+         .addCase(loginAppleUser.pending, state => {
+            state.loading = true
+            state.error = null
+         })
+         .addCase(loginAppleUser.fulfilled, (state, action) => {
+            state.isAuth = true
+            state.user = action.payload.user
+            state.loading = false
+            state.error = null
+         })
+         .addCase(loginAppleUser.rejected, (state, action: any) => {
             state.loading = false
             state.error = action.payload
          })

@@ -15,7 +15,7 @@
       "backgroundColor": "#121212"
     },
     "ios": {
-      "supportsTablet": true,
+      "usesAppleSignIn": true,
       "bundleIdentifier": "me.becloser.app",
       "infoPlist": {
         "UIAppFonts": [
@@ -38,7 +38,8 @@
     },
     "plugins": [
       "@react-native-google-signin/google-signin",
-      "expo-dev-client"
+      "expo-dev-client",
+      "expo-apple-authentication"
     ],
     "extra": {
       "eas": {

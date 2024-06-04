@@ -8,6 +8,7 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "install:force": "npm install --force",
+    "build": "eas build --platform ios",
     "clean": "rm -rf node_modules && rm package-lock.json && npm cache clean --force && npm install ",
     "prettier": "npx prettier --write ./**/*.{js,jsx,ts,tsx,json}",
     "eslint": "npx eslint ./ --ext .js,.jsx,.ts,.tsx"
@@ -24,6 +25,7 @@
     "@reduxjs/toolkit": "^2.2.5",
     "axios": "^1.7.2",
     "expo": "^51.0.0",
+    "expo-apple-authentication": "^6.4.1",
     "expo-blur": "13.0.2",
     "expo-clipboard": "~6.0.3",
     "expo-dev-client": "^4.0.15",

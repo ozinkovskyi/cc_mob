@@ -1,6 +1,7 @@
 import { API_URL } from '@env'
 import { AuthResponse } from '../../models/response/authResponse'
 import axios, { AxiosResponse } from 'axios'
+import * as AppleAuthentication from 'expo-apple-authentication'
 import api from '../apiService'
 
 export const registration = async (
@@ -26,6 +27,21 @@ export const login = async (
       return await api.post<AuthResponse>('/user/login', {
          email,
          password,
+      })
+   } catch (e) {
+      console.error(e)
+      return await Promise.reject(e)
+   }
+}
+
+export const loginApple = async (
+   identityToken: string,
+   fullName: AppleAuthentication.AppleAuthenticationFullName
+): Promise<AxiosResponse<AuthResponse>> => {
+   try {
+      return await api.post<AuthResponse>('/user/login/apple', {
+         identityToken,
+         fullName,
       })
    } catch (e) {
       console.error(e)

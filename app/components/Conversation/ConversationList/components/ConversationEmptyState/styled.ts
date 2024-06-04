@@ -28,4 +28,5 @@ export const EmptyStateTitle = styled(Text)`
 export const EmptyStateSubtitle = styled(Text)`
    ${theme.typography.body5};
    color: ${theme.colors.text};
+   text-align: center;
 `
