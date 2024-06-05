@@ -29,7 +29,7 @@ const Btn = styled(View)`
 `
 
 export const SignButtonText = styled(Text)<{ isDelete: boolean }>`
-   ${theme.typography.body1};
+   ${theme.typography.body5};
    ${theme.fonts.bold};
    color: ${({ isDelete }) =>
       isDelete ? theme.colors.error : theme.colors.text};

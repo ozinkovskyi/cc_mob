@@ -3,11 +3,7 @@ import Button from '../../../../components/common/Button'
 import { SCREENS_NAME } from '../../../../../constants'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../../../models/navigation'
-import {
-   appleIco,
-   emailIco,
-   googleIco,
-} from '../../../../components/Svg/SvgIcons'
+import { appleIco, emailIco } from '../../../../components/Svg/SvgIcons'
 import { SvgXml } from 'react-native-svg'
 import { AppleButton, AppleButtonText } from './styled'
 import * as AppleAuthentication from 'expo-apple-authentication'
@@ -40,22 +36,23 @@ const HomeButtons = () => {
    }
 
    const btnData = [
-      { title: 'Other options', icon: '', onPress: () => setIsOpen(true) },
-      {
-         title: 'Continue with Apple',
-         icon: appleIco,
-         onPress: handleAppleSignIn,
-      },
-      {
-         title: 'Continue with Google',
-         icon: googleIco,
-         onPress: () => {},
-      },
+      //TODO:: implement google auth
+      // { title: 'Other options', icon: '', onPress: () => setIsOpen(true) },
       {
          title: 'Continue with Email',
          icon: emailIco,
          onPress: () => navigation.navigate(SCREENS_NAME.SIGNUP),
       },
+      {
+         title: 'Continue with Apple',
+         icon: appleIco,
+         onPress: handleAppleSignIn,
+      },
+      // {
+      //    title: 'Continue with Google',
+      //    icon: googleIco,
+      //    onPress: () => {},
+      // },
    ]
 
    return (
