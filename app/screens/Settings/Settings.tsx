@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Button from '../../components/common/Button'
 import { useAppDispatch, useAppSelector } from '../../hooks'
 import { logoutUser, selectLoading } from '../../store/slices/userSlice'
@@ -8,20 +8,35 @@ import { RootStackParamList } from '../../models/navigation'
 import { Row, SettingsContainer, SettingsTitle } from './styled'
 import SettingsLinks from '../../components/Settings/SettingsLinks/SettingsLinks'
 import SettingsList from '../../components/Settings/SettingsList/SettingsList'
+import { isAuthenticated } from '../../services/authService'
 
 const Settings = () => {
+   const [isAuth, setIsAuth] = useState<boolean>(false)
    const dispatch = useAppDispatch()
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
    const loading = useAppSelector(selectLoading)
 
    const handleLogout = async () => {
       try {
-         await dispatch(logoutUser()).unwrap()
-         navigation.navigate(SCREENS_NAME.HOME)
+         if (isAuth) {
+            await dispatch(logoutUser())
+            navigation.navigate(SCREENS_NAME.HOME)
+         }
       } catch (e) {
          console.error(e)
       }
    }
+
+   useEffect(() => {
+      const checkAuth = async () => {
+         const authStatus = await isAuthenticated()
+         setIsAuth(authStatus)
+         if (!authStatus) {
+            navigation.navigate(SCREENS_NAME.HOME)
+         }
+      }
+      checkAuth()
+   }, [navigation])
 
    return (
       <SettingsContainer>

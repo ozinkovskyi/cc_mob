@@ -4,7 +4,7 @@ const ACCESS_TOKEN_KEY = 'accessToken'
 
 export const isAuthenticated = async (): Promise<boolean> => {
    const token = await AsyncStorage.getItem(ACCESS_TOKEN_KEY)
-   return token !== null
+   return !!token
 }
 
 export const setAccessToken = async (token: string) => {

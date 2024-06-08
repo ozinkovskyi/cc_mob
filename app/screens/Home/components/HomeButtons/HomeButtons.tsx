@@ -29,7 +29,10 @@ const HomeButtons = () => {
             })
 
          await dispatch(loginAppleUser({ identityToken, fullName })).unwrap()
-         navigation.navigate(SCREENS_NAME.MAIN)
+         navigation.reset({
+            index: 0,
+            routes: [{ name: SCREENS_NAME.MAIN }],
+         })
       } catch (e) {
          console.error(e)
       }

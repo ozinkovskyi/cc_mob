@@ -14,7 +14,6 @@ import { checkAuth } from '../../services/apiService'
 import * as AppleAuthentication from 'expo-apple-authentication'
 
 const initialState: IUserState = {
-   isAuth: false,
    user: null,
    loading: false,
    error: null,
@@ -106,13 +105,11 @@ const userSlice = createSlice({
             state.error = null
          })
          .addCase(checkAuthUser.fulfilled, (state, action) => {
-            state.isAuth = true
             state.user = action.payload.user
             state.loading = false
             state.error = null
          })
          .addCase(checkAuthUser.rejected, (state, action) => {
-            state.isAuth = false
             state.user = null
             state.loading = false
             // state.error = action.payload
@@ -122,7 +119,6 @@ const userSlice = createSlice({
             state.error = null
          })
          .addCase(registerUser.fulfilled, (state, action) => {
-            state.isAuth = true
             state.user = action.payload.user
             state.loading = false
             state.error = null
@@ -136,7 +132,6 @@ const userSlice = createSlice({
             state.error = null
          })
          .addCase(loginUser.fulfilled, (state, action) => {
-            state.isAuth = true
             state.user = action.payload.user
             state.loading = false
             state.error = null
@@ -150,7 +145,6 @@ const userSlice = createSlice({
             state.error = null
          })
          .addCase(loginAppleUser.fulfilled, (state, action) => {
-            state.isAuth = true
             state.user = action.payload.user
             state.loading = false
             state.error = null
@@ -164,7 +158,6 @@ const userSlice = createSlice({
             state.error = null
          })
          .addCase(logoutUser.fulfilled, state => {
-            state.isAuth = false
             state.user = null
             state.loading = false
             state.error = null
@@ -177,7 +170,6 @@ const userSlice = createSlice({
             state.error = null
          })
          .addCase(deleteAccount.fulfilled, state => {
-            state.isAuth = false
             state.user = null
             state.loading = false
             state.error = null
@@ -190,7 +182,6 @@ const userSlice = createSlice({
 })
 
 export const { clearError } = userSlice.actions
-export const selectIsAuth = (state: IGlobalState) => state.user.isAuth
 export const selectLoading = (state: IGlobalState) => state.user.loading
 export const selectError = (state: IGlobalState) => state.user.error
 

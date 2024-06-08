@@ -53,7 +53,10 @@ const Login = ({ navigation }) => {
       try {
          const { email, password } = data
          await dispatch(loginUser({ email, password })).unwrap()
-         navigation.navigate(SCREENS_NAME.MAIN)
+         navigation.reset({
+            index: 0,
+            routes: [{ name: SCREENS_NAME.MAIN }],
+         })
       } catch (e) {
          console.error('Failed to login:', e)
       }
