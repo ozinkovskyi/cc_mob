@@ -17,7 +17,7 @@ export const MessageContainer = styled(View)<{
       role === ROLES.USER
          ? theme.colors.accent
          : theme.colors.surfaceSecondary};
-   padding: 10px;
+   padding: 6px 12px;
    border-radius: 24px;
 `
 
@@ -30,6 +30,9 @@ export const DateText = styled(Text)`
    color: ${theme.colors.textSecondary};
    font-size: 12px;
    text-align: right;
+   position: absolute;
+   right: 16px;
+   bottom: 8px;
 `
 
 export const MessageContentWrapper = styled(TouchableWithoutFeedback)``

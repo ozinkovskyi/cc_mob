@@ -7,7 +7,7 @@ const Stack = createNativeStackNavigator()
 
 const AppNavigator: React.FC = () => {
    return (
-      <Stack.Navigator initialRouteName={SCREENS_NAME.HOME}>
+      <Stack.Navigator initialRouteName={SCREENS_NAME.GUIDED_TOUR}>
          {routes.map(route => (
             <Stack.Screen
                key={route.name}

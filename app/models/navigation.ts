@@ -27,6 +27,7 @@ export type RootStackParamList = {
    MAIN: undefined
    LOGIN: undefined
    SIGNUP: undefined
+   GUIDED_TOUR: undefined
    CHATS: undefined
    SETTINGS: undefined
    LIKED: undefined

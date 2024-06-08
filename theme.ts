@@ -49,6 +49,11 @@ const fonts = {
       fontWeight: 700,
       color: colors.text,
    },
+   extraBold: {
+      fontFamily: 'Manrope-ExtraBold',
+      fontWeight: 800,
+      color: colors.text,
+   },
 }
 
 const typography = {

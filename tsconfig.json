@@ -14,6 +14,7 @@
    },
    "include": [
       "app",
+      "images.d.ts",
       "index.d.ts"
    ]
 }

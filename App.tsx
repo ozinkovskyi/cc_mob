@@ -25,6 +25,7 @@ export default function App() {
       'Manrope-Medium': require('./app/assets/fonts/Manrope-Medium.ttf'),
       'Manrope-SemiBold': require('./app/assets/fonts/Manrope-SemiBold.ttf'),
       'Manrope-Bold': require('./app/assets/fonts/Manrope-Bold.ttf'),
+      'Manrope-ExtraBold': require('./app/assets/fonts/Manrope-ExtraBold.ttf'),
    })
 
    useEffect(() => {

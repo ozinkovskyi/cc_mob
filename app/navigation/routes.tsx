@@ -24,6 +24,7 @@ import ChangePasswordHeader from '../components/Header/ChangePasswordHeader/Chan
 import LanguageHeader from '../components/Header/LanguageHeader/LanguageHeader'
 import SignUpHeader from '../components/Header/SignUpHeader/SignUpHeader'
 import LoginHeader from '../components/Header/LoginHeader/LoginHeader'
+import GuidedTour from '../screens/GuidedTour/GuidedTour'
 
 export const routes: IRoute[] = [
    {
@@ -211,6 +212,14 @@ export const routes: IRoute[] = [
    {
       name: SCREENS_NAME.HOME,
       component: Home,
+      options: {
+         title: '',
+         headerShown: false,
+      },
+   },
+   {
+      name: SCREENS_NAME.GUIDED_TOUR,
+      component: GuidedTour,
       options: {
          title: '',
          headerShown: false,
