@@ -62,6 +62,8 @@ const initialState: IConversationState & ConversationLoadingStatus = {
    },
    prevConversationId: '',
    backToList: true,
+   isDisabled: true,
+   callback: null,
 }
 
 export const fetchConversations = createAsyncThunk(
@@ -215,12 +217,22 @@ const conversationSlice = createSlice({
       setPrevConversationId: (state, action: PayloadAction<string>) => {
          state.prevConversationId = action.payload
       },
+      setOnSubmitCallback: (state, action: PayloadAction<any>) => {
+         state.callback = action.payload
+      },
+      setIsDisabled: (state, action: PayloadAction<boolean>) => {
+         state.isDisabled = action.payload
+      },
+      clearError: state => {
+         state.error = null
+      },
    },
    extraReducers: builder => {
       builder
          .addCase(fetchConversations.pending, state => {
             state.loading = true
             state.fetchStatus = LOADING
+            state.error = null
          })
          .addCase(
             fetchConversations.fulfilled,
@@ -244,6 +256,7 @@ const conversationSlice = createSlice({
 
          .addCase(addConversation.pending, state => {
             state.loading = true
+            state.error = null
             state.addStatus = LOADING
          })
          .addCase(
@@ -265,6 +278,7 @@ const conversationSlice = createSlice({
          .addCase(getConversationsOptions.pending, state => {
             state.loading = true
             state.addStatus = LOADING
+            state.error = null
          })
          .addCase(
             getConversationsOptions.fulfilled,
@@ -285,6 +299,7 @@ const conversationSlice = createSlice({
          )
          .addCase(pinConversation.pending, state => {
             state.loading = true
+            state.error = null
             state.addStatus = LOADING
          })
          .addCase(
@@ -308,6 +323,7 @@ const conversationSlice = createSlice({
          )
          .addCase(unpinConversation.pending, state => {
             state.loading = true
+            state.error = null
             state.addStatus = LOADING
          })
          .addCase(
@@ -330,6 +346,7 @@ const conversationSlice = createSlice({
          )
          .addCase(removeConversation.pending, state => {
             state.loading = true
+            state.error = null
             state.deleteStatus = LOADING
          })
          .addCase(
@@ -353,6 +370,7 @@ const conversationSlice = createSlice({
          )
          .addCase(removeConversations.pending, state => {
             state.loading = true
+            state.error = null
             state.deleteStatus = LOADING
          })
          .addCase(
@@ -383,6 +401,9 @@ export const {
    clearSelectedConversationIds,
    selectPinnedConversation,
    selectInterlocutor,
+   setIsDisabled,
+   setOnSubmitCallback,
+   clearError,
    removeSelectedInterlocutor,
    selectConversation,
    moveBackToList,
@@ -448,5 +469,14 @@ export const getSelectedInterlocutorId = createSelector(
 
 export const selectConversationLoading = (state: IGlobalState) =>
    state.conversation.loading
+
+export const selectCreateConversationIsDisabled = (state: IGlobalState) =>
+   state.conversation.isDisabled
+
+export const selectConversationCallback = (state: IGlobalState) =>
+   state.conversation.callback
+
+export const selectConversationError = (state: IGlobalState) =>
+   state.conversation.error
 
 export default conversationSlice.reducer

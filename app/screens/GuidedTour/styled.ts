@@ -11,4 +11,3 @@ export const GuidedTourContainer = styled(SafeAreaView)`
    justify-content: space-between;
    height: ${viewportHeight}px;
 `
-

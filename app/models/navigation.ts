@@ -14,6 +14,9 @@ export interface ITab {
 }
 
 export type RootStackParamList = {
+   PREFERENCE_STEP_1: undefined
+   PREFERENCE_STEP_2: undefined
+   PREFERENCE_STEP_3: undefined
    CHANGE_PASSWORD_STEP_1: undefined
    CHANGE_PASSWORD_STEP_2: undefined
    CHANGE_PASSWORD_STEP_3: undefined

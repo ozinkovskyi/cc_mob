@@ -1,11 +1,15 @@
 import styled from 'styled-components/native'
 import theme from '../../../../../../theme'
-import { Text, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 
-export const FoundInterlocutorContainer = styled(View)`
+export const FoundInterlocutorContainer = styled(TouchableOpacity)`
    flex-direction: row;
    align-items: stretch;
-   padding: 10px 10px 0 10px;
+   padding: 10px 0 0 0;
+   background-color: ${({ isSelected }) =>
+      isSelected ? theme.colors.surface : 'transparent'};
+   border-radius: 14px;
+   margin: 0 16px;
 `
 
 export const AvatarContainer = styled(View)`
@@ -15,7 +19,11 @@ export const AvatarContainer = styled(View)`
 
 export const FoundInterlocutorItemContent = styled(View)`
    flex: 1;
-   border-bottom-width: 1px;
+   ${({ isSelected }) =>
+      !isSelected &&
+      `
+    border-bottom-width: 1px;
+  `};
    border-color: ${theme.colors.surface};
    padding: 0 0 10px 0;
 `

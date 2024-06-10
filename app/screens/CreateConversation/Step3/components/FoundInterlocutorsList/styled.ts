@@ -11,15 +11,20 @@ export const InterlocutorsListContainer = styled(ScrollView)`
 `
 
 export const InterlocutorsListTitle = styled(Text)`
-   padding: 0 0 10px 10px;
+   padding: 0 0 8px 16px;
    ${theme.typography.body2};
    ${theme.fonts.bold};
    color: ${theme.colors.textSecondary};
 `
 
 export const LinkText = styled(Text)`
-   padding: 10px 0 0 10px;
+   padding: 8px 0 0 16px;
    ${theme.typography.body2};
    ${theme.fonts.bold};
    color: ${theme.colors.accentSecondary};
+`
+
+export const ErrorText = styled(Text)`
+   color: ${theme.colors.error};
+   margin: 8px 0 0 16px;
 `

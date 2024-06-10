@@ -16,14 +16,17 @@ import BackButton from '../BackButton/BackButton'
 import { truncateStr } from '../../../utils'
 import SearchBtn from './components/SearchBtn/SearchBtn'
 import InputSearch from '../Search/Search'
-import { SearchTypes } from '../../../../constants'
+import { SCREENS_NAME, SearchTypes } from '../../../../constants'
 import NetInfo from '@react-native-community/netinfo'
+import { NavigationProp, useNavigation } from '@react-navigation/native'
+import { RootStackParamList } from '../../../models/navigation'
 
 const ConversationHeader = memo(() => {
    const [isConnected, setIsConnected] = useState(true)
    const name = useAppSelector(getSelectedInterlocutorName)
    const isSearch = useAppSelector(getIsSearch)
    const dispatch = useAppDispatch()
+   const navigation = useNavigation<NavigationProp<RootStackParamList>>()
 
    const handleToggle = () => {
       dispatch(toggleSearch(!isSearch))
@@ -47,7 +50,11 @@ const ConversationHeader = memo(() => {
             </ConversationSearchWrapper>
          ) : (
             <ConversationHeaderRow>
-               <BackButton label="Back" isArrow={true} />
+               <BackButton
+                  label="Back"
+                  isArrow={true}
+                  onPress={() => navigation.navigate(SCREENS_NAME.MAIN)}
+               />
                <ConversationHeaderNameWrapper>
                   <ConversationHeaderName>
                      {truncateStr(name, 30)}

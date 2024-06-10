@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { Keyboard, TouchableWithoutFeedback } from 'react-native'
 import { useAppDispatch } from '../../../../hooks'
 import theme from '../../../../../theme'
@@ -8,9 +8,13 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { FormInput } from '../../../../components/common/Form/FormInput'
 import { ErrorFormText } from '../../../../components/common/Form/ErrorFormText'
 import { SCREENS_NAME } from '../../../../../constants'
-import { getConversationsOptions } from '../../../../store/slices/conversationSlice'
+import {
+   clearError,
+   getConversationsOptions,
+   setIsDisabled,
+   setOnSubmitCallback,
+} from '../../../../store/slices/conversationSlice'
 import bgImg from '../../../../assets/img/bg3.png'
-import NextButton from '../../../../components/Header/NextButton/NextButton'
 import {
    ImageContainer,
    InputTitleContainer,
@@ -34,18 +38,18 @@ const NameSearch = ({ navigation }) => {
       handleSubmit,
       setValue,
       setError,
-      formState: { errors },
+      formState: { errors, isValid, isDirty },
    } = useForm({
       resolver: yupResolver(validationSchema),
-      mode: 'onSubmit',
+      mode: 'onChange',
       defaultValues: {
          name: '',
          description: '',
       },
    })
 
-   const onSubmit = useCallback(
-      async data => {
+   useEffect(() => {
+      const onSubmit = async data => {
          if (!data.name) {
             setError('name', {
                type: 'manual',
@@ -69,26 +73,35 @@ const NameSearch = ({ navigation }) => {
          } catch (e) {
             setError('description', {
                type: 'manual',
-               message: e.message || 'An unexpected error occurred',
+               message: e || 'An unexpected error occurred',
             })
          }
-      },
-      [dispatch, navigation, setError, setValue]
-   )
+      }
+
+      dispatch(setOnSubmitCallback(handleSubmit(onSubmit)))
+   }, [dispatch, handleSubmit, navigation, setError, isValid, setValue])
 
    useEffect(() => {
-      navigation.setOptions({
-         headerRight: () => (
-            <NextButton onPress={handleSubmit(onSubmit)} label={'Next'} />
-         ),
-      })
-   }, [navigation, handleSubmit, onSubmit])
+      console.log(isDirty, '<<<isDirty')
+      console.log(isValid, '<<<isValid')
+      if (isDirty) {
+         dispatch(setIsDisabled(false))
+      }
+
+      return () => {
+         dispatch(setIsDisabled(true))
+      }
+   }, [dispatch, isDirty, isValid])
 
    useEffect(() => {
       if (focusRef.current) {
          focusRef.current.focus()
       }
    }, [])
+
+   useEffect(() => {
+      dispatch(clearError())
+   }, [dispatch])
 
    return (
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>

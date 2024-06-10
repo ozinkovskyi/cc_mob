@@ -1,12 +1,16 @@
 import React from 'react'
 import { IInterlocutorOption } from '../../../../../models/storeModels/IConveration'
 import { useAppSelector } from '../../../../../hooks'
-import { getOptionsList } from '../../../../../store/slices/conversationSlice'
+import {
+   getOptionsList,
+   selectConversationError,
+} from '../../../../../store/slices/conversationSlice'
 import FoundInterlocutorItem from '../FoundInterlocutorItem/FoundInterlocutorItem'
 import { SCREENS_NAME } from '../../../../../../constants'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../../../../models/navigation'
 import {
+   ErrorText,
    InterlocutorsListContainer,
    InterlocutorsListTitle,
    InterlocutorsListWrapper,
@@ -16,6 +20,7 @@ import {
 const FoundInterlocutorsList = () => {
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
    const options = useAppSelector(getOptionsList)
+   const error = useAppSelector(selectConversationError)
 
    return (
       <InterlocutorsListWrapper>
@@ -28,6 +33,7 @@ const FoundInterlocutorsList = () => {
                <FoundInterlocutorItem key={conversation.id} {...conversation} />
             ))}
          </InterlocutorsListContainer>
+         {error && <ErrorText>{error}</ErrorText>}
          <LinkText
             onPress={() =>
                navigation.navigate(SCREENS_NAME.CREATE_CONVERSATION_STEP_1)

@@ -1,4 +1,4 @@
-import styled from 'styled-components'
+import styled from 'styled-components/native'
 import { Animated, Platform, Text, TouchableOpacity, View } from 'react-native'
 import theme from '../../../../../theme'
 

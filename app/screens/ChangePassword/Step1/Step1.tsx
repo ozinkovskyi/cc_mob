@@ -67,12 +67,11 @@ const Step1 = () => {
          } catch (error) {
             setError('password', {
                type: 'manual',
-               message: error
+               message: error,
             })
             console.error(error)
          }
       }
-
 
       dispatch(setOnSubmitCallback(handleSubmit(onSubmit)))
    }, [dispatch, handleSubmit, navigation, setError])

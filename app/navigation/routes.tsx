@@ -25,6 +25,9 @@ import LanguageHeader from '../components/Header/LanguageHeader/LanguageHeader'
 import SignUpHeader from '../components/Header/SignUpHeader/SignUpHeader'
 import LoginHeader from '../components/Header/LoginHeader/LoginHeader'
 import GuidedTour from '../screens/GuidedTour/GuidedTour'
+import PreferenceStep1 from '../screens/Preference/PreferenceStep1/PreferenceStep1'
+import PreferenceStep2 from '../screens/Preference/PreferenceStep2/PreferenceStep2'
+import PreferenceStep3 from '../screens/Preference/PreferenceStep3/PreferenceStep3'
 
 export const routes: IRoute[] = [
    {
@@ -220,6 +223,30 @@ export const routes: IRoute[] = [
    {
       name: SCREENS_NAME.GUIDED_TOUR,
       component: GuidedTour,
+      options: {
+         title: '',
+         headerShown: false,
+      },
+   },
+   {
+      name: SCREENS_NAME.PREFERENCE_STEP_1,
+      component: PreferenceStep1,
+      options: {
+         title: '',
+         headerShown: false,
+      },
+   },
+   {
+      name: SCREENS_NAME.PREFERENCE_STEP_2,
+      component: PreferenceStep2,
+      options: {
+         title: '',
+         headerShown: false,
+      },
+   },
+   {
+      name: SCREENS_NAME.PREFERENCE_STEP_3,
+      component: PreferenceStep3,
       options: {
          title: '',
          headerShown: false,

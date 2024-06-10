@@ -31,7 +31,7 @@ const HomeButtons = () => {
          await dispatch(loginAppleUser({ identityToken, fullName })).unwrap()
          navigation.reset({
             index: 0,
-            routes: [{ name: SCREENS_NAME.MAIN }],
+            routes: [{ name: SCREENS_NAME.PREFERENCE_STEP_1 }],
          })
       } catch (e) {
          console.error(e)

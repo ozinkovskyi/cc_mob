@@ -65,4 +65,6 @@ export interface IConversationState {
    selectedConversationIds: string[]
    prevConversationId: string
    backToList: boolean
+   isDisabled: boolean
+   callback?: () => void | null
 }

@@ -47,6 +47,7 @@ const store = configureStore({
                'profile/setOnSubmitCallback',
                'report/setOnSubmitCallback',
                'password/setOnSubmitCallback',
+               'conversation/setOnSubmitCallback',
             ],
             // Ignore these paths in the state
             ignoredPaths: [
@@ -54,6 +55,7 @@ const store = configureStore({
                'profile.callback',
                'report.callback',
                'password.callback',
+               'conversation.callback',
             ],
          },
       }),
