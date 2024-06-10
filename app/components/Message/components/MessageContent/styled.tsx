@@ -19,6 +19,7 @@ export const MessageContainer = styled(View)<{
          : theme.colors.surfaceSecondary};
    padding: 6px 12px;
    border-radius: 24px;
+   min-width: 48px;
 `
 
 export const MessageText = styled(Text)`

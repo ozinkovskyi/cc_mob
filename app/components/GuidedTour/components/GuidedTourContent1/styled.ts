@@ -4,7 +4,7 @@ import theme from '../../../../../theme'
 
 export const GuidedTourContent1Container = styled(View)`
    flex: 1;
-   justify-content: flex-end;
+   justify-content: center;
 `
 
 export const Row = styled(View)`

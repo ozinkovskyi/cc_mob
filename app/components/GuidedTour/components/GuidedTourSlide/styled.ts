@@ -7,7 +7,6 @@ const { width: viewportWidth } = Dimensions.get('window')
 export const GuidedTourSlideContentContainer = styled(View)`
    width: 100%;
    flex: 1;
-   margin: 0 0 24px 0;
 `
 
 export const GuidedTourSlideContainer = styled(View)`

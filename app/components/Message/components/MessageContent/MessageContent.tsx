@@ -39,6 +39,7 @@ const MessageContent: React.FC<IMessageContentProps> = ({
 }) => {
    const isOpen = isLiked && !isModal
    const searchText = useAppSelector(getSearchText)
+
    return (
       <>
          <MessageTail role={role} />
@@ -49,7 +50,9 @@ const MessageContent: React.FC<IMessageContentProps> = ({
                shiftDate={true}
                elevated={elevated}
             >
-               <MessageText>
+               <MessageText style={{
+                  paddingRight: text.length <= 40 ? 38 : 0,
+               }}>
                   {searchText ? highlightSearchText(text, searchText) : text}
                </MessageText>
                <DateText>{formattedDate(date)}</DateText>

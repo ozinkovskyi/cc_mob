@@ -3,8 +3,7 @@ import { View } from 'react-native'
 
 export const GuidedTourContent3Container = styled(View)`
    flex: 1;
-   justify-content: flex-end;
-   margin: 0 0 12px 0;
+   justify-content: center;
 `
 
 export const MockMessageWrapper = styled(View)``
