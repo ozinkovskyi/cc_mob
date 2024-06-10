@@ -50,9 +50,11 @@ const MessageContent: React.FC<IMessageContentProps> = ({
                shiftDate={true}
                elevated={elevated}
             >
-               <MessageText style={{
-                  paddingRight: text.length <= 40 ? 38 : 0,
-               }}>
+               <MessageText
+                  style={{
+                     paddingRight: text.length <= 40 ? 38 : 0,
+                  }}
+               >
                   {searchText ? highlightSearchText(text, searchText) : text}
                </MessageText>
                <DateText>{formattedDate(date)}</DateText>
