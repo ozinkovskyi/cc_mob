@@ -17,6 +17,17 @@ export const getInterlocutorsOptions = async (
       throw e
    }
 }
+
+export const getPreferenceOptions = async (preference: string[]) => {
+   try {
+      return await api.get('/conversation/preference', {
+         params: { preference },
+      })
+   } catch (e) {
+      throw e
+   }
+}
+
 export const createConversation = async (interlocutor: IInterlocutorOption) => {
    try {
       return await api.post('/conversation', { interlocutor })

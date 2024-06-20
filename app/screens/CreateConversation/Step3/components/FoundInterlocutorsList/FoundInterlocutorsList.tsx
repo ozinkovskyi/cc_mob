@@ -30,7 +30,9 @@ const FoundInterlocutorsList = () => {
          </InterlocutorsListTitle>
          <InterlocutorsListContainer>
             {options.map((conversation: IInterlocutorOption) => (
-               <FoundInterlocutorItem key={conversation.id} {...conversation} />
+               <React.Fragment key={conversation.id}>
+                  <FoundInterlocutorItem {...conversation} />
+               </React.Fragment>
             ))}
          </InterlocutorsListContainer>
          {error && <ErrorText>{error}</ErrorText>}

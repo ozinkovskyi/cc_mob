@@ -21,6 +21,7 @@ import {
    LoginFormContainer,
 } from './styled'
 import { useFocusEffect } from '@react-navigation/native'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 const Login = ({ navigation }) => {
    const [showPassword, setShowPassword] = useState<boolean>(false)
@@ -52,11 +53,22 @@ const Login = ({ navigation }) => {
    const onSubmit = async data => {
       try {
          const { email, password } = data
+         const firstLoggedIn = await AsyncStorage.getItem('firstLoggedIn')
+         const routesName = firstLoggedIn
+            ? SCREENS_NAME.MAIN
+            : SCREENS_NAME.PREFERENCE_STEP_1
+
          await dispatch(loginUser({ email, password })).unwrap()
+
          navigation.reset({
             index: 0,
-            routes: [{ name: SCREENS_NAME.MAIN }],
+            routes: [
+               {
+                  name: routesName,
+               },
+            ],
          })
+         await AsyncStorage.setItem('firstLoggedIn', 'true')
       } catch (e) {
          console.error('Failed to login:', e)
       }

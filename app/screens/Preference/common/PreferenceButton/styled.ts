@@ -51,3 +51,8 @@ export const PreferenceBtnText = styled(Animated.Text)`
    color: ${theme.colors.text};
    text-align: center;
 `
+
+export const LoadingText = styled(PreferenceBtnText)`
+   width: 75px;
+   text-align: left;
+`

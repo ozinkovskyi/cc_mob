@@ -8,21 +8,19 @@ import { RootStackParamList } from '../../../models/navigation'
 import PreferenceInterlocutorsList from './components/PreferenceInterlocutorsList/PreferenceInterlocutorsList'
 import { useAppDispatch, useAppSelector } from '../../../hooks'
 import {
-   getConversationsOptions,
+   addConversation,
    getSelectedInterlocutor,
 } from '../../../store/slices/conversationSlice'
 
 const PreferenceStep3 = () => {
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
-   const { id, name, description } = useAppSelector(getSelectedInterlocutor)
-   const isDisabled = !id
+   const selectedInterlocutor = useAppSelector(getSelectedInterlocutor)
+   const isDisabled = !selectedInterlocutor.id
    const dispatch = useAppDispatch()
 
    const handlePress = async () => {
       if (isDisabled) return
-      const res = await dispatch(
-         getConversationsOptions({ name, description })
-      ).unwrap()
+      const res = await dispatch(addConversation(selectedInterlocutor)).unwrap()
       navigation.navigate(SCREENS_NAME.CONVERSATION, {
          conversationId: res.id,
       })

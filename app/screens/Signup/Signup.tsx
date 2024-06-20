@@ -53,9 +53,14 @@ const Signup = ({ navigation }) => {
       try {
          const { email, password } = data
          await dispatch(registerUser({ email, password })).unwrap()
+
          navigation.reset({
             index: 0,
-            routes: [{ name: SCREENS_NAME.MAIN }],
+            routes: [
+               {
+                  name: SCREENS_NAME.PREFERENCE_STEP_1,
+               },
+            ],
          })
       } catch (e) {
          console.error('Failed to login:', e)

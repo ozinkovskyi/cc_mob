@@ -12,6 +12,7 @@ import {
    selectLoading,
 } from '../../../../store/slices/userSlice'
 import { useAppDispatch, useAppSelector } from '../../../../hooks'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 const HomeButtons = () => {
    const [isOpen, setIsOpen] = useState(false)
@@ -29,10 +30,19 @@ const HomeButtons = () => {
             })
 
          await dispatch(loginAppleUser({ identityToken, fullName })).unwrap()
+         const firstLoggedIn = await AsyncStorage.getItem('firstLoggedIn')
+
          navigation.reset({
             index: 0,
-            routes: [{ name: SCREENS_NAME.PREFERENCE_STEP_1 }],
+            routes: [
+               {
+                  name: firstLoggedIn
+                     ? SCREENS_NAME.MAIN
+                     : SCREENS_NAME.PREFERENCE_STEP_1,
+               },
+            ],
          })
+         await AsyncStorage.setItem('firstLoggedIn', 'true')
       } catch (e) {
          console.error(e)
       }

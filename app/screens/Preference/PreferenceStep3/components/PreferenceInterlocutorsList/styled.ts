@@ -13,7 +13,7 @@ export const InterlocutorsListContainer = styled(ScrollView)`
 `
 
 export const InterlocutorsListTitle = styled(Text)`
-   padding: 0 0 10px 10px;
+   padding: 0 0 0 16px;
    ${theme.typography.body2};
    ${theme.fonts.bold};
    color: ${theme.colors.textSecondary};

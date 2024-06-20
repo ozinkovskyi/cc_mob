@@ -6,9 +6,16 @@ import PreferenceButton from '../common/PreferenceButton/PreferenceButton'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../../models/navigation'
 import { SCREENS_NAME } from '../../../../constants'
+import { useAppDispatch, useAppSelector } from '../../../hooks'
+import {
+   getConversationPreferenceOptions,
+   selectConversationLoading,
+} from '../../../store/slices/conversationSlice'
 
 const PreferenceStep2 = () => {
    const [selectedLabels, setSelectedLabels] = useState<string[]>([])
+   const isLoading = useAppSelector(selectConversationLoading)
+   const dispatch = useAppDispatch()
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
    const MAX_SELECTION = 5
    const isDisabled = !selectedLabels.length
@@ -25,10 +32,14 @@ const PreferenceStep2 = () => {
       })
    }
 
-   const handlePress = () => {
-      if (isDisabled) return
-      //send logic here
-      navigation.navigate(SCREENS_NAME.PREFERENCE_STEP_3)
+   const handlePress = async () => {
+      try {
+         if (isDisabled) return
+         await dispatch(getConversationPreferenceOptions(selectedLabels))
+         navigation.navigate(SCREENS_NAME.PREFERENCE_STEP_3)
+      } catch (e) {
+         console.error(e)
+      }
    }
 
    return (
@@ -43,6 +54,7 @@ const PreferenceStep2 = () => {
                onPress={handlePress}
                label={'Save preferences'}
                isDisabled={isDisabled}
+               loading={isLoading}
             />
          </PreferenceButtonWrapper>
       </PreferenceStep2Container>

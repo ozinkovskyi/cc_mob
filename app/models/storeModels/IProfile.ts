@@ -2,6 +2,7 @@ export interface ProfileData {
    username?: string
    avatar?: string
    bio?: string
+   preference?: string[]
 }
 
 export interface IProfileState {

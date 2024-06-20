@@ -16,6 +16,7 @@ import {
    deleteConversations,
    getAllConversations,
    getInterlocutorsOptions,
+   getPreferenceOptions,
    postPinConversation,
    unPinConversation,
 } from '../../services/api/conversationApi'
@@ -92,6 +93,26 @@ export const getConversationsOptions = createAsyncThunk(
       }
    }
 )
+
+export const getConversationPreferenceOptions = createAsyncThunk(
+   'conversation/getConversationPreferenceOptions',
+   async (preference: string[], { rejectWithValue }) => {
+      try {
+         const response = await getPreferenceOptions(preference)
+         return response.data
+      } catch (e: any) {
+         if (e.status === 400) {
+            return rejectWithValue(e.data.message)
+         }
+
+         if (e instanceof Error) {
+            return rejectWithValue(e.message)
+         }
+         return rejectWithValue('An unknown error occurred')
+      }
+   }
+)
+
 export const addConversation = createAsyncThunk(
    'conversation/addConversation',
    async (interlocutor: IInterlocutorOption, { rejectWithValue }) => {
@@ -290,6 +311,32 @@ const conversationSlice = createSlice({
          )
          .addCase(
             getConversationsOptions.rejected,
+            (state, action: PayloadAction<any>) => {
+               state.loading = false
+               state.addStatus = FAILED
+               state.error = action.payload
+               state.options = []
+            }
+         )
+         .addCase(getConversationPreferenceOptions.pending, state => {
+            state.loading = true
+            state.addStatus = LOADING
+            state.error = null
+         })
+         .addCase(
+            getConversationPreferenceOptions.fulfilled,
+            (state, action: PayloadAction<any>) => {
+               const options = action.payload.reduce(
+                  (acc, interest) => acc.concat(interest.options),
+                  []
+               )
+               state.loading = false
+               state.addStatus = SUCCEEDED
+               state.options = [...options]
+            }
+         )
+         .addCase(
+            getConversationPreferenceOptions.rejected,
             (state, action: PayloadAction<any>) => {
                state.loading = false
                state.addStatus = FAILED
