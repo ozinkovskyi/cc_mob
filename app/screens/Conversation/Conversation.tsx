@@ -11,6 +11,7 @@ import { RouteProp, useRoute } from '@react-navigation/native'
 import { RootStackParamList } from '../../models/navigation'
 import { fetchLikedMessages } from '../../store/slices/likedSlice'
 import {
+   ImageContainer,
    KeyboardAvoidingContainer,
    MessageScrollContainer,
    TypingIndicatorContainer,
@@ -21,6 +22,7 @@ import { useScrollToRef } from '../../utils/hooks/useScrollToRef'
 import SearchBar from '../../components/SearchBar/SearchBar'
 import Message from '../../components/Message/Message'
 import TypingIndicator from '../../components/TypingIndicator/TypingIndicator'
+import bgImg from '../../assets/img/bg_dialogs.png'
 
 type ConversationScreenRouteProp = RouteProp<RootStackParamList, 'CONVERSATION'>
 
@@ -60,32 +62,34 @@ const Conversation = () => {
          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
          keyboardVerticalOffset={Platform.OS === 'ios' ? 70 : 0}
       >
-         <MessageScrollContainer
-            ref={scrollViewRef}
-            onContentSizeChange={handleContentSizeChange}
-         >
-            {list.map(msg => (
-               <Message
-                  key={msg.id}
-                  message={msg}
-                  createScrollRef={createRef}
+         <ImageContainer source={bgImg}>
+            <MessageScrollContainer
+               ref={scrollViewRef}
+               onContentSizeChange={handleContentSizeChange}
+            >
+               {list.map(msg => (
+                  <Message
+                     key={msg.id}
+                     message={msg}
+                     createScrollRef={createRef}
+                  />
+               ))}
+               {interlocutorLoading ? (
+                  <TypingIndicatorContainer>
+                     <TypingIndicator />
+                  </TypingIndicatorContainer>
+               ) : null}
+            </MessageScrollContainer>
+            {isSearch ? (
+               <SearchBar
+                  scrollViewRef={scrollViewRef}
+                  scrollToRef={scrollToRef}
+                  list={list}
                />
-            ))}
-            {interlocutorLoading ? (
-               <TypingIndicatorContainer>
-                  <TypingIndicator />
-               </TypingIndicatorContainer>
-            ) : null}
-         </MessageScrollContainer>
-         {isSearch ? (
-            <SearchBar
-               scrollViewRef={scrollViewRef}
-               scrollToRef={scrollToRef}
-               list={list}
-            />
-         ) : (
-            <ConversationInput conversationId={conversationId} />
-         )}
+            ) : (
+               <ConversationInput conversationId={conversationId} />
+            )}
+         </ImageContainer>
       </KeyboardAvoidingContainer>
    )
 }

@@ -14,7 +14,6 @@ import {
    setIsDisabled,
    setOnSubmitCallback,
 } from '../../../../store/slices/conversationSlice'
-import bgImg from '../../../../assets/img/bg3.png'
 import {
    ImageContainer,
    InputTitleContainer,
@@ -105,7 +104,7 @@ const NameSearch = ({ navigation }) => {
 
    return (
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-         <ImageContainer source={bgImg}>
+         <ImageContainer>
             <NameSearchContainer>
                <NameSearchFormContainer>
                   <Controller

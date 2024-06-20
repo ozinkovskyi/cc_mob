@@ -33,6 +33,7 @@ export const ConversationInputContainer = styled(Animated.View)`
    padding: 10px 0 40px 10px;
    min-height: 85px;
    position: relative;
+   background: ${theme.colors.background};
 `
 
 export const SendIconContainer = styled(Animated.View)`

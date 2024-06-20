@@ -4,6 +4,7 @@ import theme from '../../../../../../theme'
 
 export const InterlocutorsListWrapper = styled(View)`
    width: 100%;
+   margin: 0 0 120px 0;
 `
 export const InterlocutorsListContainer = styled(ScrollView)`
    width: 100%;
