@@ -12,7 +12,6 @@ import {
    selectCreateConversationIsDisabled,
 } from '../../../../store/slices/conversationSlice'
 import { useAppDispatch, useAppSelector } from '../../../../hooks'
-import { SCREENS_NAME } from '../../../../../constants'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../../../models/navigation'
 import { clearError } from '../../../../store/slices/userSlice'
@@ -27,9 +26,7 @@ const CreateConversationHeaderStep2 = memo(() => {
    const handlePress = async () => {
       try {
          if (!isDisabled && callback && !err) {
-            const test = await callback()
-            console.log(test, '<<<<<<TEST')
-            await navigation.navigate(SCREENS_NAME.CREATE_CONVERSATION_STEP_3)
+            callback()
          }
       } catch (error) {
          console.error('Error search name:', error)
@@ -40,7 +37,6 @@ const CreateConversationHeaderStep2 = memo(() => {
       dispatch(clearError())
    }, [dispatch])
 
-   console.log(err, '<<<<<ERROR')
    return (
       <>
          <CreateConversationHeaderContainer>

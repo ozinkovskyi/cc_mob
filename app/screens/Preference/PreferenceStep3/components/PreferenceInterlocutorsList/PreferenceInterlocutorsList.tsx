@@ -16,7 +16,6 @@ import { ErrorText } from '../../../../CreateConversation/Step3/components/Found
 const PreferenceInterlocutorsList = () => {
    const options = useAppSelector(getOptionsList)
    const error = useAppSelector(selectConversationError)
-   console.log(error, 'error')
    return (
       <InterlocutorsListWrapper>
          <InterlocutorsListTitle>

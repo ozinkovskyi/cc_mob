@@ -70,7 +70,7 @@ const NameSearch = ({ navigation }) => {
                navigation.navigate(SCREENS_NAME.CREATE_CONVERSATION_STEP_3)
             }
          } catch (e) {
-            setError('description', {
+            setError('name', {
                type: 'manual',
                message: e || 'An unexpected error occurred',
             })
@@ -81,8 +81,6 @@ const NameSearch = ({ navigation }) => {
    }, [dispatch, handleSubmit, navigation, setError, isValid, setValue])
 
    useEffect(() => {
-      console.log(isDirty, '<<<isDirty')
-      console.log(isValid, '<<<isValid')
       if (isDirty) {
          dispatch(setIsDisabled(false))
       }
@@ -117,7 +115,16 @@ const NameSearch = ({ navigation }) => {
                            label="Name"
                            value={value}
                            onBlur={onBlur}
-                           onChangeText={onChange}
+                           onChangeText={value => {
+                              onChange(value)
+                              if (errors.name) {
+                                 setError('name', {
+                                    type: 'manual',
+                                    message: '',
+                                 })
+                                 dispatch(clearError())
+                              }
+                           }}
                            autoCapitalize="none"
                            error={!!errors.name}
                            activeOutlineColor={theme.colors.accent}
@@ -127,14 +134,10 @@ const NameSearch = ({ navigation }) => {
                         />
                      )}
                   />
-                  {errors.name ? (
-                     <ErrorFormText>{errors.name.message}</ErrorFormText>
-                  ) : (
-                     <InputTitleContainer>
-                        Enter the first and last name or nickname of the person
-                        you want to communicate with.
-                     </InputTitleContainer>
-                  )}
+                  <InputTitleContainer>
+                     Enter the first and last name or nickname of the person you
+                     want to communicate with.
+                  </InputTitleContainer>
                   <Controller
                      name="description"
                      control={control}
@@ -152,8 +155,8 @@ const NameSearch = ({ navigation }) => {
                         />
                      )}
                   />
-                  {errors.description ? (
-                     <ErrorFormText>{errors.description.message}</ErrorFormText>
+                  {errors.name ? (
+                     <ErrorFormText>{errors.name.message}</ErrorFormText>
                   ) : (
                      <InputTitleContainer>
                         For optimal search results, please provide a description

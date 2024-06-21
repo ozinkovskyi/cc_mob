@@ -4,5 +4,5 @@ import { Text } from 'react-native'
 
 export const ErrorFormText = styled(Text)`
    color: ${theme.colors.error};
-   margin: 0 0 6px 16px;
+   margin: 0 0 6px 0;
 `
