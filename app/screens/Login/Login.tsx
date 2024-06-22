@@ -22,6 +22,7 @@ import {
 } from './styled'
 import { useFocusEffect } from '@react-navigation/native'
 import AsyncStorage from '@react-native-async-storage/async-storage'
+import { useTranslation } from 'react-i18next'
 
 const Login = ({ navigation }) => {
    const [showPassword, setShowPassword] = useState<boolean>(false)
@@ -29,14 +30,15 @@ const Login = ({ navigation }) => {
    const loading = useAppSelector(selectLoading)
    const error = useAppSelector(selectError)
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
 
    const validationSchema = Yup.object().shape({
       email: Yup.string()
-         .email('Invalid email format')
-         .required('Email is required'),
+         .email(t('validation_messages.invalidEmailFormat'))
+         .required(t('validation_messages.required')),
       password: Yup.string()
-         .min(8, 'Password must be at least 8 characters')
-         .required('Password is required'),
+         .min(8, t('validation_messages.passLength', { count: 8 }))
+         .required(t('validation_messages.required')),
    })
 
    const {
@@ -117,7 +119,7 @@ const Login = ({ navigation }) => {
                render={({ field: { onChange, onBlur, value } }) => (
                   <FormInput
                      mode={'outlined'}
-                     label="Email"
+                     label={t('common.email')}
                      accessibilityLabel={'Email'}
                      value={value}
                      onBlur={onBlur}
@@ -141,7 +143,7 @@ const Login = ({ navigation }) => {
                render={({ field: { onChange, onBlur, value } }) => (
                   <FormInput
                      mode={'outlined'}
-                     label="Password"
+                     label={t('common.password')}
                      accessibilityLabel={'Password'}
                      value={value}
                      onBlur={onBlur}
@@ -168,21 +170,22 @@ const Login = ({ navigation }) => {
                   navigation.navigate(SCREENS_NAME.RECOVERY_PASSWORD)
                }
             >
-               Forgot your password?
+               {t('screens.login.forgotPass')}
             </ForgotPassContainer>
             <Link>
-               How to Be Closer?{'  '}
+               {t('screens.login.howTo')}
+               {'  '}
                <LinkText
                   onPress={() => navigation.navigate(SCREENS_NAME.SIGNUP)}
                >
-                  Create an account
+                  {t('screens.login.createAccount')}
                </LinkText>
             </Link>
          </LoginFormContainer>
          <BtnWrapper>
             <Button
                onPress={handleSubmit(onSubmit)}
-               title={'Continue'}
+               title={t('screens.login.btn')}
                loading={loading}
                borderRadius={'14'}
             />

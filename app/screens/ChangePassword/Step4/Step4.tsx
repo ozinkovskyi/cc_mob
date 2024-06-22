@@ -20,6 +20,7 @@ import {
    setOnSubmitCallback,
 } from '../../../store/slices/passSlice'
 import Toast from 'react-native-toast-message'
+import { useTranslation } from 'react-i18next'
 
 interface FormFields {
    hint: string
@@ -31,6 +32,7 @@ const Step4 = () => {
    const dispatch = useAppDispatch()
    const { dismissKeyboard } = useOutsideClick()
    const { newPassword } = useAppSelector(selectPasswordStates)
+   const { t } = useTranslation()
 
    const validationSchema = Yup.object({
       hint: Yup.string(),
@@ -56,7 +58,7 @@ const Step4 = () => {
 
    useEffect(() => {
       dispatch(setIsDisabled(false))
-   }, [])
+   }, [dispatch])
 
    useEffect(() => {
       const onSubmit = async ({ hint }: FormFields) => {
@@ -69,7 +71,7 @@ const Step4 = () => {
             setTimeout(() => {
                Toast.show({
                   type: 'success',
-                  text1: 'Password successfully changed',
+                  text1: t('toast_messages.password_changed'),
                   position: 'bottom',
                   visibilityTime: 1000,
                })
@@ -97,8 +99,7 @@ const Step4 = () => {
          <Step4Container>
             <Step4FormContainer>
                <Step4InputText>
-                  Provide a hint: enter a reminder to help you recall your
-                  password if needed
+                  {t('screens.change_password.hint_4')}
                </Step4InputText>
                <Controller
                   name="hint"
@@ -107,7 +108,7 @@ const Step4 = () => {
                   render={({ field: { onChange, onBlur, value } }) => (
                      <FormInput
                         mode={'outlined'}
-                        label="Hint (optional)"
+                        label={t('screens.change_password.hint_optional')}
                         accessibilityLabel={'Hint (optional)'}
                         value={value}
                         onBlur={onBlur}

@@ -9,12 +9,14 @@ import { Row, SettingsContainer, SettingsTitle } from './styled'
 import SettingsLinks from '../../components/Settings/SettingsLinks/SettingsLinks'
 import SettingsList from '../../components/Settings/SettingsList/SettingsList'
 import { isAuthenticated } from '../../services/authService'
+import { useTranslation } from 'react-i18next'
 
 const Settings = () => {
    const [isAuth, setIsAuth] = useState<boolean>(false)
    const dispatch = useAppDispatch()
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
    const loading = useAppSelector(selectLoading)
+   const { t } = useTranslation()
 
    const handleLogout = async () => {
       try {
@@ -41,14 +43,14 @@ const Settings = () => {
    return (
       <SettingsContainer>
          <Row>
-            <SettingsTitle>Settings</SettingsTitle>
+            <SettingsTitle>{t('screens.settings.title')}</SettingsTitle>
             <SettingsList />
             <SettingsLinks />
          </Row>
 
          <Button
             onPress={handleLogout}
-            title={'Log Out'}
+            title={t('screens.settings.logoutBtn')}
             loading={loading}
             borderRadius={'14'}
          />

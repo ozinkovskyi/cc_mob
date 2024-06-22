@@ -13,12 +13,15 @@ import {
 } from '../../../../store/slices/userSlice'
 import { useAppDispatch, useAppSelector } from '../../../../hooks'
 import AsyncStorage from '@react-native-async-storage/async-storage'
+import { useTranslation } from 'react-i18next'
 
 const HomeButtons = () => {
    const [isOpen, setIsOpen] = useState(false)
    const loading = useAppSelector(selectLoading)
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
+
    const handleAppleSignIn = async () => {
       try {
          const { identityToken, fullName } =
@@ -52,12 +55,12 @@ const HomeButtons = () => {
       //TODO:: implement google auth
       // { title: 'Other options', icon: '', onPress: () => setIsOpen(true) },
       {
-         title: 'Continue with Email',
+         title: t('home.emailBtn'),
          icon: emailIco,
          onPress: () => navigation.navigate(SCREENS_NAME.SIGNUP),
       },
       {
-         title: 'Continue with Apple',
+         title: t('home.appleBtn'),
          icon: appleIco,
          onPress: handleAppleSignIn,
       },

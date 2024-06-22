@@ -1,14 +1,14 @@
 import React from 'react'
 import { LikedEmptyContainer, LikedEmptyText, LikedEmptyTitle } from './styled'
+import { useTranslation } from 'react-i18next'
 
 const LikedEmpty = () => {
+   const { t } = useTranslation()
+
    return (
       <LikedEmptyContainer>
-         <LikedEmptyTitle>Currently empty here</LikedEmptyTitle>
-         <LikedEmptyText>
-            To add a message to Liked, simply press and hold on the message,
-            then select 'To Liked' from the context menu
-         </LikedEmptyText>
+         <LikedEmptyTitle>{t('screens.liked.empty.title')}</LikedEmptyTitle>
+         <LikedEmptyText>{t('screens.liked.empty.subtitle')}</LikedEmptyText>
       </LikedEmptyContainer>
    )
 }

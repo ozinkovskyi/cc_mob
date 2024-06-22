@@ -28,6 +28,7 @@ import GuidedTour from '../screens/GuidedTour/GuidedTour'
 import PreferenceStep1 from '../screens/Preference/PreferenceStep1/PreferenceStep1'
 import PreferenceStep2 from '../screens/Preference/PreferenceStep2/PreferenceStep2'
 import PreferenceStep3 from '../screens/Preference/PreferenceStep3/PreferenceStep3'
+import RecoveryPassHeader from '../components/Header/RecoveryPassHeader/RecoveryPassHeader'
 
 export const routes: IRoute[] = [
    {
@@ -50,7 +51,7 @@ export const routes: IRoute[] = [
       name: SCREENS_NAME.RECOVERY_PASSWORD,
       component: RecoveryPassword,
       options: {
-         title: 'Password recovery',
+         header: () => <RecoveryPassHeader />,
          headerStyle: {
             backgroundColor: theme.colors.background,
          },
@@ -114,8 +115,6 @@ export const routes: IRoute[] = [
       component: Step1,
       options: {
          header: () => <ChangePasswordHeader />,
-
-         title: 'Change Password',
          headerStyle: {
             backgroundColor: theme.colors.background,
          },
@@ -132,8 +131,6 @@ export const routes: IRoute[] = [
       name: SCREENS_NAME.CHANGE_PASSWORD_STEP_2,
       options: {
          header: () => <ChangePasswordHeader />,
-
-         title: 'Change Password',
          headerStyle: {
             backgroundColor: theme.colors.background,
          },
@@ -150,8 +147,6 @@ export const routes: IRoute[] = [
       component: Step3,
       options: {
          header: () => <ChangePasswordHeader />,
-
-         title: 'Change Password',
          headerStyle: {
             backgroundColor: theme.colors.background,
          },
@@ -168,8 +163,6 @@ export const routes: IRoute[] = [
       component: Step4,
       options: {
          header: () => <ChangePasswordHeader />,
-
-         title: 'Change Password',
          headerStyle: {
             backgroundColor: theme.colors.background,
          },
@@ -204,7 +197,6 @@ export const routes: IRoute[] = [
       component: ReportBug,
       options: {
          header: () => <ReportBugHeader />,
-         title: 'Report Bug',
          headerStyle: {
             backgroundColor: theme.colors.surface,
          },
@@ -262,7 +254,6 @@ export const routes: IRoute[] = [
       component: Conversation,
       options: {
          header: () => <ConversationHeader />,
-         title: 'Conversation',
          headerStyle: {
             backgroundColor: theme.colors.surface,
          },

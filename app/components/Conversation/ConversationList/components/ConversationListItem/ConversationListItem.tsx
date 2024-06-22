@@ -36,6 +36,7 @@ import {
 } from './styled'
 import { openModal } from '../../../../../store/slices/modalSlice.ts'
 import { clearMessages } from '../../../../../store/slices/messageSlice'
+import { useTranslation } from 'react-i18next'
 
 interface Props {
    conversation: IConversation
@@ -58,6 +59,7 @@ const ConversationListItem: React.FC<Props> = memo(
       const pinnedConversation = useAppSelector(getPinnedConversation)
       const isEdit = useAppSelector(getIsEdit)
       const { label } = stringAvatar(name)
+      const { t } = useTranslation()
 
       const handlePress = () => {
          dispatch(clearMessages())
@@ -79,8 +81,8 @@ const ConversationListItem: React.FC<Props> = memo(
                isVisible: true,
                type: ModalTypes.DELETE_CONVERSATION,
                onPress: handleDelete,
-               title: 'Delete Chat',
-               text: `Are you sure you want to delete the chat with ${name}?`,
+               title: t('modals.delete_chat.title'),
+               text: t('modals.delete_chat.subtitle', { name }),
             })
          )
          dispatch(selectInterlocutor({ name, description, id }))

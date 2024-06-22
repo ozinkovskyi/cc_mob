@@ -14,7 +14,7 @@ import {
    fetchLikedMessages,
 } from '../../../../../../store/slices/likedSlice'
 import { getSelectedInterlocutorName } from '../../../../../../store/slices/conversationSlice'
-import { CONTEXT_MENU_LABELS, ModalTypes } from '../../../../../../../constants'
+import { ModalTypes } from '../../../../../../../constants'
 import {
    ActiveMessageWrapper,
    BlurWrapper,
@@ -23,6 +23,7 @@ import {
    MessageContextWrapper,
 } from './styled'
 import { copyIco, deleteSmallIco, followIco } from '../../../../../Svg/SvgIcons'
+import { useTranslation } from 'react-i18next'
 
 const MessageContext = ({ onClose, style, messageProps }) => {
    const { isLiked, messageRef, messageStyle, ...props } = messageProps
@@ -34,12 +35,12 @@ const MessageContext = ({ onClose, style, messageProps }) => {
    } = useAppSelector(getSelectedMessage) || {}
    const interlocutor_name = useAppSelector(getSelectedInterlocutorName)
    const dispatch = useAppDispatch()
-
+   const { t } = useTranslation()
    const handleCopy = () => {
       Clipboard.setStringAsync(props.text).then(() => {
          Toast.show({
             type: 'success',
-            text1: 'Copied',
+            text1: t('toast_messages.copied'),
             position: 'bottom',
             visibilityTime: 1500,
          })
@@ -60,7 +61,7 @@ const MessageContext = ({ onClose, style, messageProps }) => {
       ).then(() => dispatch(fetchLikedMessages()))
       Toast.show({
          type: 'success',
-         text1: 'Forwarded to Liked',
+         text1: t('toast_messages.forwarded_to_liked'),
          position: 'bottom',
          visibilityTime: 1000,
       })
@@ -92,13 +93,13 @@ const MessageContext = ({ onClose, style, messageProps }) => {
 
    const menuItems = [
       {
-         label: CONTEXT_MENU_LABELS.LIKE,
+         label: t('common.to_liked'),
          icon: followIco,
          onPress: handleLike,
       },
-      { label: CONTEXT_MENU_LABELS.COPY, icon: copyIco, onPress: handleCopy },
+      { label: t('common.copy'), icon: copyIco, onPress: handleCopy },
       {
-         label: CONTEXT_MENU_LABELS.DELETE,
+         label: t('common.delete'),
          icon: deleteSmallIco,
          onPress: openDeleteModal,
       },
@@ -118,7 +119,10 @@ const MessageContext = ({ onClose, style, messageProps }) => {
                style={style}
             >
                {menuItems.map(({ label, icon, onPress }, index) => {
-                  if (messageProps.role === 'user' && label === 'To liked') {
+                  if (
+                     messageProps.role === 'user' &&
+                     label === t('common.to_liked')
+                  ) {
                      return null
                   }
 

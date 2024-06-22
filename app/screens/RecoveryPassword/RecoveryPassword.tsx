@@ -17,15 +17,17 @@ import {
 import { checkMail } from '../../services/api/userApi'
 import { SCREENS_NAME } from '../../../constants'
 import Toast from 'react-native-toast-message'
+import { useTranslation } from 'react-i18next'
 
 const RecoveryPassword = ({ navigation }) => {
    const focusRef = useRef(null)
    const loading = useAppSelector(selectLoading)
+   const { t } = useTranslation()
 
    const validationSchema = Yup.object().shape({
       email: Yup.string()
-         .email('Invalid email format')
-         .required('Email is required'),
+         .email(t('validation_messages.invalidEmailFormat'))
+         .required(t('validation_messages.required')),
    })
 
    const {
@@ -49,7 +51,7 @@ const RecoveryPassword = ({ navigation }) => {
                      setTimeout(() => {
                         Toast.show({
                            type: 'success',
-                           text1: 'The reset link sent to your email',
+                           text1: t('toast_messages.reset_link'),
                            position: 'bottom',
                            visibilityTime: 1000,
                         })
@@ -84,7 +86,7 @@ const RecoveryPassword = ({ navigation }) => {
                render={({ field: { onChange, onBlur, value } }) => (
                   <FormInput
                      mode={'outlined'}
-                     label="Email"
+                     label={t('common.email')}
                      accessibilityLabel={'Email'}
                      value={value}
                      onBlur={onBlur}
@@ -101,15 +103,12 @@ const RecoveryPassword = ({ navigation }) => {
             {errors.email && (
                <ErrorFormText>{errors.email.message}</ErrorFormText>
             )}
-            <HintText>
-               We will send you an email with instructions to reset your
-               password.
-            </HintText>
+            <HintText>{t('screens.recovery_pass.hint')}</HintText>
          </RecoveryPassFormContainer>
          <BtnWrapper>
             <Button
                onPress={handleSubmit(onSubmit)}
-               title={'Send'}
+               title={t('common.send')}
                loading={loading}
                borderRadius={'14'}
             />

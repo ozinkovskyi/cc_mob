@@ -6,15 +6,21 @@ import {
    getConversationFilteredList,
    getSearchText,
 } from '../../../store/slices/searchSlice'
-import { selectConversationLoading } from '../../../store/slices/conversationSlice'
+import {
+   getConversationsList,
+   selectConversationLoading,
+} from '../../../store/slices/conversationSlice'
 import { ConversationListContainer, SearchEmptyState } from './styled'
 import ChatsSkeleton from '../../Skeletons/ChatsSkeleton/ChatsSkeleton'
+import { useTranslation } from 'react-i18next'
 
 const ConversationsList = memo(() => {
    const [openSwipeableId, setOpenSwipeableId] = useState(null)
    const filteredList = useAppSelector(getConversationFilteredList)
+   const list = useAppSelector(getConversationsList)
    const loading = useAppSelector(selectConversationLoading)
    const searchText = useAppSelector(getSearchText)
+   const { t } = useTranslation()
 
    const handleSwipeableOpen = useCallback(
       id => {
@@ -29,9 +35,8 @@ const ConversationsList = memo(() => {
       if (loading && !filteredList.length) {
          return <ChatsSkeleton />
       }
-
-      if (searchText && !filteredList.length) {
-         return <SearchEmptyState>No search results found</SearchEmptyState>
+      if (searchText && !filteredList.length && list.length) {
+         return <SearchEmptyState>{t('search.empty')}</SearchEmptyState>
       }
 
       return filteredList.map(conversation => (
@@ -42,9 +47,17 @@ const ConversationsList = memo(() => {
             isOpen={openSwipeableId === conversation.id}
          />
       ))
-   }, [filteredList, searchText, loading, handleSwipeableOpen, openSwipeableId])
+   }, [
+      loading,
+      filteredList,
+      searchText,
+      list.length,
+      t,
+      openSwipeableId,
+      handleSwipeableOpen,
+   ])
 
-   if (!loading && !filteredList.length) {
+   if (!loading && !filteredList.length && !list.length) {
       return <ConversationEmptyState />
    }
 

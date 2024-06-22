@@ -5,14 +5,16 @@ import {
    PrivacyAndSecurityTitle,
 } from './styled'
 import BackButton from '../BackButton/BackButton'
+import { useTranslation } from 'react-i18next'
 
 const PrivacyAndSecurityHeader = memo(() => {
+   const { t } = useTranslation()
    return (
       <>
          <PrivacyAndSecurityHeaderContainer>
-            <BackButton label="Back" isArrow />
+            <BackButton label={t('common.back')} isArrow />
             <PrivacyAndSecurityTitle>
-               Privacy and Security
+               {t('screens.settings.list.privacy_and_security')}
             </PrivacyAndSecurityTitle>
          </PrivacyAndSecurityHeaderContainer>
          <PrivacyAndSecurityHeaderLine />

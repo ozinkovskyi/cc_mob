@@ -12,67 +12,20 @@ import styled from 'styled-components/native'
 import { getSvgIco } from './BottomNavigationBarIcons'
 import ChatHeader from '../../components/Header/ChatHeader/ChatHeader'
 import LikedHeader from '../../components/Header/LikedHeader/LikedHeader'
-
-const Tab = createBottomTabNavigator()
-
-const tabScreens: ITab[] = [
-   {
-      name: SCREENS_NAME.LIKED,
-      component: Liked,
-      options: {
-         headerTitle: () => <LikedHeader />,
-         title: 'Liked',
-         headerStyle: {
-            backgroundColor: theme.colors.background,
-         },
-         headerTitleStyle: {
-            fontWeight: 'bold',
-         },
-      },
-   },
-   {
-      name: SCREENS_NAME.CHATS,
-      component: Chats,
-      options: {
-         headerTitle: () => <ChatHeader />,
-         title: 'Chats',
-         headerStyle: {
-            backgroundColor: theme.colors.background,
-            height: 155,
-         },
-         headerShadowVisible: false,
-      },
-   },
-   {
-      name: SCREENS_NAME.SETTINGS,
-      component: Settings,
-      options: {
-         title: 'Settings',
-         headerStyle: {
-            backgroundColor: theme.colors.background,
-         },
-         headerTintColor: theme.colors.background,
-         headerTitleStyle: {
-            fontWeight: 'bold',
-         },
-         headerShadowVisible: false,
-      },
-   },
-]
-
-const ICON_NAV_NAMES = {
-   [SCREENS_NAME.LIKED]: {
-      default: 'heartIco',
-      focused: 'heartOutlineIco',
-   },
-   [SCREENS_NAME.CHATS]: { default: 'chatIco', focused: 'chatOutlineIco' },
-   [SCREENS_NAME.SETTINGS]: {
-      default: 'settingsOutlineIco',
-      focused: 'settingsIco',
-   },
-}
+import { useTranslation } from 'react-i18next'
 
 const getTabBarIcon = ({ name }, isFocused = false) => {
+   const ICON_NAV_NAMES = {
+      [SCREENS_NAME.LIKED]: {
+         default: 'heartIco',
+         focused: 'heartOutlineIco',
+      },
+      [SCREENS_NAME.CHATS]: { default: 'chatIco', focused: 'chatOutlineIco' },
+      [SCREENS_NAME.SETTINGS]: {
+         default: 'settingsOutlineIco',
+         focused: 'settingsIco',
+      },
+   }
    const iconName = ICON_NAV_NAMES[name] || { default: '', focused: '' }
    return () => getSvgIco(isFocused ? iconName.focused : iconName.default)
 }
@@ -105,6 +58,52 @@ const BlurWrapper = styled(BlurView)`
 `
 
 const BottomNavigationBar = () => {
+   const Tab = createBottomTabNavigator()
+   const { t } = useTranslation()
+   const tabScreens: ITab[] = [
+      {
+         name: SCREENS_NAME.LIKED,
+         component: Liked,
+         options: {
+            headerTitle: () => <LikedHeader />,
+            title: t('bottom_navigation.liked'),
+            headerStyle: {
+               backgroundColor: theme.colors.background,
+            },
+            headerTitleStyle: {
+               fontWeight: 'bold',
+            },
+         },
+      },
+      {
+         name: SCREENS_NAME.CHATS,
+         component: Chats,
+         options: {
+            headerTitle: () => <ChatHeader />,
+            title: t('bottom_navigation.chats'),
+            headerStyle: {
+               backgroundColor: theme.colors.background,
+               height: 155,
+            },
+            headerShadowVisible: false,
+         },
+      },
+      {
+         name: SCREENS_NAME.SETTINGS,
+         component: Settings,
+         options: {
+            title: t('bottom_navigation.settings'),
+            headerStyle: {
+               backgroundColor: theme.colors.background,
+            },
+            headerTintColor: theme.colors.background,
+            headerTitleStyle: {
+               fontWeight: 'bold',
+            },
+            headerShadowVisible: false,
+         },
+      },
+   ]
    return (
       <BlurWrapper intensity={120} tint={'light'}>
          <Tab.Navigator

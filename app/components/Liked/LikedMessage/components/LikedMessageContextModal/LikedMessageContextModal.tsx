@@ -5,11 +5,7 @@ import { useAppDispatch, useAppSelector } from '../../../../../hooks'
 import * as Clipboard from 'expo-clipboard'
 import Toast from 'react-native-toast-message'
 import LikedMessageContent from '../LikedMessageContent/LikedMessageContent'
-import {
-   CONTEXT_MENU_LABELS,
-   ModalTypes,
-   ROLES,
-} from '../../../../../../constants'
+import { ModalTypes, ROLES } from '../../../../../../constants'
 import {
    ActiveMessageWrapper,
    BlurWrapper,
@@ -23,6 +19,7 @@ import {
    removeLikedMessage,
 } from '../../../../../store/slices/likedSlice'
 import { openModal } from '../../../../../store/slices/modalSlice.ts'
+import { useTranslation } from 'react-i18next'
 
 const LikedMessageContextModal = ({
    visible,
@@ -33,6 +30,7 @@ const LikedMessageContextModal = ({
    const { messageRef, messageStyle, ...props } = messageProps
    const dispatch = useAppDispatch()
    const likedId = useAppSelector(getSelectedLikedMessageId)
+   const { t } = useTranslation()
 
    if (!visible) return null
 
@@ -40,7 +38,7 @@ const LikedMessageContextModal = ({
       Clipboard.setStringAsync(props.text).then(() => {
          Toast.show({
             type: 'success',
-            text1: 'Copied',
+            text1: t('toast_messages.copied'),
             position: 'bottom',
             visibilityTime: 1000,
          })
@@ -69,9 +67,9 @@ const LikedMessageContextModal = ({
    }
 
    const menuItems = [
-      { label: CONTEXT_MENU_LABELS.COPY, icon: copyIco, onPress: handleCopy },
+      { label: t('common.copy'), icon: copyIco, onPress: handleCopy },
       {
-         label: CONTEXT_MENU_LABELS.DELETE,
+         label: t('common.delete'),
          icon: deleteSmallIco,
          onPress: openDeleteModal,
       },
@@ -99,7 +97,7 @@ const LikedMessageContextModal = ({
                   {menuItems.map(({ label, icon, onPress }, index) => {
                      if (
                         messageProps.role === ROLES.USER &&
-                        label === CONTEXT_MENU_LABELS.LIKE
+                        label === t('common.to_liked')
                      ) {
                         return null
                      }

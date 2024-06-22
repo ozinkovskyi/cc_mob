@@ -21,6 +21,7 @@ import { SCREENS_NAME } from '../../../constants'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../models/navigation'
 import { sendReport } from '../../services/api/userApi'
+import { useTranslation } from 'react-i18next'
 
 interface FormFields {
    title: string
@@ -32,9 +33,13 @@ const ReportBug = () => {
    const dispatch = useAppDispatch()
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
    const { dismissKeyboard } = useOutsideClick()
+   const { t } = useTranslation()
 
    const validationSchema = Yup.object({
-      title: Yup.string().max(30, 'Name can be at most 30 characters.'),
+      title: Yup.string().max(
+         30,
+         t('validation_messages.titleMaxLength', { count: 30 })
+      ),
       description: Yup.string(),
    })
 
@@ -96,7 +101,7 @@ const ReportBug = () => {
          <ReportBugContainer>
             <ReportBugFormContainer>
                <ReportBugInputText>
-                  Please detail your problem or provide feedback
+                  {t('screens.report_bug.hint')}
                </ReportBugInputText>
                <Controller
                   name="title"
@@ -105,7 +110,7 @@ const ReportBug = () => {
                   render={({ field: { onChange, onBlur, value } }) => (
                      <FormInput
                         mode={'outlined'}
-                        label="Title"
+                        label={t('common.title')}
                         accessibilityLabel={'title'}
                         value={value}
                         onBlur={onBlur}
@@ -129,7 +134,7 @@ const ReportBug = () => {
                   render={({ field: { onChange, onBlur, value } }) => (
                      <FormInput
                         mode={'outlined'}
-                        label="Description"
+                        label={t('common.description')}
                         accessibilityLabel={'description'}
                         value={value}
                         onBlur={onBlur}

@@ -27,6 +27,7 @@ import { openModal } from '../../store/slices/modalSlice.ts'
 import { ModalTypes, SCREENS_NAME } from '../../../constants'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../models/navigation'
+import { useTranslation } from 'react-i18next'
 
 interface FormFields {
    username: string
@@ -39,6 +40,7 @@ const Profile = () => {
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
    const { username, bio } = useAppSelector(selectProfile, shallowEqual)
    const { dismissKeyboard } = useOutsideClick()
+   const { t } = useTranslation()
    const validationSchema = Yup.object({
       username: Yup.string().max(30, 'Name can be at most 30 characters.'),
       bio: Yup.string(),
@@ -106,9 +108,8 @@ const Profile = () => {
             isVisible: true,
             type: ModalTypes.DELETE_PROFILE,
             onPress: handleDelete,
-            title: 'Delete Account',
-            text: `Are you sure you want to delete your account? All your conversations will be permanently deleted and cannot be recovered.
-`,
+            title: t('modals.delete_account.title'),
+            text: t('modals.delete_account.subtitle'),
          })
       )
    }
@@ -124,7 +125,7 @@ const Profile = () => {
                   render={({ field: { onChange, onBlur, value } }) => (
                      <FormInput
                         mode={'outlined'}
-                        label="Name"
+                        label={t('common.name')}
                         accessibilityLabel={'username'}
                         value={value}
                         onBlur={onBlur}
@@ -142,7 +143,7 @@ const Profile = () => {
                   <ErrorFormText>{errors.username.message}</ErrorFormText>
                )}
                <ProfileInputText>
-                  Enter your name and an optional profile photo
+                  {t('screens.profile.hint_1')}
                </ProfileInputText>
                <Controller
                   name="bio"
@@ -151,7 +152,7 @@ const Profile = () => {
                   render={({ field: { onChange, onBlur, value } }) => (
                      <FormInput
                         mode={'outlined'}
-                        label="Bio (optional)"
+                        label={t('screens.profile.bio_optional')}
                         accessibilityLabel={'bio (optional)'}
                         value={value}
                         onBlur={onBlur}
@@ -166,16 +167,13 @@ const Profile = () => {
                   <ErrorFormText>{errors.bio.message}</ErrorFormText>
                )}
                <ProfileInputText>
-                  Within your bio, kindly share what you'd like your
-                  conversation partner to learn about you. This will aid in
-                  delivering responses that are better tailored and more precise
-                  to your needs
+                  {t('screens.profile.hint_2')}
                </ProfileInputText>
             </ProfileFormContainer>
             <BtnWrapper>
                <Button
                   onPress={handleOpenModal}
-                  title={'Delete'}
+                  title={t('common.delete')}
                   borderRadius={'14'}
                   isDelete
                />

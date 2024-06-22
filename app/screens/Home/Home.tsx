@@ -12,19 +12,20 @@ import {
    HomeTitleContainer,
    Logo,
 } from './styled'
+import { useTranslation } from 'react-i18next'
 
 const Home = () => {
+   const { t } = useTranslation()
+
    return (
       <HomeContainer source={bgImg}>
          <Logo source={logo} />
          <HomeTitleContainer>
-            <HomeTitle> The AI chathub for engagement with</HomeTitle>
+            <HomeTitle>{t('home.title')}</HomeTitle>
             <AnimatedHomeBtn />
          </HomeTitleContainer>
          <HomeContentContainer>
-            <HomeSubtitle>
-               Create account or log in with options below
-            </HomeSubtitle>
+            <HomeSubtitle>{t('home.subtitle')}</HomeSubtitle>
             <HomeButtons />
             <PrivacyPolicy />
          </HomeContentContainer>

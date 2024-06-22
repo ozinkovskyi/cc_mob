@@ -1,17 +1,65 @@
 import { Animated } from 'react-native'
 import { useEffect, useRef, useState } from 'react'
-import { HERO_LABELS } from '../../../../../constants'
 import {
    AnimatedHomeBtnContainer,
    AnimatedHomeBtnText,
    GlowEffect,
 } from './styled'
+import { useTranslation } from 'react-i18next'
 
 const AnimatedHomeBtn = () => {
    const [currIndex, setCurrIndex] = useState(0)
    const fadeAnim = useRef(new Animated.Value(0)).current // Opacity animation
    const scaleAnim = useRef(new Animated.Value(1)).current
    const widthAnim = useRef(new Animated.Value(0)).current
+   const { t } = useTranslation()
+
+   const HERO_LABELS: string[] = [
+      t('home.hero_labels.influencers'),
+      t('home.hero_labels.artists'),
+      t('home.hero_labels.actors'),
+      t('home.hero_labels.musicians'),
+      t('home.hero_labels.youtubers'),
+      t('home.hero_labels.bloggers'),
+      t('home.hero_labels.entrepreneurs'),
+      t('home.hero_labels.athletes'),
+      t('home.hero_labels.authors'),
+      t('home.hero_labels.fashionIcons'),
+      t('home.hero_labels.models'),
+      t('home.hero_labels.chefs'),
+      t('home.hero_labels.politicians'),
+      t('home.hero_labels.activists'),
+      t('home.hero_labels.scientists'),
+      t('home.hero_labels.techInnovators'),
+      t('home.hero_labels.businessLeaders'),
+      t('home.hero_labels.professionalGamers'),
+      t('home.hero_labels.podcasters'),
+      t('home.hero_labels.dancers'),
+      t('home.hero_labels.photographers'),
+      t('home.hero_labels.filmDirectors'),
+      t('home.hero_labels.visualArtists'),
+      t('home.hero_labels.comedians'),
+      t('home.hero_labels.socialMediaStars'),
+      t('home.hero_labels.journalists'),
+      t('home.hero_labels.radioPersonalities'),
+      t('home.hero_labels.motivationalSpeakers'),
+      t('home.hero_labels.illustrators'),
+      t('home.hero_labels.graphicDesigners'),
+      t('home.hero_labels.djs'),
+      t('home.hero_labels.vloggers'),
+      t('home.hero_labels.stagePerformers'),
+      t('home.hero_labels.writers'),
+      t('home.hero_labels.cinematographers'),
+      t('home.hero_labels.fashionDesigners'),
+      t('home.hero_labels.makeupArtists'),
+      t('home.hero_labels.publicSpeakers'),
+      t('home.hero_labels.environmentalists'),
+      t('home.hero_labels.historicalFigures'),
+      t('home.hero_labels.fictionalCharacters'),
+      t('home.hero_labels.philanthropists'),
+      t('home.hero_labels.anyOfYourIdols'),
+   ]
+
    const updateContainerWidth = () => {
       const estimatedWidth = HERO_LABELS[currIndex].length * 10 + 47.5
       Animated.timing(widthAnim, {

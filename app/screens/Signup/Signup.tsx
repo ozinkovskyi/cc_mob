@@ -22,8 +22,10 @@ import {
    SignupFormContainer,
 } from './styled'
 import { useFocusEffect } from '@react-navigation/native'
+import { useTranslation } from 'react-i18next'
 
 const Signup = ({ navigation }) => {
+   const { t } = useTranslation()
    const dispatch = useAppDispatch()
    const [showPassword, setShowPassword] = useState<boolean>(false)
    const focusRef = useRef(null)
@@ -32,11 +34,11 @@ const Signup = ({ navigation }) => {
 
    const validationSchema = Yup.object().shape({
       email: Yup.string()
-         .email('Invalid email format')
-         .required('Email is required'),
+         .email(t('validation_messages.invalidEmailFormat'))
+         .required(t('validation_messages.required')),
       password: Yup.string()
-         .min(8, 'Password must be at least 8 characters')
-         .required('Password is required'),
+         .min(8, t('validation_messages.passLength', { count: 8 }))
+         .required(t('validation_messages.required')),
    })
 
    const {
@@ -109,7 +111,7 @@ const Signup = ({ navigation }) => {
                render={({ field: { onChange, onBlur, value } }) => (
                   <FormInput
                      mode={'outlined'}
-                     label="Email"
+                     label={t('common.email')}
                      value={value}
                      onBlur={onBlur}
                      onChangeText={onChange}
@@ -132,7 +134,7 @@ const Signup = ({ navigation }) => {
                render={({ field: { onChange, onBlur, value } }) => (
                   <FormInput
                      mode={'outlined'}
-                     label="Password"
+                     label={t('common.password')}
                      value={value}
                      onBlur={onBlur}
                      onChangeText={onChange}
@@ -155,14 +157,14 @@ const Signup = ({ navigation }) => {
                <ErrorFormText>{errors.password.message}</ErrorFormText>
             )}
             <HintContainer>
-               Password must contain at least 8 characters
+               {t('validation_messages.passLength', { count: 8 })}
             </HintContainer>
             <Link>
-               Already have an account?{' '}
+               {t('screens.signup.subtitle')}{' '}
                <LinkText
                   onPress={() => navigation.navigate(SCREENS_NAME.LOGIN)}
                >
-                  Login
+                  {t('screens.signup.loginLinkLabel')}
                </LinkText>
             </Link>
             <PrivacyPolicy />
@@ -170,7 +172,7 @@ const Signup = ({ navigation }) => {
          <BtnWrapper>
             <Button
                onPress={handleSubmit(onSubmit)}
-               title={'Continue'}
+               title={t('screens.signup.btn')}
                loading={loading}
                borderRadius={'14'}
             />

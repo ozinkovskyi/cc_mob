@@ -13,10 +13,12 @@ import { openModal } from '../../../../../../store/slices/modalSlice.ts'
 import { ModalTypes } from '../../../../../../../constants'
 import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
 import { ILikedMessage } from '../../../../../../models/storeModels/ILiked'
+import { useTranslation } from 'react-i18next'
 
 const LikeHeart = ({ messageId }) => {
    const likedMessages = useAppSelector(getLikedMessages)
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
 
    const findLikedMessageIdByMessageId = (
       likedMsg: ILikedMessage[],
@@ -57,8 +59,8 @@ const LikeHeart = ({ messageId }) => {
             isVisible: true,
             type: ModalTypes.DELETE_LIKED_FROM_MESSAGE,
             onPress: handleDeleteLiked,
-            title: 'Delete Liked',
-            text: 'Are you sure you want to delete this message from the liked list?',
+            title: t('modals.delete_liked.title'),
+            text: t('modals.delete_liked.subtitle'),
          })
       )
    }

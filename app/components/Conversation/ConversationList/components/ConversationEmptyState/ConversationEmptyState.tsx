@@ -7,15 +7,19 @@ import {
    EmptyStateTitle,
    ImageContainer,
 } from './styled'
+import { useTranslation } from 'react-i18next'
 
 const ConversationEmptyState = () => {
+   const { t } = useTranslation()
+
    return (
       <ConversationEmptyStateContainer>
          <ImageContainer source={rowImg} resizeMode="cover"></ImageContainer>
 
-         <EmptyStateTitle>It’s a bit empty here... </EmptyStateTitle>
+         <EmptyStateTitle>{t('screens.chats.empty.title')}</EmptyStateTitle>
          <EmptyStateSubtitle>
-            Tap the{'  '}
+            {t('screens.chats.empty.subtitle_1')}
+            {'  '}
             <Svg width="18" height="18" viewBox="0 0 18 18" fill="none">
                <G id="icon">
                   <Path
@@ -26,8 +30,7 @@ const ConversationEmptyState = () => {
                </G>
             </Svg>
             {'  '}
-            to start your fascinating {'\n'} journey in the world of 'Be {'>'}{' '}
-            Closer' {'\n'} with your favorite familiar faces.
+            {t('screens.chats.empty.subtitle_2')}
          </EmptyStateSubtitle>
       </ConversationEmptyStateContainer>
    )

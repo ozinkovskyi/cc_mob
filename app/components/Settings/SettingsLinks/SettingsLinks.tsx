@@ -3,8 +3,11 @@ import { SettingsLine, SettingsLinksContainer } from './styled'
 import { Linking } from 'react-native'
 import SettingsItem from '../SettingsItem/SettingsItem'
 import { LINKS } from '../../../../constants'
+import { useTranslation } from 'react-i18next'
 
 const SettingsLinks = () => {
+   const { t } = useTranslation()
+
    const openURL = url => {
       Linking.canOpenURL(url).then(supported => {
          if (supported) {
@@ -18,12 +21,12 @@ const SettingsLinks = () => {
    return (
       <SettingsLinksContainer>
          <SettingsItem
-            label={'Terms of use'}
+            label={t('screens.settings.list.terms_of_use')}
             onPress={() => openURL(LINKS.TERMS_AND_CONDITIONS)}
          />
          <SettingsLine />
          <SettingsItem
-            label={'Privacy Policy'}
+            label={t('screens.settings.list.privacy_policy')}
             onPress={() => openURL(LINKS.PRIVACY_POLICY)}
          />
       </SettingsLinksContainer>

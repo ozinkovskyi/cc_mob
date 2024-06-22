@@ -12,10 +12,12 @@ import {
 } from '../../../store/slices/profileSlice'
 import { useAppDispatch, useAppSelector } from '../../../hooks'
 import Toast from 'react-native-toast-message'
+import { useTranslation } from 'react-i18next'
 
 const ProfileHeader = memo(() => {
    const { callback, isDisabled } = useAppSelector(selectProfile)
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
    const handleDonePress = () => {
       if (callback && !isDisabled) {
          callback()
@@ -23,7 +25,7 @@ const ProfileHeader = memo(() => {
          setTimeout(() => {
             Toast.show({
                type: 'success',
-               text1: 'Profile successfully updated',
+               text1: t('toast_messages.profile_updated'),
                position: 'bottom',
                visibilityTime: 1000,
             })
@@ -33,10 +35,10 @@ const ProfileHeader = memo(() => {
    return (
       <>
          <ProfileHeaderContainer>
-            <BackButton label="Cancel" />
-            <ProfileTitle>Profile</ProfileTitle>
+            <BackButton label={t('common.cancel')} />
+            <ProfileTitle>{t('screens.profile.title')}</ProfileTitle>
             <AnimatedText onPress={handleDonePress} isDisabled={isDisabled}>
-               Done
+               {t('common.done')}
             </AnimatedText>
          </ProfileHeaderContainer>
          <ProfileHeaderLine />

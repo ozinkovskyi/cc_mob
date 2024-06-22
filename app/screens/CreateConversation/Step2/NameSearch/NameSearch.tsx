@@ -20,15 +20,17 @@ import {
    NameSearchContainer,
    NameSearchFormContainer,
 } from './styled'
+import { useTranslation } from 'react-i18next'
 
 const NameSearch = ({ navigation }) => {
    const focusRef = useRef(null)
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
 
    const validationSchema = Yup.object().shape({
       name: Yup.string()
-         .required('This field is required.')
-         .matches(/^[A-Za-zА-Яа-я\s]+$/, 'Only letters are allowed.'),
+         .required(t('validation_messages.required'))
+         .matches(/^[A-Za-zА-Яа-я\s]+$/, t('validation_messages.letterOnly')),
       description: Yup.string(),
    })
 
@@ -52,7 +54,7 @@ const NameSearch = ({ navigation }) => {
          if (!data.name) {
             setError('name', {
                type: 'manual',
-               message: 'Name is required',
+               message: t('validation_messages.required'),
             })
             return
          }
@@ -78,7 +80,7 @@ const NameSearch = ({ navigation }) => {
       }
 
       dispatch(setOnSubmitCallback(handleSubmit(onSubmit)))
-   }, [dispatch, handleSubmit, navigation, setError, isValid, setValue])
+   }, [dispatch, handleSubmit, navigation, setError, isValid, setValue, t])
 
    useEffect(() => {
       if (isDirty) {
@@ -112,7 +114,7 @@ const NameSearch = ({ navigation }) => {
                      render={({ field: { onChange, onBlur, value } }) => (
                         <FormInput
                            mode={'outlined'}
-                           label="Name"
+                           label={t('common.name')}
                            value={value}
                            onBlur={onBlur}
                            onChangeText={value => {
@@ -135,8 +137,7 @@ const NameSearch = ({ navigation }) => {
                      )}
                   />
                   <InputTitleContainer>
-                     Enter the first and last name or nickname of the person you
-                     want to communicate with.
+                     {t('screens.create_conversation.step_2.subtitle_1')}
                   </InputTitleContainer>
                   <Controller
                      name="description"
@@ -145,7 +146,7 @@ const NameSearch = ({ navigation }) => {
                      render={({ field: { onChange, onBlur, value } }) => (
                         <FormInput
                            mode={'outlined'}
-                           label="Description (optional)"
+                           label={t('common.description_optional')}
                            value={value}
                            onBlur={onBlur}
                            onChangeText={onChange}
@@ -159,7 +160,7 @@ const NameSearch = ({ navigation }) => {
                      <ErrorFormText>{errors.name.message}</ErrorFormText>
                   ) : (
                      <InputTitleContainer>
-                        For optimal search results, please provide a description
+                        {t('screens.create_conversation.step_2.subtitle_2')}
                      </InputTitleContainer>
                   )}
                </NameSearchFormContainer>

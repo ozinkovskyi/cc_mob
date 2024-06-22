@@ -11,6 +11,8 @@ import { useFonts } from 'expo-font'
 import * as SplashScreen from 'expo-splash-screen'
 import ToastMessage from './app/components/ToastMessage/ToastMessage'
 import GlobalModal from './app/components/Modals'
+import { I18nextProvider } from 'react-i18next'
+import i18n from './app/utils/i18n/i18n'
 
 SplashScreen.preventAutoHideAsync()
    .then(result =>
@@ -40,15 +42,17 @@ export default function App() {
    return (
       <Provider store={store}>
          <PaperProvider theme={theme}>
-            <NavigationContainer>
-               <SafeAreaProvider>
-                  <AppNavigator />
-                  <StatusBar style="auto" />
-               </SafeAreaProvider>
-            </NavigationContainer>
-            <ToastMessage />
-            <StatusBar style="auto" />
-            <GlobalModal />
+            <I18nextProvider i18n={i18n} defaultNS={'translation'}>
+               <NavigationContainer>
+                  <SafeAreaProvider>
+                     <AppNavigator />
+                     <StatusBar style="auto" />
+                  </SafeAreaProvider>
+               </NavigationContainer>
+               <ToastMessage />
+               <StatusBar style="auto" />
+               <GlobalModal />
+            </I18nextProvider>
          </PaperProvider>
       </Provider>
    )

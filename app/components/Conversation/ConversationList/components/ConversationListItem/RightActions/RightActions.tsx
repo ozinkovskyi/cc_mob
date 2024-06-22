@@ -1,7 +1,11 @@
 import React from 'react'
 import { Animated } from 'react-native'
 import { SvgXml } from 'react-native-svg'
-import { deleteIco, swipePinIco, swipeUnpinIco } from '../../../../../Svg/SvgIcons'
+import {
+   deleteIco,
+   swipePinIco,
+   swipeUnpinIco,
+} from '../../../../../Svg/SvgIcons'
 import {
    ActionContainer,
    ActionDeleteText,
@@ -9,6 +13,7 @@ import {
    DeleteAction,
    PinAction,
 } from './styled'
+import { useTranslation } from 'react-i18next'
 import AnimatedInterpolation = Animated.AnimatedInterpolation
 
 const getTranslateXAnimation = (dragX, buttonWidth, index, numOfButtons) => {
@@ -40,7 +45,7 @@ const RightActions: React.FC<Props> = ({
    const numOfButtons = 2
    const deleteTransX = getTranslateXAnimation(dragX, 74, 0, numOfButtons)
    const pinTransX = getTranslateXAnimation(dragX, 74, 1, numOfButtons)
-
+   const { t } = useTranslation()
    return (
       <ActionContainer>
          {isPinned ? (
@@ -49,7 +54,7 @@ const RightActions: React.FC<Props> = ({
                onPress={onPressUnpin}
             >
                <SvgXml xml={swipeUnpinIco} />
-               <ActionPinText>Unpin</ActionPinText>
+               <ActionPinText>{t('common.unpin')}</ActionPinText>
             </PinAction>
          ) : (
             <PinAction
@@ -57,7 +62,7 @@ const RightActions: React.FC<Props> = ({
                onPress={onPressPin}
             >
                <SvgXml xml={swipePinIco} />
-               <ActionPinText>Pin</ActionPinText>
+               <ActionPinText>{t('common.pin')}</ActionPinText>
             </PinAction>
          )}
 
@@ -66,7 +71,7 @@ const RightActions: React.FC<Props> = ({
             onPress={onPressDelete}
          >
             <SvgXml xml={deleteIco} />
-            <ActionDeleteText>Delete</ActionDeleteText>
+            <ActionDeleteText>{t('common.delete')}</ActionDeleteText>
          </DeleteAction>
       </ActionContainer>
    )

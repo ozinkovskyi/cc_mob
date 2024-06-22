@@ -21,6 +21,7 @@ import {
    SearchInputEl,
 } from './styled'
 import { SearchType, SearchTypes } from '../../../../constants'
+import { useTranslation } from 'react-i18next'
 
 interface Props {
    placeholder?: string
@@ -28,7 +29,7 @@ interface Props {
 }
 
 const InputSearch: React.FC<Props> = ({
-   placeholder = 'Search',
+   placeholder = '',
    searchType,
 }) => {
    const widthAnim = useRef(new Animated.Value(100)).current
@@ -38,6 +39,8 @@ const InputSearch: React.FC<Props> = ({
    const list = useAppSelector(getConversationsList)
    const searchText = useAppSelector(getSearchText)
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
+
 
    const filteredList = list.filter((conversation: IConversation) =>
       conversation.interlocutor.name
@@ -140,7 +143,7 @@ const InputSearch: React.FC<Props> = ({
                   Keyboard.dismiss()
                }}
             >
-               <CancelText>Cancel</CancelText>
+               <CancelText>{t('common.cancel')}</CancelText>
             </TouchableOpacity>
          </CancelContainer>
       </InputSearchContainer>

@@ -18,6 +18,7 @@ import { IMessage } from '../../models/storeModels/IMessage'
 import { useAppSelector } from '../../hooks'
 import { shallowEqual } from 'react-redux'
 import { getSearchText } from '../../store/slices/searchSlice'
+import { useTranslation } from 'react-i18next'
 
 const useFilteredMessages = (list: IMessage[], searchText: string) => {
    return list.filter((msg: IMessage) =>
@@ -27,7 +28,7 @@ const useFilteredMessages = (list: IMessage[], searchText: string) => {
 
 const SearchBar = ({ scrollViewRef, scrollToRef, list }) => {
    const searchText = useAppSelector(getSearchText, shallowEqual)
-
+   const { t } = useTranslation()
    const [activeMessageIndex, setActiveMessageIndex] = useState(0)
    const filteredMessageList = useFilteredMessages(list, searchText)
    const isLastMsg = filteredMessageList.length - 1 === activeMessageIndex
@@ -57,8 +58,8 @@ const SearchBar = ({ scrollViewRef, scrollToRef, list }) => {
             ? `${Math.min(
                  activeMessageIndex + 1,
                  filteredMessageList.length
-              )} of ${filteredMessageList.length}`
-            : 'No message found'
+              )} ${t('common.of')} ${filteredMessageList.length}`
+            : t('search.no_results')
       }
       return ''
    }

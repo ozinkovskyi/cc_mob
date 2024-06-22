@@ -13,10 +13,12 @@ import {
    Line,
    SendIconContainer,
 } from './styled'
+import { useTranslation } from 'react-i18next'
 
 const ConversationInput = ({ conversationId }) => {
    const [messageContent, setMessageContent] = useState<string>('')
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
 
    const handleMessageSubmit = async () => {
       if (messageContent.trim() && conversationId) {
@@ -39,7 +41,7 @@ const ConversationInput = ({ conversationId }) => {
       <ConversationInputContainer>
          <Line />
          <Input
-            placeholder="Message"
+            placeholder={t('conversation.placeholder')}
             placeholderTextColor={theme.colors.textSecondary}
             value={messageContent}
             onChangeText={setMessageContent}

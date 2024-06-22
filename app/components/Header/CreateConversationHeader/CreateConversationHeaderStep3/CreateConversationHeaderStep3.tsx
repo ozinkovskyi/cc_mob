@@ -18,14 +18,16 @@ import { useAppDispatch, useAppSelector } from '../../../../hooks'
 import { SCREENS_NAME } from '../../../../../constants'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../../../models/navigation'
+import { useTranslation } from 'react-i18next'
 
 const CreateConversationHeaderStep3 = memo(() => {
    const { id, name, description } = useAppSelector(getSelectedInterlocutor)
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
    const isDisabled = useAppSelector(selectCreateConversationIsDisabled)
    const err = useAppSelector(selectConversationError)
-
+   const { t } = useTranslation()
    const dispatch = useAppDispatch()
+
    const handlePress = async () => {
       try {
          if (!isDisabled && !err) {
@@ -51,12 +53,12 @@ const CreateConversationHeaderStep3 = memo(() => {
    return (
       <>
          <CreateConversationHeaderContainer>
-            <BackButton label="Back" />
+            <BackButton label={t('common.back')} />
             <CreateConversationHeaderTitle>
-               Select Conversation Partner
+               {t('screens.create_conversation.step_3.title')}
             </CreateConversationHeaderTitle>
             <AnimatedText onPress={handlePress} isDisabled={isDisabled || err}>
-               Select
+               {t('common.select')}
             </AnimatedText>
          </CreateConversationHeaderContainer>
          <CreateConversationHeaderLine />

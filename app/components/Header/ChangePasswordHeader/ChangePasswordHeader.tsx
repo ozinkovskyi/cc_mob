@@ -11,8 +11,10 @@ import {
 import { selectPasswordStates } from '../../../store/slices/passSlice'
 import { useRoute } from '@react-navigation/native'
 import { SCREENS_NAME } from '../../../../constants'
+import { useTranslation } from 'react-i18next'
 
 const ChangePasswordHeader = memo(() => {
+   const { t } = useTranslation()
    const { callback, isDisabled, newPassword, confirmNewPassword } =
       useAppSelector(selectPasswordStates)
    const dispatch = useAppDispatch()
@@ -27,10 +29,12 @@ const ChangePasswordHeader = memo(() => {
    return (
       <>
          <ReportBugHeaderContainer>
-            <BackButton label="Back" isArrow={true} />
-            <ReportBugHeaderTitle>Change Password</ReportBugHeaderTitle>
+            <BackButton label={t('common.back')} isArrow={true} />
+            <ReportBugHeaderTitle>
+               {t('screens.change_password.title')}
+            </ReportBugHeaderTitle>
             <AnimatedText onPress={handleDonePress} isDisabled={isDisabled}>
-               {isStep4 ? 'Done' : 'Next'}
+               {isStep4 ? t('common.done') : t('common.next')}
             </AnimatedText>
          </ReportBugHeaderContainer>
          <ReportBugHeaderLine />

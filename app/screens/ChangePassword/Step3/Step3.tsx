@@ -19,6 +19,7 @@ import {
    setIsDisabled,
    setOnSubmitCallback,
 } from '../../../store/slices/passSlice'
+import { useTranslation } from 'react-i18next'
 
 interface FormFields {
    password: string
@@ -30,11 +31,12 @@ const Step3 = () => {
    const dispatch = useAppDispatch()
    const { dismissKeyboard } = useOutsideClick()
    const { newPassword } = useAppSelector(selectPasswordStates)
+   const { t } = useTranslation()
 
    const validationSchema = Yup.object({
       password: Yup.string()
-         .min(8, 'Password must be at least 8 characters')
-         .required('Password is required'),
+         .min(8, t('validation_messages.passLength', { count: 8 }))
+         .required(t('validation_messages.required')),
    })
 
    const {
@@ -85,7 +87,15 @@ const Step3 = () => {
       }
 
       dispatch(setOnSubmitCallback(handleSubmit(onSubmit)))
-   }, [dispatch, handleSubmit, navigation, setError, newPassword, isValid])
+   }, [
+      dispatch,
+      handleSubmit,
+      navigation,
+      setError,
+      newPassword,
+      isValid,
+      setValue,
+   ])
 
    useEffect(() => {
       if (focusRef.current) {
@@ -97,7 +107,9 @@ const Step3 = () => {
       <TouchableWithoutFeedback onPress={dismissKeyboard}>
          <Step3Container>
             <Step3FormContainer>
-               <Step3InputText>Repeat the password you entered</Step3InputText>
+               <Step3InputText>
+                  {t('screens.change_password.hint')}
+               </Step3InputText>
                <Controller
                   name="password"
                   control={control}
@@ -105,7 +117,7 @@ const Step3 = () => {
                   render={({ field: { onChange, onBlur, value } }) => (
                      <FormInput
                         mode={'outlined'}
-                        label="Re-enter password"
+                        label={t('screens.change_password.re_enter_pass')}
                         accessibilityLabel={'Re-enter password'}
                         value={value}
                         onBlur={onBlur}

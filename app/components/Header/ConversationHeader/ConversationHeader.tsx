@@ -20,6 +20,7 @@ import { SCREENS_NAME, SearchTypes } from '../../../../constants'
 import NetInfo from '@react-native-community/netinfo'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../../models/navigation'
+import { useTranslation } from 'react-i18next'
 
 const ConversationHeader = memo(() => {
    const [isConnected, setIsConnected] = useState(true)
@@ -27,6 +28,7 @@ const ConversationHeader = memo(() => {
    const isSearch = useAppSelector(getIsSearch)
    const dispatch = useAppDispatch()
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
+   const { t } = useTranslation()
 
    const handleToggle = () => {
       dispatch(toggleSearch(!isSearch))
@@ -46,12 +48,15 @@ const ConversationHeader = memo(() => {
       <ConversationHeaderContainer>
          {isSearch ? (
             <ConversationSearchWrapper>
-               <InputSearch searchType={SearchTypes.MESSAGE} />
+               <InputSearch
+                  searchType={SearchTypes.MESSAGE}
+                  placeholder={t('common.search')}
+               />
             </ConversationSearchWrapper>
          ) : (
             <ConversationHeaderRow>
                <BackButton
-                  label="Back"
+                  label={t('common.back')}
                   isArrow={true}
                   onPress={() => navigation.navigate(SCREENS_NAME.MAIN)}
                />

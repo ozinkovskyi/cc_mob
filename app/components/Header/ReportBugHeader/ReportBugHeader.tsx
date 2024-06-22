@@ -9,10 +9,13 @@ import {
    ReportBugHeaderLine,
    ReportBugHeaderTitle,
 } from './styled'
+import { useTranslation } from 'react-i18next'
 
 const ReportBugHeader = memo(() => {
    const { callback, isDisabled } = useAppSelector(selectReport)
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
+
    const handleDonePress = () => {
       if (callback && !isDisabled) {
          callback()
@@ -20,7 +23,7 @@ const ReportBugHeader = memo(() => {
          setTimeout(() => {
             Toast.show({
                type: 'success',
-               text1: 'Report bug successfully sent.',
+               text1: t('toast_messages.report_bug'),
                position: 'bottom',
                visibilityTime: 1000,
             })
@@ -30,10 +33,12 @@ const ReportBugHeader = memo(() => {
    return (
       <>
          <ReportBugHeaderContainer>
-            <BackButton label="Back" isArrow={true} />
-            <ReportBugHeaderTitle>Report Bug</ReportBugHeaderTitle>
+            <BackButton label={t('common.back')} isArrow={true} />
+            <ReportBugHeaderTitle>
+               {t('screens.report_bug.title')}
+            </ReportBugHeaderTitle>
             <AnimatedText onPress={handleDonePress} isDisabled={isDisabled}>
-               Send
+               {t('common.send')}
             </AnimatedText>
          </ReportBugHeaderContainer>
          <ReportBugHeaderLine />

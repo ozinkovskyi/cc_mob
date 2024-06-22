@@ -18,6 +18,7 @@ import {
    setIsDisabled,
    setOnSubmitCallback,
 } from '../../../store/slices/passSlice'
+import { useTranslation } from 'react-i18next'
 
 interface FormFields {
    password: string
@@ -28,11 +29,12 @@ const Step1 = () => {
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
    const dispatch = useAppDispatch()
    const { dismissKeyboard } = useOutsideClick()
+   const { t } = useTranslation()
 
    const validationSchema = Yup.object({
       password: Yup.string()
-         .min(8, 'Password must be at least 8 characters')
-         .required('Password is required'),
+         .min(8, t('validation_messages.passLength', { count: 8 }))
+         .required(t('validation_messages.required')),
    })
 
    const {
@@ -87,8 +89,7 @@ const Step1 = () => {
          <Step1Container>
             <Step1FormContainer>
                <Step1InputText>
-                  To proceed, please confirm your identity by entering your
-                  current password
+                  {t('screens.change_password.hint')}
                </Step1InputText>
                <Controller
                   name="password"
@@ -97,7 +98,7 @@ const Step1 = () => {
                   render={({ field: { onChange, onBlur, value } }) => (
                      <FormInput
                         mode={'outlined'}
-                        label="Password"
+                        label={t('common.password')}
                         accessibilityLabel={'password'}
                         value={value}
                         onBlur={onBlur}

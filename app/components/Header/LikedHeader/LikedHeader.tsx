@@ -27,6 +27,7 @@ import {
 } from '../../../store/slices/likedSlice'
 import { openModal } from '../../../store/slices/modalSlice.ts'
 import NetInfo from '@react-native-community/netinfo'
+import { useTranslation } from 'react-i18next'
 
 const LikedHeader = memo(() => {
    const [isConnected, setIsConnected] = useState<boolean>(true)
@@ -35,6 +36,7 @@ const LikedHeader = memo(() => {
    const selectedLikedMessageIds = useAppSelector(getSelectedLikedMessageIds)
    const isSearch = useAppSelector(getIsSearch)
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
 
    const animateOpacity = useCallback(
       (toValue, onComplete) => {
@@ -95,7 +97,10 @@ const LikedHeader = memo(() => {
       <LikedHeaderContainer>
          {isSearch ? (
             <Row>
-               <InputSearch searchType={SearchTypes.LIKED} />
+               <InputSearch
+                  searchType={SearchTypes.LIKED}
+                  placeholder={t('common.search')}
+               />
             </Row>
          ) : (
             <Row>
@@ -105,12 +110,14 @@ const LikedHeader = memo(() => {
                   isEdit={isEdit}
                   isDisabled={!selectedLikedMessageIds.length}
                >
-                  {isEdit ? 'Delete' : 'Edit'}
+                  {isEdit ? t('common.delete') : t('common.edit')}
                </AnimatedText>
                {isConnected ? (
-                  <LikedHeaderText>Liked</LikedHeaderText>
+                  <LikedHeaderText>{t('screens.liked.title')}</LikedHeaderText>
                ) : (
-                  <LikedHeaderText>Waiting for Network</LikedHeaderText>
+                  <LikedHeaderText>
+                     {t('common.waitingForNetwork')}
+                  </LikedHeaderText>
                )}
                {isEdit ? (
                   <DoneWrapper>
@@ -118,7 +125,7 @@ const LikedHeader = memo(() => {
                         onPress={toggleEdit}
                         style={{ opacity: opacityAnim }}
                      >
-                        Done
+                        {t('common.done')}
                      </DoneText>
                   </DoneWrapper>
                ) : (

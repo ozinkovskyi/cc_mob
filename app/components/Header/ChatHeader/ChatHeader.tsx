@@ -23,6 +23,7 @@ import {
    Row,
 } from './styled'
 import NetInfo from '@react-native-community/netinfo'
+import { useTranslation } from 'react-i18next'
 
 const ChatHeader = memo(() => {
    const [isConnected, setIsConnected] = useState(true)
@@ -30,6 +31,7 @@ const ChatHeader = memo(() => {
    const selectedConversationIds = useAppSelector(getSelectedConversationIds)
    const isEdit = useAppSelector(getIsEdit)
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
 
    useEffect(() => {
       const unsubscribe = NetInfo.addEventListener(state => {
@@ -91,12 +93,12 @@ const ChatHeader = memo(() => {
                isEdit={isEdit}
                isDisabled={!selectedConversationIds.length}
             >
-               {isEdit ? 'Delete' : 'Edit'}
+               {isEdit ? t('common.delete') : t('common.edit')}
             </AnimatedText>
             {isConnected ? (
-               <ChatHeaderText>Chats</ChatHeaderText>
+               <ChatHeaderText>{t('screens.chats.title')}</ChatHeaderText>
             ) : (
-               <ChatHeaderText>Waiting for Network</ChatHeaderText>
+               <ChatHeaderText> {t('common.waitingForNetwork')}</ChatHeaderText>
             )}
             {isEdit ? (
                <DoneWrapper>
@@ -104,7 +106,7 @@ const ChatHeader = memo(() => {
                      onPress={toggleEdit}
                      style={{ opacity: opacityAnim }}
                   >
-                     Done
+                     {t('common.done')}
                   </DoneText>
                </DoneWrapper>
             ) : (
@@ -114,7 +116,10 @@ const ChatHeader = memo(() => {
             )}
          </Row>
          <Row>
-            <InputSearch searchType={SearchTypes.CONVERSATION} />
+            <InputSearch
+               searchType={SearchTypes.CONVERSATION}
+               placeholder={t('common.search')}
+            />
          </Row>
          <ChatHeaderLine />
       </ChatHeaderContainer>
