@@ -63,12 +63,13 @@ export enum ModalTypes {
    DELETE_PROFILE = 'DELETE_PROFILE',
 }
 
-export type SearchType = 'CONVERSATION' | 'MESSAGE' | 'LIKED'
+export type SearchType = 'CONVERSATION' | 'MESSAGE' | 'LIKED' | 'LANGUAGE'
 
 export enum SearchTypes {
    CONVERSATION = 'CONVERSATION',
    LIKED = 'LIKED',
    MESSAGE = 'MESSAGE',
+   LANGUAGE = 'LANGUAGE',
 }
 
 export const LANGUAGES = [

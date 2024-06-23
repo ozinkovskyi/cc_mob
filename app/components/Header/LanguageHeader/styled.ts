@@ -5,13 +5,12 @@ import styled from 'styled-components/native'
 export const screenWidth = Dimensions.get('window').width
 
 export const LanguageHeaderContainer = styled(View)`
-   height: 102px;
+   height: 155px;
    position: relative;
-   align-items: flex-end;
-   justify-content: space-between;
-   padding: 12px 16px;
+   flex-direction: column;
+   padding: 65px 16px 12px 16px;
+    gap: 16px;
    background: ${theme.colors.background};
-   flex-direction: row;
 `
 
 export const LanguageHeaderTitle = styled(Text)`
@@ -32,4 +31,11 @@ export const LanguageHeaderLine = styled(View)`
    width: ${screenWidth}px;
    border-bottom-width: 1px;
    border-color: ${theme.colors.surface};
+`
+
+export const Row = styled(View)`
+   width: 100%;
+   flex-direction: row;
+   align-items: center;
+   justify-content: space-between;
 `

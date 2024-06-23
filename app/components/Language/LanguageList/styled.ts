@@ -3,9 +3,9 @@ import { ScrollView, View } from 'react-native'
 import theme from '../../../../theme'
 
 export const LanguageListContainer = styled(ScrollView)`
+   flex-grow: 0;
    border-radius: 14px;
    background: ${theme.colors.surface};
-   padding: 6px 0;
    margin: 16px 0;
 `
 

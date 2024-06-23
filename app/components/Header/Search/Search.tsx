@@ -28,10 +28,7 @@ interface Props {
    searchType: SearchType
 }
 
-const InputSearch: React.FC<Props> = ({
-   placeholder = '',
-   searchType,
-}) => {
+const InputSearch: React.FC<Props> = ({ placeholder = '', searchType }) => {
    const widthAnim = useRef(new Animated.Value(100)).current
    const opacityAnim = useRef(new Animated.Value(0)).current
    const inputRef = useRef(null)
@@ -40,7 +37,6 @@ const InputSearch: React.FC<Props> = ({
    const searchText = useAppSelector(getSearchText)
    const dispatch = useAppDispatch()
    const { t } = useTranslation()
-
 
    const filteredList = list.filter((conversation: IConversation) =>
       conversation.interlocutor.name

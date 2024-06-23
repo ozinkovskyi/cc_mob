@@ -60,7 +60,6 @@ export const routes: IRoute[] = [
             fontWeight: 'bold',
          },
          headerShadowVisible: false,
-         headerBackTitle: 'Back',
       },
    },
    {
@@ -107,7 +106,6 @@ export const routes: IRoute[] = [
             fontWeight: 'bold',
          },
          headerShadowVisible: false,
-         headerBackTitle: 'Back',
       },
    },
    {
@@ -123,7 +121,6 @@ export const routes: IRoute[] = [
             fontWeight: 'bold',
          },
          headerShadowVisible: false,
-         headerBackTitle: 'Back',
       },
    },
    {
@@ -139,7 +136,6 @@ export const routes: IRoute[] = [
             fontWeight: 'bold',
          },
          headerShadowVisible: false,
-         headerBackTitle: 'Back',
       },
    },
    {
@@ -155,7 +151,6 @@ export const routes: IRoute[] = [
             fontWeight: 'bold',
          },
          headerShadowVisible: false,
-         headerBackTitle: 'Back',
       },
    },
    {
@@ -171,7 +166,6 @@ export const routes: IRoute[] = [
             fontWeight: 'bold',
          },
          headerShadowVisible: false,
-         headerBackTitle: 'Back',
       },
    },
    {
@@ -179,8 +173,6 @@ export const routes: IRoute[] = [
       component: Language,
       options: {
          header: () => <LanguageHeader />,
-
-         title: 'Language',
          headerStyle: {
             backgroundColor: theme.colors.background,
          },
@@ -189,7 +181,6 @@ export const routes: IRoute[] = [
             fontWeight: 'bold',
          },
          headerShadowVisible: false,
-         headerBackTitle: 'Back',
       },
    },
    {
