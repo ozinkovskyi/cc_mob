@@ -1,103 +1,103 @@
 const translation = {
-   common: {
-      cancel: 'cancelar',
-      delete: 'eliminar',
-      create: 'crear',
-      check: 'verificar',
-      send: 'enviar',
-      update: 'actualizar',
-      title: 'título',
-      subtitle: 'subtítulo',
-      search: 'Buscar',
-      name: 'Nombre',
-      description: 'Descripción',
-      description_optional: 'Descripción (opcional)',
-      email: 'Correo electrónico',
-      password: 'Contraseña',
-   },
    search: {
-      empty: 'No se encontraron mensajes',
-      found: 'mensajes encontrados',
+      empty: 'No se encontraron resultados de búsqueda',
+      found: 'mensaje encontrado',
+      found_plural: 'mensajes encontrados',
+      no_results: 'No se encontraron resultados',
    },
-   context_menu: {
-      settings: 'Configuraciones',
-      report_bug: 'Reportar error',
-      logout: 'Cerrar sesión',
-      delete_chat: 'Eliminar chat',
-      delete: 'Eliminar',
-      copy: 'Copiar',
-   },
-   pages: {
+   screens: {
       signup: {
          title: 'Crear una cuenta',
-         subtitle:
-            'Al registrarte o iniciar sesión, aceptas nuestros Términos de uso y Política de privacidad',
-         btn: 'Crear una cuenta',
-         haveAnAccount: '¿Ya tienes una cuenta?',
-         login: 'Iniciar sesión',
+         subtitle: '¿Ya tienes una cuenta?',
+         loginLinkLabel: 'Iniciar sesión',
+         btn: 'Continuar',
+         hint: 'La contraseña debe contener al menos 8 caracteres',
       },
       login: {
          title: 'Iniciar sesión',
          forgotPass: '¿Olvidaste tu contraseña?',
-         btn: 'Iniciar sesión',
-         howTo: '¿Cómo estar más > Cerca?',
+         btn: 'Continuar',
+         howTo: '¿Cómo estar más cerca?',
          createAccount: 'Crear una cuenta',
       },
-      forgot_pass: {
-         title: 'Restablecer contraseña',
-         subtitle:
-            'Introduce tu correo electrónico y te enviaremos un enlace para restablecer la contraseña',
-         btn: 'Enviar enlace',
-         title2: 'Instrucciones enviadas',
-         subtitle2:
-            "Se ha enviado un correo electrónico con un enlace para establecer una nueva contraseña a tu dirección de correo electrónico. Además de revisar tu carpeta de 'Entrada', verifica también la carpeta de 'Spam'. El correo podría haber sido dirigido allí.",
-         backBtn: 'Volver a inicio',
+      liked: {
+         title: 'Me gusta',
+         empty: {
+            title: 'Actualmente está vacío aquí',
+            subtitle:
+               "Para agregar un mensaje a Me gusta, simplemente presiona y mantén presionado el mensaje,\n luego selecciona 'A Me gusta' en el menú contextual",
+         },
       },
-      recovery_pass: {
-         title: 'Restablecer contraseña',
-         subtitle:
-            '¡Casi listo! Crea una nueva contraseña fuerte y vuelve a la acción!',
-         new_pass: 'Nueva contraseña',
-         confirm_pass: 'Confirmar contraseña',
-         btn: 'Guardar nueva contraseña',
+      chats: {
+         title: 'Chats',
+         empty: {
+            title: 'Está un poco vacío aquí…',
+            subtitle_1: 'Toca el',
+            subtitle_2: `para comenzar tu fascinante \n viaje en el mundo de 'Be > Closer' \n con tus caras familiares favoritas.`,
+         },
       },
-      unavailable: {
-         title: 'Esta página no está disponible',
-         subtitle: 'Lo siento, no puedes acceder a esto',
-         btn: 'Inicio',
+      create_conversation: {
+         step_2: {
+            title: 'Crear conversación',
+            subtitle_1:
+               'Ingresa el nombre y apellido o el apodo de la persona con la que deseas comunicarte.',
+            subtitle_2:
+               'Para obtener resultados de búsqueda óptimos, proporciona una descripción',
+         },
+         step_3: {
+            title: 'Selecciona tu compañero',
+         },
+         matches_found: 'coincidencias encontradas',
+         match_found: 'coincidencia encontrada',
+         didnt_find: '¿No encontraste a tu compañero de conversación?',
       },
-      dashboard: {},
-   },
-   modals: {
-      create_interlocutor: {
-         title: 'Elige tu interlocutor',
-         subtitle:
-            'Por favor, introduce el nombre y apellido o apodo de la persona con la que deseas comunicarte',
-         description_hint:
-            'Para obtener resultados óptimos en la búsqueda, proporciona una descripción',
-         back_label_link: '¿No encontraste a tu interlocutor?',
+      settings: {
+         title: 'Configuración',
+         list: {
+            profile: 'Perfil',
+            privacy_and_security: 'Privacidad y seguridad',
+            language: 'Idioma',
+            report_bug: 'Reportar error',
+            terms_of_use: 'Términos de uso',
+            privacy_policy: 'Política de privacidad',
+         },
+         logoutBtn: 'Cerrar sesión',
+      },
+      profile: {
+         title: 'Perfil',
+         bio_optional: 'Biografía (opcional)',
+         hint_1: 'Ingresa tu nombre y una foto de perfil opcional',
+         hint_2:
+            'En tu biografía, comparte lo que te gustaría que tu compañero de conversación supiera sobre ti. Esto ayudará a\n entregar respuestas que sean más precisas y mejor adaptadas\n a tus necesidades',
+      },
+      privacy_and_security: {
+         change_pass: 'Cambiar contraseña',
+      },
+      change_password: {
+         title: 'Cambiar contraseña',
+         hint: ' Para continuar, confirma tu identidad ingresando tu\n contraseña actual',
+         hint_2: 'Establece una nueva contraseña segura',
+         hint_3: 'Repite la contraseña que ingresaste',
+         hint_4:
+            'Proporciona una pista: ingresa un recordatorio para ayudarte a recordar tu contraseña si es necesario',
+         re_enter_pass: 'Reingresa la contraseña',
+         hint_optional: 'Pista (opcional)',
       },
       report_bug: {
          title: 'Reportar error',
-         subtitle: 'Por favor, detalla tu problema o proporciona comentarios.',
-         title_placeholder: 'Introduce el tema principal de tu informe…',
-         subtitle_placeholder:
-            'Introduce una descripción detallada del contenido del informe…',
+         hint: 'Por favor, detalla tu problema o proporciona comentarios',
       },
-      delete_conversation: {
-         title: 'Eliminar conversación',
-         subtitle: '¿Estás seguro de querer eliminar esta conversación?',
-      },
-      delete_message: {
-         title: 'Eliminar mensaje',
-         subtitle: '¿Estás seguro de querer eliminar este mensaje?',
+
+      recovery_pass: {
+         title: 'Recuperación de contraseña',
+         hint: 'Te enviaremos un correo electrónico con instrucciones para restablecer tu contraseña.',
       },
    },
    conversation: {
-      placeholder: 'Escribe un mensaje…',
+      placeholder: 'Mensaje',
    },
    settings: {
-      title: 'Configuraciones',
+      title: 'Configuración',
       privacy_and_security: 'Privacidad y seguridad',
       language: 'Idioma',
       report_bug: 'Reportar error',
@@ -108,20 +108,143 @@ const translation = {
       bio: 'Biografía',
       bio_optional: 'Biografía (opcional)',
       bio_hint:
-         'En tu biografía, comparte lo que te gustaría que tu compañero de conversación supiera sobre ti. Esto ayudará a obtener respuestas que estén mejor adaptadas y sean más precisas según tus necesidades.',
+         'En tu biografía, comparte lo que te gustaría que tu compañero de conversación supiera sobre ti. Esto ayudará a entregar respuestas que sean más precisas y mejor adaptadas a tus necesidades.',
+   },
+   privacy: {
+      change_pass: 'Cambiar contraseña',
+      MFA: 'Verificación en dos pasos',
    },
    validation_messages: {
       required: 'Este campo es obligatorio.',
-      titleMaxLength: 'El título puede tener hasta {{count}} caracteres.',
+      titleMaxLength: 'El título puede tener como máximo {{count}} caracteres.',
       invalidEmailFormat: 'Formato de correo electrónico no válido.',
       passLength: 'La contraseña debe tener al menos {{count}} caracteres',
       passUppercase: 'La contraseña debe contener al menos una letra mayúscula',
       passSpecialChar:
          'La contraseña debe contener al menos un carácter especial',
       emailAlreadyRegistered: 'Este correo electrónico ya está registrado.',
-      failedLogin: 'Error al iniciar sesión. Por favor, verifica tus datos.',
+      failedLogin:
+         'Error al iniciar sesión. Por favor, verifica tus credenciales.',
       matchPass: 'Las contraseñas deben coincidir',
-      confirmPass: 'Se requiere confirmar la contraseña',
+      confirmPass: 'Confirmar contraseña es obligatorio',
+      letterOnly: 'Solo se permiten letras.',
+   },
+   common: {
+      cancel: 'Cancelar',
+      delete: 'Eliminar',
+      create: 'Crear',
+      check: 'Comprobar',
+      send: 'Enviar',
+      update: 'Actualizar',
+      title: 'Título',
+      subtitle: 'Subtítulo',
+      search: 'Buscar',
+      name: 'Nombre',
+      description: 'Descripción',
+      description_optional: 'Descripción (opcional)',
+      email: 'Correo electrónico',
+      password: 'Contraseña',
+      back: 'Atrás',
+      edit: 'Editar',
+      pin: 'Fijar',
+      unpin: 'Desfijar',
+      done: 'Hecho',
+      next: 'Siguiente',
+      select: 'Seleccionar',
+      copy: 'Copiar',
+      of: 'de',
+      to_liked: 'A Me gusta',
+      remove_like: 'Eliminar de Me gusta',
+      waitingForNetwork: 'Esperando la red',
+   },
+   home: {
+      title: 'El chathub de IA para interactuar con',
+      subtitle:
+         'Crea una cuenta o inicia sesión con las opciones a continuación',
+      appleBtn: 'Continuar con Apple',
+      googleBtn: 'Continuar con Google',
+      emailBtn: 'Continuar con correo electrónico',
+      hero_labels: {
+         influencers: 'Influencers',
+         artists: 'Artistas',
+         actors: 'Actores',
+         musicians: 'Músicos',
+         youtubers: 'YouTubers',
+         bloggers: 'Bloggers',
+         entrepreneurs: 'Emprendedores',
+         athletes: 'Atletas',
+         authors: 'Autores',
+         fashionIcons: 'Íconos de la moda',
+         models: 'Modelos',
+         chefs: 'Chefs',
+         politicians: 'Políticos',
+         activists: 'Activistas',
+         scientists: 'Científicos',
+         techInnovators: 'Innovadores tecnológicos',
+         businessLeaders: 'Líderes empresariales',
+         professionalGamers: 'Jugadores profesionales',
+         podcasters: 'Podcasters',
+         dancers: 'Bailarines',
+         photographers: 'Fotógrafos',
+         filmDirectors: 'Directores de cine',
+         visualArtists: 'Artistas visuales',
+         comedians: 'Comediantes',
+         socialMediaStars: 'Estrellas de las redes sociales',
+         journalists: 'Periodistas',
+         radioPersonalities: 'Personalidades de radio',
+         motivationalSpeakers: 'Oradores motivacionales',
+         illustrators: 'Ilustradores',
+         graphicDesigners: 'Diseñadores gráficos',
+         djs: 'DJs',
+         vloggers: 'Vloggers',
+         stagePerformers: 'Artistas de escenario',
+         writers: 'Escritores',
+         cinematographers: 'Cineastas',
+         fashionDesigners: 'Diseñadores de moda',
+         makeupArtists: 'Maquilladores',
+         publicSpeakers: 'Oradores públicos',
+         environmentalists: 'Ambientalistas',
+         historicalFigures: 'Figuras históricas',
+         fictionalCharacters: 'Personajes ficticios',
+         philanthropists: 'Filántropos',
+         anyOfYourIdols: 'Cualquiera de tus ídolos',
+      },
+   },
+   policy: {
+      item_1: 'Al registrarte, aceptas nuestros',
+      terms_of_use: 'Términos de servicio',
+      privacy_and_security: 'Política de privacidad',
+      and: 'y',
+   },
+   bottom_navigation: {
+      liked: 'Me gusta',
+      chats: 'Chats',
+      settings: 'Configuración',
+   },
+   toast_messages: {
+      copied: 'Copiado',
+      forwarded_to_liked: 'Enviado a Me gusta',
+      profile_updated: 'Perfil actualizado con éxito',
+      report_bug: 'Error reportado con éxito.',
+      password_changed: 'Contraseña cambiada con éxito',
+      reset_link:
+         'El enlace de restablecimiento se ha enviado a tu correo electrónico',
+   },
+   modals: {
+      delete_chat: {
+         title: 'Eliminar chat',
+         subtitle: '¿Estás seguro de que deseas eliminar el chat con {{name}}?',
+      },
+      delete_liked: {
+         title: 'Eliminar Me gusta',
+         subtitle:
+            '¿Estás seguro de que deseas eliminar este mensaje de la lista de Me gusta?',
+      },
+      delete_account: {
+         title: 'Eliminar cuenta',
+         subtitle:
+            '¿Estás seguro de que deseas eliminar tu cuenta? Todas tus conversaciones se eliminarán permanentemente y no podrán recuperarse.',
+      },
    },
 }
 

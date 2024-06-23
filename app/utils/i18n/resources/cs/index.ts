@@ -1,104 +1,105 @@
 const translation = {
-   common: {
-      cancel: 'zrušit',
-      delete: 'smazat',
-      create: 'vytvořit',
-      check: 'zkontrolovat',
-      send: 'odeslat',
-      update: 'aktualizovat',
-      title: 'titulek',
-      subtitle: 'podtitul',
-      search: 'Hledat',
-      name: 'Jméno',
-      description: 'Popis',
-      description_optional: 'Popis (volitelný)',
-      email: 'Email',
-      password: 'Heslo',
-   },
    search: {
-      empty: 'Zprávy nenalezeny',
-      found: 'zpráv nalezeno',
+      empty: 'Nebyly nalezeny žádné výsledky vyhledávání',
+      found: 'nalezená zpráva',
+      found_plural: 'nalezené zprávy',
+      no_results: 'Nebyly nalezeny žádné výsledky',
    },
-   context_menu: {
-      settings: 'Nastavení',
-      report_bug: 'Nahlásit chybu',
-      logout: 'Odhlásit se',
-      delete_chat: 'Smazat chat',
-      delete: 'Smazat',
-      copy: 'Kopírovat',
-   },
-   pages: {
+   screens: {
       signup: {
          title: 'Vytvořit účet',
-         subtitle:
-            'Registrací nebo přihlášením souhlasíte s našimi Podmínkami použití a Zásadami ochrany osobních údajů',
-         btn: 'Vytvořit účet',
-         haveAnAccount: 'Máte účet?',
-         login: 'Přihlásit se',
+         subtitle: 'Již máte účet?',
+         loginLinkLabel: 'Přihlásit se',
+         btn: 'Pokračovat',
+         hint: 'Heslo musí obsahovat alespoň 8 znaků',
       },
       login: {
          title: 'Přihlásit se',
          forgotPass: 'Zapomněli jste heslo?',
-         btn: 'Přihlásit se',
+         btn: 'Pokračovat',
          howTo: 'Jak být blíže?',
          createAccount: 'Vytvořit účet',
       },
-      forgot_pass: {
-         title: 'Obnovit heslo',
-         subtitle:
-            'Zadejte svůj email a my vám pošleme odkaz pro obnovení hesla',
-         btn: 'Odeslat odkaz',
-         title2: 'Instrukce odeslány',
-         subtitle2:
-            "Na vaši emailovou adresu byl odeslán email s odkazem pro nastavení nového hesla. Kromě kontrolní složky 'Doručené' prosím zkontrolujte také složku 'Spam'. Email mohl být přesměrován tam.",
-         backBtn: 'Zpět domů',
+      liked: {
+         title: 'Oblíbené',
+         empty: {
+            title: 'Momentálně je zde prázdno',
+            subtitle:
+               "Chcete-li přidat zprávu do Oblíbených, jednoduše stiskněte a podržte zprávu, a poté vyberte 'Do oblíbených' z kontextového menu",
+         },
       },
-      recovery_pass: {
-         title: 'Obnovit heslo',
-         subtitle:
-            'Už to skoro máte! Vytvořte silné nové heslo a vrátíte se zpět do akce!',
-         new_pass: 'Nové heslo',
-         confirm_pass: 'Potvrdit heslo',
-         btn: 'Uložit nové heslo',
+      chats: {
+         title: 'Chaty',
+         empty: {
+            title: 'Je to tady trochu prázdné…',
+            subtitle_1: 'Klepněte na',
+            subtitle_2:
+               "a začněte svou fascinující cestu ve světě 'Buď > Blíže' se svými oblíbenými známými tvářemi.",
+         },
       },
-      unavailable: {
-         title: 'Tato stránka není dostupná',
-         subtitle: 'Omlouváme se, nemůžete přistupovat',
-         btn: 'Domů',
+      create_conversation: {
+         step_2: {
+            title: 'Vytvořit konverzaci',
+            subtitle_1:
+               'Zadejte jméno a příjmení nebo přezdívku osoby, se kterou chcete komunikovat.',
+            subtitle_2:
+               'Pro optimální výsledky vyhledávání prosím poskytněte popis',
+         },
+         step_3: {
+            title: 'Vyberte svého partnera',
+         },
+         matches_found: 'nalezeno shod',
+         match_found: 'nalezená shoda',
+         didnt_find: 'Nenašli jste svého konverzačního partnera?',
       },
-      dashboard: {},
-   },
-   modals: {
-      create_interlocutor: {
-         title: 'Vyberte svého partnera',
-         subtitle:
-            'Zadejte křestní jméno a příjmení nebo přezdívku osoby, s kterou chcete komunikovat',
-         description_hint:
-            'Pro optimální výsledky hledání prosím poskytněte popis',
-         back_label_link: 'Nenašli jste svého partnera?',
+      settings: {
+         title: 'Nastavení',
+         list: {
+            profile: 'Profil',
+            privacy_and_security: 'Soukromí a bezpečnost',
+            language: 'Jazyk',
+            report_bug: 'Nahlásit chybu',
+            terms_of_use: 'Podmínky použití',
+            privacy_policy: 'Zásady ochrany osobních údajů',
+         },
+         logoutBtn: 'Odhlásit se',
+      },
+      profile: {
+         title: 'Profil',
+         bio_optional: 'Bio (nepovinné)',
+         hint_1: 'Zadejte své jméno a nepovinnou profilovou fotografii',
+         hint_2:
+            'V rámci svého bio se prosím podělte o to, co byste chtěli, aby váš konverzační partner o vás věděl. To pomůže poskytovat odpovědi, které jsou lépe přizpůsobené a přesnější vašim potřebám',
+      },
+      privacy_and_security: {
+         change_pass: 'Změnit heslo',
+      },
+      change_password: {
+         title: 'Změnit heslo',
+         hint: 'Pro pokračování prosím potvrďte svou identitu zadáním svého aktuálního hesla',
+         hint_2: 'Nastavte bezpečné nové heslo',
+         hint_3: 'Zopakujte heslo, které jste zadali',
+         hint_4:
+            'Poskytněte nápovědu: zadejte připomínku, která vám pomůže si heslo připomenout, pokud bude potřeba',
+         re_enter_pass: 'Zadejte heslo znovu',
+         hint_optional: 'Nápověda (nepovinné)',
       },
       report_bug: {
          title: 'Nahlásit chybu',
-         subtitle:
-            'Prosím podrobně popište váš problém nebo poskytněte zpětnou vazbu.',
-         title_placeholder: 'Zadejte hlavní téma vaší zprávy…',
-         subtitle_placeholder: 'Zadejte podrobný přehled obsahu zprávy…',
+         hint: 'Prosím, popište svůj problém nebo poskytněte zpětnou vazbu',
       },
-      delete_conversation: {
-         title: 'Smazat konverzaci',
-         subtitle: 'Opravdu chcete smazat tuto konverzaci?',
-      },
-      delete_message: {
-         title: 'Smazat zprávu',
-         subtitle: 'Opravdu chcete smazat tuto zprávu?',
+
+      recovery_pass: {
+         title: 'Obnova hesla',
+         hint: 'Zašleme vám e-mail s instrukcemi pro resetování hesla.',
       },
    },
    conversation: {
-      placeholder: 'Napsat zprávu…',
+      placeholder: 'Zpráva',
    },
    settings: {
       title: 'Nastavení',
-      privacy_and_security: 'Ochrana osobních údajů a bezpečnost',
+      privacy_and_security: 'Soukromí a bezpečnost',
       language: 'Jazyk',
       report_bug: 'Nahlásit chybu',
       terms_of_use: 'Podmínky použití',
@@ -106,22 +107,142 @@ const translation = {
    profile: {
       title: 'Upravit profil',
       bio: 'Bio',
-      bio_optional: 'Bio (volitelný)',
+      bio_optional: 'Bio (nepovinné)',
       bio_hint:
-         'V rámci vašeho životopisu prosím sdílejte informace, které byste chtěli, aby váš konverzační partner o vás věděl. To pomůže v dostávání odpovědí, které jsou lépe přizpůsobeny vašim potřebám.',
+         'V rámci svého bio se prosím podělte o to, co byste chtěli, aby váš konverzační partner o vás věděl. To pomůže poskytovat odpovědi, které jsou lépe přizpůsobené a přesnější vašim potřebám.',
+   },
+   privacy: {
+      change_pass: 'Změnit heslo',
+      MFA: 'Dvoufázové ověření',
    },
    validation_messages: {
       required: 'Toto pole je povinné.',
       titleMaxLength: 'Název může mít nejvýše {{count}} znaků.',
-      invalidEmailFormat: 'Neplatný formát emailu.',
+      invalidEmailFormat: 'Neplatný formát e-mailu.',
       passLength: 'Heslo musí mít alespoň {{count}} znaků',
       passUppercase: 'Heslo musí obsahovat alespoň jedno velké písmeno',
       passSpecialChar: 'Heslo musí obsahovat alespoň jeden speciální znak',
-      emailAlreadyRegistered: 'Tento email je již registrován.',
+      emailAlreadyRegistered: 'Tento e-mail je již registrován.',
       failedLogin:
          'Přihlášení se nezdařilo. Zkontrolujte své přihlašovací údaje.',
-      matchPass: 'Hesla se musejí shodovat',
+      matchPass: 'Hesla se musí shodovat',
       confirmPass: 'Potvrzení hesla je povinné',
+      letterOnly: 'Jsou povolena pouze písmena.',
+   },
+   common: {
+      cancel: 'Zrušit',
+      delete: 'Smazat',
+      create: 'Vytvořit',
+      check: 'Zkontrolovat',
+      send: 'Odeslat',
+      update: 'Aktualizovat',
+      title: 'Název',
+      subtitle: 'Podnadpis',
+      search: 'Hledat',
+      name: 'Jméno',
+      description: 'Popis',
+      description_optional: 'Popis (nepovinné)',
+      email: 'E-mail',
+      password: 'Heslo',
+      back: 'Zpět',
+      edit: 'Upravit',
+      pin: 'Připnout',
+      unpin: 'Odepnout',
+      done: 'Hotovo',
+      next: 'Další',
+      select: 'Vybrat',
+      copy: 'Kopírovat',
+      of: 'z',
+      to_liked: 'Do oblíbených',
+      remove_like: 'Odstranit z oblíbených',
+      waitingForNetwork: 'Čekání na síť',
+   },
+   home: {
+      title: 'AI chathub pro zapojení s',
+      subtitle:
+         'Vytvořte si účet nebo se přihlaste pomocí níže uvedených možností',
+      appleBtn: 'Pokračovat s Apple',
+      googleBtn: 'Pokračovat s Google',
+      emailBtn: 'Pokračovat s e-mailem',
+      hero_labels: {
+         influencers: 'Influenceři',
+         artists: 'Umělci',
+         actors: 'Herci',
+         musicians: 'Hudebníci',
+         youtubers: 'YouTubeři',
+         bloggers: 'Blogeři',
+         entrepreneurs: 'Podnikatelé',
+         athletes: 'Sportovci',
+         authors: 'Autoři',
+         fashionIcons: 'Módní ikony',
+         models: 'Modelky',
+         chefs: 'Kuchaři',
+         politicians: 'Politici',
+         activists: 'Aktivisté',
+         scientists: 'Vědci',
+         techInnovators: 'Technologičtí inovatoři',
+         businessLeaders: 'Obchodní lídři',
+         professionalGamers: 'Profesionální hráči',
+         podcasters: 'Podcastři',
+         dancers: 'Tanečníci',
+         photographers: 'Fotografové',
+         filmDirectors: 'Filmoví režiséři',
+         visualArtists: 'Vizuální umělci',
+         comedians: 'Komici',
+         socialMediaStars: 'Hvězdy sociálních médií',
+         journalists: 'Novináři',
+         radioPersonalities: 'Rádio osobnosti',
+         motivationalSpeakers: 'Motivační řečníci',
+         illustrators: 'Ilustrátoři',
+         graphicDesigners: 'Grafičtí designéři',
+         djs: 'DJs',
+         vloggers: 'Vlogeři',
+         stagePerformers: 'Divadelníci',
+         writers: 'Spisovatelé',
+         cinematographers: 'Kameramani',
+         fashionDesigners: 'Módní návrháři',
+         makeupArtists: 'Vizážisté',
+         publicSpeakers: 'Veřejní řečníci',
+         environmentalists: 'Ekologové',
+         historicalFigures: 'Historické osobnosti',
+         fictionalCharacters: 'Fiktivní postavy',
+         philanthropists: 'Filantropové',
+         anyOfYourIdols: 'Jakýkoli z vašich idolů',
+      },
+   },
+   policy: {
+      item_1: 'Registrací souhlasíte s našimi',
+      terms_of_use: 'Podmínkami služby',
+      privacy_and_security: 'Zásadami ochrany osobních údajů',
+      and: 'a',
+   },
+   bottom_navigation: {
+      liked: 'Oblíbené',
+      chats: 'Chaty',
+      settings: 'Nastavení',
+   },
+   toast_messages: {
+      copied: 'Zkopírováno',
+      forwarded_to_liked: 'Odesláno do oblíbených',
+      profile_updated: 'Profil úspěšně aktualizován',
+      report_bug: 'Chyba úspěšně nahlášena.',
+      password_changed: 'Heslo úspěšně změněno',
+      reset_link: 'Odkaz pro resetování odeslán na váš e-mail',
+   },
+   modals: {
+      delete_chat: {
+         title: 'Smazat chat',
+         subtitle: 'Opravdu chcete smazat chat s {{name}}?',
+      },
+      delete_liked: {
+         title: 'Smazat oblíbené',
+         subtitle: 'Opravdu chcete smazat tuto zprávu ze seznamu oblíbených?',
+      },
+      delete_account: {
+         title: 'Smazat účet',
+         subtitle:
+            'Opravdu chcete smazat svůj účet? Všechny vaše konverzace budou trvale smazány a nelze je obnovit.',
+      },
    },
 }
 

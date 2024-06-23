@@ -1,126 +1,247 @@
 const translation = {
+   search: {
+      empty: 'Geen zoekresultaten gevonden',
+      found: 'bericht gevonden',
+      found_plural: 'berichten gevonden',
+      no_results: 'Geen resultaten gevonden',
+   },
+   screens: {
+      signup: {
+         title: 'Maak een account aan',
+         subtitle: 'Heb je al een account?',
+         loginLinkLabel: 'Inloggen',
+         btn: 'Doorgaan',
+         hint: 'Wachtwoord moet minimaal 8 tekens bevatten',
+      },
+      login: {
+         title: 'Inloggen',
+         forgotPass: 'Wachtwoord vergeten?',
+         btn: 'Doorgaan',
+         howTo: 'Hoe dichterbij komen?',
+         createAccount: 'Maak een account aan',
+      },
+      liked: {
+         title: 'Geliked',
+         empty: {
+            title: 'Momenteel is het hier leeg',
+            subtitle:
+               "Om een bericht toe te voegen aan Geliked, houd het bericht ingedrukt,\n en selecteer 'Naar Geliked' in het contextmenu",
+         },
+      },
+      chats: {
+         title: 'Chats',
+         empty: {
+            title: 'Het is hier een beetje leeg...',
+            subtitle_1: 'Tik op de',
+            subtitle_2: `om je fascinerende reis in de wereld van 'Be > Closer' \n te beginnen met je favoriete bekende gezichten.`,
+         },
+      },
+      create_conversation: {
+         step_2: {
+            title: 'Conversatie Aanmaken',
+            subtitle_1:
+               'Voer de voor- en achternaam of bijnaam in van de persoon met wie je wilt communiceren.',
+            subtitle_2:
+               'Voor optimale zoekresultaten, geef een beschrijving op',
+         },
+         step_3: {
+            title: 'Selecteer Je Partner',
+         },
+         matches_found: 'matches gevonden',
+         match_found: 'match gevonden',
+         didnt_find: 'Heb je je gesprekspartner niet gevonden?',
+      },
+      settings: {
+         title: 'Instellingen',
+         list: {
+            profile: 'Profiel',
+            privacy_and_security: 'Privacy en Veiligheid',
+            language: 'Taal',
+            report_bug: 'Fout melden',
+            terms_of_use: 'Gebruiksvoorwaarden',
+            privacy_policy: 'Privacybeleid',
+         },
+         logoutBtn: 'Uitloggen',
+      },
+      profile: {
+         title: 'Profiel',
+         bio_optional: 'Bio (optioneel)',
+         hint_1: 'Voer je naam in en een optionele profielfoto',
+         hint_2:
+            'Deel in je bio wat je graag wilt dat je gesprekspartner over jou te weten komt. Dit helpt om beter afgestemde en nauwkeurigere antwoorden te geven op je behoeften',
+      },
+      privacy_and_security: {
+         change_pass: 'Wachtwoord wijzigen',
+      },
+      change_password: {
+         title: 'Wijzig Wachtwoord',
+         hint: ' Om door te gaan, bevestig je identiteit door je huidige wachtwoord in te voeren',
+         hint_2: 'Stel een nieuw veilig wachtwoord in',
+         hint_3: 'Herhaal het ingevoerde wachtwoord',
+         hint_4:
+            'Geef een hint: voer een herinnering in om je wachtwoord te helpen herinneren indien nodig',
+         re_enter_pass: 'Voer wachtwoord opnieuw in',
+         hint_optional: 'Hint (optioneel)',
+      },
+      report_bug: {
+         title: 'Fout Melden',
+         hint: 'Beschrijf je probleem of geef feedback',
+      },
+
+      recovery_pass: {
+         title: 'Wachtwoord Herstel',
+         hint: 'We sturen je een e-mail met instructies om je wachtwoord opnieuw in te stellen.',
+      },
+   },
+   conversation: {
+      placeholder: 'Bericht',
+   },
+   settings: {
+      title: 'Instellingen',
+      privacy_and_security: 'Privacy en Veiligheid',
+      language: 'Taal',
+      report_bug: 'Fout melden',
+      terms_of_use: 'Gebruiksvoorwaarden',
+   },
+   profile: {
+      title: 'Profiel Bewerken',
+      bio: 'Bio',
+      bio_optional: 'Bio (optioneel)',
+      bio_hint:
+         'Deel in je bio wat je graag wilt dat je gesprekspartner over jou te weten komt. Dit helpt om beter afgestemde en nauwkeurigere antwoorden te geven op je behoeften.',
+   },
+   privacy: {
+      change_pass: 'Wachtwoord wijzigen',
+      MFA: 'Twee-staps verificatie',
+   },
+   validation_messages: {
+      required: 'Dit veld is verplicht.',
+      titleMaxLength: 'Titel kan maximaal {{count}} tekens bevatten.',
+      invalidEmailFormat: 'Ongeldig e-mailformaat.',
+      passLength: 'Wachtwoord moet minimaal {{count}} tekens bevatten',
+      passUppercase: 'Wachtwoord moet minstens één hoofdletter bevatten',
+      passSpecialChar: 'Wachtwoord moet minstens één speciaal teken bevatten',
+      emailAlreadyRegistered: 'Dit e-mailadres is al geregistreerd.',
+      failedLogin: 'Inloggen mislukt. Controleer je gegevens.',
+      matchPass: 'Wachtwoorden moeten overeenkomen',
+      confirmPass: 'Bevestig wachtwoord is verplicht',
+      letterOnly: 'Alleen letters zijn toegestaan.',
+   },
    common: {
-      cancel: 'annuleren',
-      delete: 'verwijderen',
-      create: 'aanmaken',
-      check: 'controleren',
-      send: 'versturen',
-      update: 'bijwerken',
-      title: 'titel',
-      subtitle: 'ondertitel',
+      cancel: 'Annuleren',
+      delete: 'Verwijderen',
+      create: 'Aanmaken',
+      check: 'Controleren',
+      send: 'Versturen',
+      update: 'Bijwerken',
+      title: 'Titel',
+      subtitle: 'Ondertitel',
       search: 'Zoeken',
       name: 'Naam',
       description: 'Beschrijving',
       description_optional: 'Beschrijving (optioneel)',
       email: 'E-mail',
       password: 'Wachtwoord',
-   },
-   search: {
-      empty: 'Geen berichten gevonden',
-      found: 'berichten gevonden',
-   },
-   context_menu: {
-      settings: 'Instellingen',
-      report_bug: 'Bug melden',
-      logout: 'Uitloggen',
-      delete_chat: 'Chat verwijderen',
-      delete: 'Verwijderen',
+      back: 'Terug',
+      edit: 'Bewerken',
+      pin: 'Pin',
+      unpin: 'Losmaken',
+      done: 'Klaar',
+      next: 'Volgende',
+      select: 'Selecteren',
       copy: 'Kopiëren',
+      of: 'van',
+      to_liked: 'Naar Geliked',
+      remove_like: 'Verwijderen uit geliked',
+      waitingForNetwork: 'Wachten op netwerk',
    },
-   pages: {
-      signup: {
-         title: 'Maak een account',
-         subtitle:
-            'Door je aan te melden of in te loggen ga je akkoord met onze Gebruiksvoorwaarden en Privacybeleid',
-         btn: 'Account aanmaken',
-         haveAnAccount: 'Heb je al een account?',
-         login: 'Inloggen',
+   home: {
+      title: 'De AI chathub voor interactie met',
+      subtitle: 'Maak een account aan of log in met onderstaande opties',
+      appleBtn: 'Doorgaan met Apple',
+      googleBtn: 'Doorgaan met Google',
+      emailBtn: 'Doorgaan met E-mail',
+      hero_labels: {
+         influencers: 'Influencers',
+         artists: 'Artiesten',
+         actors: 'Acteurs',
+         musicians: 'Muzikanten',
+         youtubers: 'YouTubers',
+         bloggers: 'Bloggers',
+         entrepreneurs: 'Ondernemers',
+         athletes: 'Atleten',
+         authors: 'Auteurs',
+         fashionIcons: 'Mode-iconen',
+         models: 'Modellen',
+         chefs: 'Chefs',
+         politicians: 'Politici',
+         activists: 'Activisten',
+         scientists: 'Wetenschappers',
+         techInnovators: 'Tech Innovators',
+         businessLeaders: 'Bedrijfsleiders',
+         professionalGamers: 'Professionele Gamers',
+         podcasters: 'Podcasters',
+         dancers: 'Dansers',
+         photographers: 'Fotografen',
+         filmDirectors: 'Filmregisseurs',
+         visualArtists: 'Beeldende Kunstenaars',
+         comedians: 'Komieken',
+         socialMediaStars: 'Social Media Sterren',
+         journalists: 'Journalisten',
+         radioPersonalities: 'Radiopresentatoren',
+         motivationalSpeakers: 'Motivational Speakers',
+         illustrators: 'Illustrators',
+         graphicDesigners: 'Grafisch Ontwerpers',
+         djs: "DJ's",
+         vloggers: 'Vloggers',
+         stagePerformers: 'Toneelspelers',
+         writers: 'Schrijvers',
+         cinematographers: 'Cinematografen',
+         fashionDesigners: 'Modeontwerpers',
+         makeupArtists: 'Visagisten',
+         publicSpeakers: 'Publieke Sprekers',
+         environmentalists: 'Milieuactivisten',
+         historicalFigures: 'Historische Figuren',
+         fictionalCharacters: 'Fictieve Personages',
+         philanthropists: 'Filantropen',
+         anyOfYourIdols: 'Elk van je idolen',
       },
-      login: {
-         title: 'Inloggen',
-         forgotPass: 'Wachtwoord vergeten?',
-         btn: 'Inloggen',
-         howTo: 'Hoe dichterbij te komen?',
-         createAccount: 'Maak een account',
-      },
-      forgot_pass: {
-         title: 'Wachtwoord resetten',
-         subtitle:
-            'Voer je e-mail in en we sturen een link om je wachtwoord te resetten',
-         btn: 'Link sturen',
-         title2: 'Instructies verzonden',
-         subtitle2:
-            "Een e-mail met een link om een nieuw wachtwoord in te stellen is verzonden naar je e-mailadres. Controleer naast je 'Inbox' ook de 'Spam' map van je e-mail. De e-mail kan daar zijn terechtgekomen.",
-         backBtn: 'Terug naar start',
-      },
-      recovery_pass: {
-         title: 'Wachtwoord resetten',
-         subtitle:
-            'Bijna klaar! Maak een sterk nieuw wachtwoord aan en spring terug in actie!',
-         new_pass: 'Nieuw wachtwoord',
-         confirm_pass: 'Bevestig wachtwoord',
-         btn: 'Nieuw wachtwoord opslaan',
-      },
-      unavailable: {
-         title: 'Deze pagina is niet beschikbaar',
-         subtitle: 'Sorry, je kunt dit niet bereiken',
-         btn: 'Startpagina',
-      },
-      dashboard: {},
+   },
+   policy: {
+      item_1: 'Door je aan te melden ga je akkoord met onze',
+      terms_of_use: 'Servicevoorwaarden',
+      privacy_and_security: 'Privacybeleid',
+      and: 'en',
+   },
+   bottom_navigation: {
+      liked: 'Geliked',
+      chats: 'Chats',
+      settings: 'Instellingen',
+   },
+   toast_messages: {
+      copied: 'Gekopieerd',
+      forwarded_to_liked: 'Verzonden naar Geliked',
+      profile_updated: 'Profiel succesvol bijgewerkt',
+      report_bug: 'Fout succesvol gemeld.',
+      password_changed: 'Wachtwoord succesvol gewijzigd',
+      reset_link: 'De resetlink is naar je e-mail gestuurd',
    },
    modals: {
-      create_interlocutor: {
-         title: 'Kies je gesprekspartner',
+      delete_chat: {
+         title: 'Chat Verwijderen',
          subtitle:
-            'Voer de voornaam en achternaam of bijnaam in van de persoon met wie je wilt communiceren',
-         description_hint:
-            'Geef voor optimale zoekresultaten een beschrijving op',
-         back_label_link: 'Je gesprekspartner niet gevonden?',
+            'Weet je zeker dat je de chat met {{name}} wilt verwijderen?',
       },
-      report_bug: {
-         title: 'Bug melden',
-         subtitle: 'Beschrijf gedetailleerd je probleem of geef feedback.',
-         title_placeholder: 'Type het hoofdonderwerp van je melding...',
-         subtitle_placeholder:
-            'Voer een gedetailleerd overzicht van de meldingsinhoud in...',
+      delete_liked: {
+         title: 'Geliked Verwijderen',
+         subtitle:
+            'Weet je zeker dat je dit bericht uit de geliked lijst wilt verwijderen?',
       },
-      delete_conversation: {
-         title: 'Gesprek verwijderen',
-         subtitle: 'Weet je zeker dat je dit gesprek wilt verwijderen?',
+      delete_account: {
+         title: 'Account Verwijderen',
+         subtitle:
+            'Weet je zeker dat je je account wilt verwijderen? Al je gesprekken worden permanent verwijderd en kunnen niet worden hersteld.',
       },
-      delete_message: {
-         title: 'Bericht verwijderen',
-         subtitle: 'Weet je zeker dat je dit bericht wilt verwijderen?',
-      },
-   },
-   conversation: {
-      placeholder: 'Schrijf een bericht...',
-   },
-   settings: {
-      title: 'Instellingen',
-      privacy_and_security: 'Privacy en beveiliging',
-      language: 'Taal',
-      report_bug: 'Bug melden',
-      terms_of_use: 'Gebruiksvoorwaarden',
-   },
-   profile: {
-      title: 'Profiel bewerken',
-      bio: 'Bio',
-      bio_optional: 'Bio (optioneel)',
-      bio_hint:
-         'Deel in je bio wat je wilt dat je gesprekspartner over jou te weten komt. Dit zal helpen bij het leveren van reacties die beter zijn afgestemd op jouw behoeften.',
-   },
-   validation_messages: {
-      required: 'Dit veld is verplicht.',
-      titleMaxLength: 'Titel mag maximaal {{count}} tekens bevatten.',
-      invalidEmailFormat: 'Ongeldig e-mailformaat.',
-      passLength: 'Wachtwoord moet minstens {{count}} tekens bevatten',
-      passUppercase: 'Wachtwoord moet minimaal één hoofdletter bevatten',
-      passSpecialChar: 'Wachtwoord moet minimaal één speciaal teken bevatten',
-      emailAlreadyRegistered: 'Dit e-mailadres is al geregistreerd.',
-      failedLogin: 'Inloggen mislukt. Controleer je gegevens.',
-      matchPass: 'Wachtwoorden moeten overeenkomen',
-      confirmPass: 'Bevestiging van het wachtwoord is verplicht',
    },
 }
 

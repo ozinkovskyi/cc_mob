@@ -1,101 +1,100 @@
 const translation = {
-   common: {
-      cancel: 'iptal',
-      delete: 'sil',
-      create: 'oluştur',
-      check: 'kontrol et',
-      send: 'gönder',
-      update: 'güncelle',
-      title: 'başlık',
-      subtitle: 'alt başlık',
-      search: 'Ara',
-      name: 'Ad',
-      description: 'Açıklama',
-      description_optional: 'Açıklama (isteğe bağlı)',
-      email: 'E-posta',
-      password: 'Şifre',
-   },
    search: {
-      empty: 'Mesaj bulunamadı',
+      empty: 'Arama sonuçları bulunamadı',
       found: 'mesaj bulundu',
+      found_plural: 'mesaj bulundu',
+      no_results: 'Sonuç bulunamadı',
    },
-   context_menu: {
-      settings: 'Ayarlar',
-      report_bug: 'Hata bildir',
-      logout: 'Çıkış yap',
-      delete_chat: 'Sohbeti sil',
-      delete: 'Sil',
-      copy: 'Kopyala',
-   },
-   pages: {
+   screens: {
       signup: {
-         title: 'Bir hesap oluştur',
-         subtitle:
-            'Kaydolurken veya giriş yaparken Kullanım Şartlarımızı ve Gizlilik Politikamızı kabul etmiş olursunuz',
-         btn: 'Hesap Oluştur',
-         haveAnAccount: 'Bir hesabınız var mı?',
-         login: 'Giriş yap',
+         title: 'Hesap oluştur',
+         subtitle: 'Zaten bir hesabınız var mı?',
+         loginLinkLabel: 'Giriş yap',
+         btn: 'Devam et',
+         hint: 'Şifre en az 8 karakter içermelidir',
       },
       login: {
          title: 'Giriş yap',
          forgotPass: 'Şifrenizi mi unuttunuz?',
-         btn: 'Giriş yap',
-         howTo: 'Nasıl > Daha Yakın Olunur?',
-         createAccount: 'Hesap Oluştur',
+         btn: 'Devam et',
+         howTo: 'Nasıl Daha Yakın Olunur?',
+         createAccount: 'Hesap oluştur',
       },
-      forgot_pass: {
-         title: 'Şifreyi sıfırla',
-         subtitle:
-            'E-postanızı girin ve şifre sıfırlama bağlantısını gönderelim',
-         btn: 'Bağlantıyı Gönder',
-         title2: 'Talimatlar Gönderildi',
-         subtitle2:
-            "Yeni bir şifre belirlemek için bir bağlantı içeren e-posta adresinize gönderildi. 'Gelen Kutusu' klasörünüze ek olarak lütfen e-posta 'Spam' klasörünüzü de kontrol edin. E-posta oraya yönlendirilmiş olabilir.",
-         backBtn: 'Ana Sayfa’ya Dön',
+      liked: {
+         title: 'Beğenilenler',
+         empty: {
+            title: 'Şu anda burada boş',
+            subtitle:
+               "Bir mesajı Beğenilenler'e eklemek için mesaja uzun basın, ardından açılan menüden 'Beğenilenlere' seçeneğini seçin",
+         },
       },
-      recovery_pass: {
-         title: 'Şifreyi sıfırla',
-         subtitle:
-            'Neredeyse oradasınız! Güçlü bir yeni şifre oluşturun ve harekete geçin!',
-         new_pass: 'Yeni şifre',
-         confirm_pass: 'Şifreyi onayla',
-         btn: 'Yeni Şifreyi Kaydet',
+      chats: {
+         title: 'Sohbetler',
+         empty: {
+            title: 'Burada biraz boş...',
+            subtitle_1: 'Başlamak için',
+            subtitle_2: `tuşuna dokunun ve 'Be > Closer' dünyasında favori tanıdık yüzlerle büyüleyici yolculuğunuza başlayın.`,
+         },
       },
-      unavailable: {
-         title: 'Bu sayfa mevcut değil',
-         subtitle: 'Üzgünüz, buna erişemezsiniz',
-         btn: 'Ana Sayfa',
+      create_conversation: {
+         step_2: {
+            title: 'Sohbet Oluştur',
+            subtitle_1:
+               'İletişim kurmak istediğiniz kişinin adını ve soyadını veya takma adını girin.',
+            subtitle_2:
+               'En iyi arama sonuçları için lütfen bir açıklama sağlayın',
+         },
+         step_3: {
+            title: 'Partnerinizi Seçin',
+         },
+         matches_found: 'eşleşme bulundu',
+         match_found: 'eşleşme bulundu',
+         didnt_find: 'Sohbet partnerinizi bulamadınız mı?',
       },
-      dashboard: {},
-   },
-   modals: {
-      create_interlocutor: {
-         title: 'Muhatap seçin',
-         subtitle:
-            'İletişim kurmak istediğiniz kişinin adını ve soyadını veya takma adını girin',
-         description_hint:
-            'Optimal arama sonuçları için lütfen bir açıklama sağlayın',
-         back_label_link: "Muhatap'ınızı bulamadınız mı?",
+      settings: {
+         title: 'Ayarlar',
+         list: {
+            profile: 'Profil',
+            privacy_and_security: 'Gizlilik ve Güvenlik',
+            language: 'Dil',
+            report_bug: 'Hata bildir',
+            terms_of_use: 'Kullanım Şartları',
+            privacy_policy: 'Gizlilik Politikası',
+         },
+         logoutBtn: 'Çıkış Yap',
+      },
+      profile: {
+         title: 'Profil',
+         bio_optional: 'Biyografi (isteğe bağlı)',
+         hint_1: 'Adınızı ve isteğe bağlı bir profil fotoğrafı girin',
+         hint_2:
+            'Biyografinizde, sohbet partnerinizin sizinle ilgili neler öğrenmesini istediğinizi paylaşın. Bu, ihtiyaçlarınıza daha uygun ve daha doğru yanıtlar vermeye yardımcı olacaktır',
+      },
+      privacy_and_security: {
+         change_pass: 'Şifre değiştir',
+      },
+      change_password: {
+         title: 'Şifre Değiştir',
+         hint: 'Devam etmek için, mevcut şifrenizi girerek kimliğinizi doğrulayın',
+         hint_2: 'Güvenli yeni bir şifre belirleyin',
+         hint_3: 'Girdiğiniz şifreyi tekrarlayın',
+         hint_4:
+            'Bir ipucu verin: şifrenizi hatırlamanıza yardımcı olacak bir hatırlatıcı girin',
+         re_enter_pass: 'Şifreyi tekrar girin',
+         hint_optional: 'İpucu (isteğe bağlı)',
       },
       report_bug: {
-         title: 'Hata bildir',
-         subtitle:
-            'Lütfen sorununuzu detaylandırın veya geri bildirimde bulunun.',
-         title_placeholder: 'Raporunuzun ana konusunu yazın…',
-         subtitle_placeholder:
-            'Rapor içeriğine dair detaylı bir genel bakış girin…',
+         title: 'Hata Bildir',
+         hint: 'Lütfen sorununuzu detaylandırın veya geri bildirimde bulunun',
       },
-      delete_conversation: {
-         title: 'Konuşmayı Sil',
-         subtitle: 'Bu konuşmayı silmek istediğinizden emin misiniz?',
-      },
-      delete_message: {
-         title: 'Mesajı Sil',
-         subtitle: 'Bu mesajı silmek istediğinizden emin misiniz?',
+
+      recovery_pass: {
+         title: 'Şifre Kurtarma',
+         hint: 'Şifrenizi sıfırlamak için size e-posta ile talimatlar göndereceğiz.',
       },
    },
    conversation: {
-      placeholder: 'Bir mesaj yazın…',
+      placeholder: 'Mesaj',
    },
    settings: {
       title: 'Ayarlar',
@@ -109,19 +108,140 @@ const translation = {
       bio: 'Biyografi',
       bio_optional: 'Biyografi (isteğe bağlı)',
       bio_hint:
-         'Biyografinizde, sohbet partnerinizin sizin hakkınızda ne öğrenmesini istediğinizi paylaşın. Bu, ihtiyaçlarınıza daha iyi uyum sağlayan ve daha kesin yanıtlar sunmada yardımcı olacaktır.',
+         'Biyografinizde, sohbet partnerinizin sizinle ilgili neler öğrenmesini istediğinizi paylaşın. Bu, ihtiyaçlarınıza daha uygun ve daha doğru yanıtlar vermeye yardımcı olacaktır.',
+   },
+   privacy: {
+      change_pass: 'Şifre değiştir',
+      MFA: 'İki adımlı doğrulama',
    },
    validation_messages: {
-      required: 'Bu alan gereklidir.',
+      required: 'Bu alan zorunludur.',
       titleMaxLength: 'Başlık en fazla {{count}} karakter olabilir.',
       invalidEmailFormat: 'Geçersiz e-posta formatı.',
       passLength: 'Şifre en az {{count}} karakter olmalıdır',
       passUppercase: 'Şifre en az bir büyük harf içermelidir',
       passSpecialChar: 'Şifre en az bir özel karakter içermelidir',
       emailAlreadyRegistered: 'Bu e-posta zaten kayıtlı.',
-      failedLogin: 'Giriş başarısız. Kimlik bilgilerinizi kontrol edin.',
-      matchPass: 'Şifreler eşleşmeli',
-      confirmPass: 'Şifre Onayı gereklidir',
+      failedLogin: 'Giriş başarısız. Lütfen kimlik bilgilerinizi kontrol edin.',
+      matchPass: 'Şifreler eşleşmelidir',
+      confirmPass: 'Şifreyi Onayla alanı zorunludur',
+      letterOnly: 'Sadece harflere izin verilir.',
+   },
+   common: {
+      cancel: 'İptal',
+      delete: 'Sil',
+      create: 'Oluştur',
+      check: 'Kontrol et',
+      send: 'Gönder',
+      update: 'Güncelle',
+      title: 'Başlık',
+      subtitle: 'Alt başlık',
+      search: 'Ara',
+      name: 'İsim',
+      description: 'Açıklama',
+      description_optional: 'Açıklama (isteğe bağlı)',
+      email: 'E-posta',
+      password: 'Şifre',
+      back: 'Geri',
+      edit: 'Düzenle',
+      pin: 'Sabitle',
+      unpin: 'Sabitlemeyi kaldır',
+      done: 'Bitti',
+      next: 'Sonraki',
+      select: 'Seç',
+      copy: 'Kopyala',
+      of: 'nin',
+      to_liked: 'Beğenilenlere',
+      remove_like: 'Beğenilenlerden kaldır',
+      waitingForNetwork: 'Ağ Bekleniyor',
+   },
+   home: {
+      title: 'İle etkileşim için AI sohbet merkezi',
+      subtitle: 'Aşağıdaki seçeneklerle hesap oluşturun veya giriş yapın',
+      appleBtn: 'Apple ile Devam Et',
+      googleBtn: 'Google ile Devam Et',
+      emailBtn: 'E-posta ile Devam Et',
+      hero_labels: {
+         influencers: 'Influencerlar',
+         artists: 'Sanatçılar',
+         actors: 'Aktörler',
+         musicians: 'Müzisyenler',
+         youtubers: 'YouTuberlar',
+         bloggers: 'Blogcular',
+         entrepreneurs: 'Girişimciler',
+         athletes: 'Atletler',
+         authors: 'Yazarlar',
+         fashionIcons: 'Moda İkonları',
+         models: 'Modeller',
+         chefs: 'Şefler',
+         politicians: 'Politikacılar',
+         activists: 'Aktivistler',
+         scientists: 'Bilim İnsanları',
+         techInnovators: 'Teknoloji Yenilikçileri',
+         businessLeaders: 'İş Liderleri',
+         professionalGamers: 'Profesyonel Oyuncular',
+         podcasters: 'Podcast Yayıncıları',
+         dancers: 'Dansçılar',
+         photographers: 'Fotoğrafçılar',
+         filmDirectors: 'Film Yönetmenleri',
+         visualArtists: 'Görsel Sanatçılar',
+         comedians: 'Komedyenler',
+         socialMediaStars: 'Sosyal Medya Yıldızları',
+         journalists: 'Gazeteciler',
+         radioPersonalities: 'Radyo Kişilikleri',
+         motivationalSpeakers: 'Motivasyon Konuşmacıları',
+         illustrators: 'İllüstratörler',
+         graphicDesigners: 'Grafik Tasarımcılar',
+         djs: 'DJler',
+         vloggers: 'Vloggerlar',
+         stagePerformers: 'Sahne Performansçıları',
+         writers: 'Yazarlar',
+         cinematographers: 'Görüntü Yönetmenleri',
+         fashionDesigners: 'Moda Tasarımcıları',
+         makeupArtists: 'Makyaj Sanatçıları',
+         publicSpeakers: 'Kamu Konuşmacıları',
+         environmentalists: 'Çevreciler',
+         historicalFigures: 'Tarihi Figürler',
+         fictionalCharacters: 'Kurgusal Karakterler',
+         philanthropists: 'Hayırseverler',
+         anyOfYourIdols: 'Herhangi bir idolünüz',
+      },
+   },
+   policy: {
+      item_1: 'Kaydolarak, şu şartlarımızı kabul etmiş olursunuz:',
+      terms_of_use: 'Hizmet Şartları',
+      privacy_and_security: 'Gizlilik Politikası',
+      and: 've',
+   },
+   bottom_navigation: {
+      liked: 'Beğenilenler',
+      chats: 'Sohbetler',
+      settings: 'Ayarlar',
+   },
+   toast_messages: {
+      copied: 'Kopyalandı',
+      forwarded_to_liked: 'Beğenilenlere yönlendirildi',
+      profile_updated: 'Profil başarıyla güncellendi',
+      report_bug: 'Hata bildirimi başarıyla gönderildi.',
+      password_changed: 'Şifre başarıyla değiştirildi',
+      reset_link: 'Şifre sıfırlama bağlantısı e-postanıza gönderildi',
+   },
+   modals: {
+      delete_chat: {
+         title: 'Sohbeti Sil',
+         subtitle:
+            '{{name}} ile olan sohbeti silmek istediğinizden emin misiniz?',
+      },
+      delete_liked: {
+         title: 'Beğenileni Sil',
+         subtitle:
+            'Bu mesajı beğenilenler listesinden silmek istediğinizden emin misiniz?',
+      },
+      delete_account: {
+         title: 'Hesabı Sil',
+         subtitle:
+            'Hesabınızı silmek istediğinizden emin misiniz? Tüm sohbetleriniz kalıcı olarak silinecek ve geri alınamayacaktır.',
+      },
    },
 }
 
