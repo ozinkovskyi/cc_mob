@@ -1,10 +1,25 @@
 import React from 'react'
-import { LanguageListItemContainer, LanguageListItemText } from './styled'
+import {
+   LanguageContentWrapper,
+   LanguageListItemContainer,
+   LanguageListItemNativeText,
+   LanguageListItemText,
+} from './styled'
+import { SvgXml } from 'react-native-svg'
+import { checkIco } from '../../Svg/SvgIcons'
+import { useTranslation } from 'react-i18next'
 
-const LanguageListItem = ({ label, onPress }) => {
+const LanguageListItem = ({ code, label, onPress, native }) => {
+   const { i18n } = useTranslation()
+   const isCurrentLanguage = i18n.language === code
+
    return (
       <LanguageListItemContainer onPress={onPress}>
-         <LanguageListItemText>{label}</LanguageListItemText>
+         <LanguageContentWrapper>
+            <LanguageListItemText>{label}</LanguageListItemText>
+            <LanguageListItemNativeText>{native}</LanguageListItemNativeText>
+         </LanguageContentWrapper>
+         {isCurrentLanguage && <SvgXml xml={checkIco} />}
       </LanguageListItemContainer>
    )
 }

@@ -66,7 +66,7 @@ const ConversationHeader = memo(() => {
                   </ConversationHeaderName>
                   {!isConnected ? (
                      <ConversationNoNetworkText>
-                        Waiting for Network...
+                        {t('common.waitingForNetwork')}
                      </ConversationNoNetworkText>
                   ) : null}
                </ConversationHeaderNameWrapper>

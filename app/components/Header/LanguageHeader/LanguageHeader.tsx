@@ -6,13 +6,17 @@ import {
    LanguageHeaderLine,
    LanguageHeaderTitle,
 } from './styled'
+import { useTranslation } from 'react-i18next'
 
 const LanguageHeader = memo(() => {
+   const { t } = useTranslation()
    return (
       <>
          <LanguageHeaderContainer>
-            <BackButton label="Back" isArrow={true} />
-            <LanguageHeaderTitle>Language</LanguageHeaderTitle>
+            <BackButton label={t('common.back')} isArrow />
+            <LanguageHeaderTitle>
+               {t('screens.settings.list.language')}
+            </LanguageHeaderTitle>
             <HiddenBlock>.</HiddenBlock>
          </LanguageHeaderContainer>
          <LanguageHeaderLine />
