@@ -18,6 +18,7 @@ const LanguageList = () => {
                   {...item}
                   label={item.label}
                   onPress={() => handleChangeLanguage(item.code)}
+                  isLast={index === LANGUAGES.length - 1}
                />
                {index < LANGUAGES.length - 1 && <LanguageLine />}
             </React.Fragment>

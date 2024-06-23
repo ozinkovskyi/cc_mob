@@ -73,6 +73,7 @@ export enum SearchTypes {
 
 export const LANGUAGES = [
    { label: 'English', code: 'en', native: 'English', rtl: false },
+   { label: 'Ukrainian', code: 'uk', native: 'Українська', rtl: false },
    { label: 'Arabic', code: 'ar', native: 'العربية', rtl: true },
    { label: 'Chinese', code: 'zh', native: '中文', rtl: false },
    { label: 'Czech', code: 'cs', native: 'Čeština', rtl: false },
@@ -89,5 +90,4 @@ export const LANGUAGES = [
    { label: 'Russian', code: 'ru', native: 'Русский', rtl: false },
    { label: 'Spanish', code: 'es', native: 'Español', rtl: false },
    { label: 'Turkish', code: 'tr', native: 'Türkçe', rtl: false },
-   { label: 'Ukrainian', code: 'uk', native: 'Українська', rtl: false },
 ]
