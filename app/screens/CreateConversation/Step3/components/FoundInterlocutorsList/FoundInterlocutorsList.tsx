@@ -42,7 +42,9 @@ const FoundInterlocutorsList = () => {
          {error && <ErrorText>{error}</ErrorText>}
          <LinkText
             onPress={() =>
-               navigation.navigate(SCREENS_NAME.CREATE_CONVERSATION_STEP_1)
+               navigation.navigate(
+                  SCREENS_NAME.CREATE_CONVERSATION_STEP_2_BY_NAME
+               )
             }
          >
             {t('screens.create_conversation.didnt_find')}

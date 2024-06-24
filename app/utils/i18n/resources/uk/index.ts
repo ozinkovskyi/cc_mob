@@ -98,7 +98,7 @@ const translation = {
    },
    settings: {
       title: 'Налаштування',
-      privacy_and_security: 'Конфіденційність та безпека',
+      privacy_and_security: 'Приватність та безпека',
       language: 'Мова',
       report_bug: 'Повідомити про помилку',
       terms_of_use: 'Умови використання',
@@ -143,7 +143,7 @@ const translation = {
       email: 'Електронна пошта',
       password: 'Пароль',
       back: 'Назад',
-      edit: 'Редагувати',
+      edit: 'Ред.',
       pin: 'Закріпити',
       unpin: 'Відкріпити',
       done: 'Готово',
@@ -161,7 +161,7 @@ const translation = {
          'Створіть обліковий запис або увійдіть за допомогою варіантів нижче',
       appleBtn: 'Продовжити з Apple',
       googleBtn: 'Продовжити з Google',
-      emailBtn: 'Продовжити з електронною поштою',
+      emailBtn: 'Продовжити з ел. поштою',
       hero_labels: {
          influencers: 'Інфлюенсери',
          artists: 'Митці',

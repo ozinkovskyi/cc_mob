@@ -55,7 +55,7 @@ const translation = {
          title: 'Настройки',
          list: {
             profile: 'Профиль',
-            privacy_and_security: 'Конфиденциальность и безопасность',
+            privacy_and_security: 'Приватность и безопасность',
             language: 'Язык',
             report_bug: 'Сообщить об ошибке',
             terms_of_use: 'Условия использования',
@@ -144,7 +144,7 @@ const translation = {
       email: 'Электронная почта',
       password: 'Пароль',
       back: 'Назад',
-      edit: 'Редактировать',
+      edit: 'Ред.',
       pin: 'Закрепить',
       unpin: 'Открепить',
       done: 'Готово',

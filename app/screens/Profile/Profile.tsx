@@ -173,7 +173,7 @@ const Profile = () => {
             <BtnWrapper>
                <Button
                   onPress={handleOpenModal}
-                  title={t('common.delete')}
+                  title={t('modals.delete_account.title')}
                   borderRadius={'14'}
                   isDelete
                />
