@@ -16,6 +16,7 @@ import {
    CancelContainer,
    CancelText,
    ClearIcon,
+   ClearIconContainer,
    InputSearchContainer,
    SearchIcon,
    SearchInputEl,
@@ -41,8 +42,9 @@ const InputSearch: React.FC<Props> = ({ placeholder = '', searchType }) => {
    const [cancelContainerWidth, setCancelContainerWidth] = useState(0)
    const paddings = 32
    const windowWidth = Dimensions.get('window').width - paddings
-   const cancelContainerPercent = Math.round((cancelContainerWidth / windowWidth) * 100)
-   console.log(cancelContainerPercent,'cancelContainerPercent<<<')
+   const cancelContainerPercent = Math.round(
+      (cancelContainerWidth / windowWidth) * 100
+   )
    const positionRight = cancelContainerWidth + 16
    const filteredList = list.filter((conversation: IConversation) =>
       conversation.interlocutor.name
@@ -69,7 +71,6 @@ const InputSearch: React.FC<Props> = ({ placeholder = '', searchType }) => {
                useNativeDriver: true,
             }),
          ]).start()
-         return
       } else if (!open && isSearch) {
          dispatch(toggleSearch(false))
          Animated.parallel([
@@ -102,9 +103,20 @@ const InputSearch: React.FC<Props> = ({ placeholder = '', searchType }) => {
       }
    }, [searchType, widthAnim, cancelContainerWidth, cancelContainerPercent])
 
+   const onFocus = () => {
+      if (
+         searchType === SearchTypes.CONVERSATION ||
+         searchType === SearchTypes.LANGUAGE
+      ) {
+         handleAnimation(true)
+         inputRef.current.focus()
+      }
+   }
+
    const onBlur = () => {
       if (searchType !== SearchTypes.MESSAGE) {
          handleAnimation(false)
+         Keyboard.dismiss()
       }
    }
 
@@ -112,11 +124,12 @@ const InputSearch: React.FC<Props> = ({ placeholder = '', searchType }) => {
       <InputSearchContainer>
          <SearchIcon xml={searchIco} />
          {searchText && (
-            <ClearIcon
-               xml={clearIco}
+            <ClearIconContainer
                onPress={() => handleSearch('')}
                positionRight={positionRight}
-            />
+            >
+               <ClearIcon xml={clearIco} />
+            </ClearIconContainer>
          )}
          <SearchInputEl
             ref={inputRef}
@@ -124,7 +137,7 @@ const InputSearch: React.FC<Props> = ({ placeholder = '', searchType }) => {
             placeholder={placeholder}
             value={searchText}
             onChangeText={handleSearch}
-            onFocus={() => handleAnimation(true)}
+            onFocus={onFocus}
             onBlur={onBlur}
             style={{
                width: widthAnim.interpolate({
@@ -148,9 +161,9 @@ const InputSearch: React.FC<Props> = ({ placeholder = '', searchType }) => {
          >
             <TouchableOpacity
                onPress={() => {
+                  Keyboard.dismiss()
                   handleSearch('')
                   handleAnimation(false)
-                  Keyboard.dismiss()
                }}
             >
                <CancelText>{t('common.cancel')}</CancelText>
@@ -160,4 +173,4 @@ const InputSearch: React.FC<Props> = ({ placeholder = '', searchType }) => {
    )
 }
 
-export default InputSearch
+export default React.memo(InputSearch)

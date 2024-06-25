@@ -1,5 +1,5 @@
 import styled from 'styled-components/native'
-import { Animated, Text, TextInput, View } from 'react-native'
+import { Animated, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import theme from '../../../../theme'
 import { SvgXml } from 'react-native-svg'
 
@@ -26,14 +26,17 @@ export const SearchIcon = styled(SvgXml)`
    z-index: 1;
 `
 
-export const ClearIcon = styled(SvgXml)`
-   position: absolute;
+export const ClearIconContainer = styled(TouchableOpacity)`
    right: ${({ positionRight }) => `${positionRight}px`};
+   position: absolute;
    top: 9px;
    z-index: 1;
 `
+
+export const ClearIcon = styled(SvgXml)``
+
 export const CancelContainer = styled(Animated.View)`
-   padding-left: 15px;
+   padding-left: 16px;
    align-items: center;
    justify-content: center;
 `
