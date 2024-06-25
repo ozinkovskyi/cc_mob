@@ -22,13 +22,13 @@ export const InputSearchContainer = styled(View)`
 export const SearchIcon = styled(SvgXml)`
    position: absolute;
    left: 16px;
-   top: 9px;
+   top: 10px;
    z-index: 1;
 `
 
 export const ClearIcon = styled(SvgXml)`
    position: absolute;
-   right: 80px;
+   right: ${({ positionRight }) => `${positionRight}px`};
    top: 9px;
    z-index: 1;
 `
