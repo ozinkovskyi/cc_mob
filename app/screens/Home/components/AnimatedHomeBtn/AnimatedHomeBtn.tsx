@@ -19,6 +19,7 @@ const AnimatedHomeBtn = () => {
       t('home.hero_labels.artists'),
       t('home.hero_labels.actors'),
       t('home.hero_labels.musicians'),
+      t('home.hero_labels.anyOfYourIdols'),
       t('home.hero_labels.youtubers'),
       t('home.hero_labels.bloggers'),
       t('home.hero_labels.entrepreneurs'),
@@ -57,7 +58,6 @@ const AnimatedHomeBtn = () => {
       t('home.hero_labels.historicalFigures'),
       t('home.hero_labels.fictionalCharacters'),
       t('home.hero_labels.philanthropists'),
-      t('home.hero_labels.anyOfYourIdols'),
    ]
 
    const updateContainerWidth = () => {
