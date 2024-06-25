@@ -45,7 +45,7 @@ const translation = {
                'Для оптимальних результатів пошуку, будь ласка, надайте опис',
          },
          step_3: {
-            title: 'Виберіть свого партнера',
+            title: 'Виберіть співрозмовника',
          },
          matches_found: 'знайдено співпадінь',
          match_found: 'знайдено співпадіння',
@@ -55,7 +55,7 @@ const translation = {
          title: 'Налаштування',
          list: {
             profile: 'Профіль',
-            privacy_and_security: 'Конфіденційність та безпека',
+            privacy_and_security: 'Приватність та безпека',
             language: 'Мова',
             report_bug: 'Повідомити про помилку',
             terms_of_use: 'Умови використання',
@@ -161,7 +161,7 @@ const translation = {
          'Створіть обліковий запис або увійдіть за допомогою варіантів нижче',
       appleBtn: 'Продовжити з Apple',
       googleBtn: 'Продовжити з Google',
-      emailBtn: 'Продовжити з ел. поштою',
+      emailBtn: 'Продовжити з Email',
       hero_labels: {
          influencers: 'Інфлюенсери',
          artists: 'Митці',
