@@ -119,7 +119,7 @@ const InputSearch: React.FC<Props> = ({ placeholder = '', searchType }) => {
          Keyboard.dismiss()
       }
    }
-
+   //TODO:: bug with focus and blur: Keyboard.dismiss() doesn't work in conversation search after liked search only
    return (
       <InputSearchContainer>
          <SearchIcon xml={searchIco} />
