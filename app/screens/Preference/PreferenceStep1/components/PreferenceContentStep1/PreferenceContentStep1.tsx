@@ -16,6 +16,7 @@ import img6 from '../../../../../assets/slider/6.png'
 import img7 from '../../../../../assets/slider/7.png'
 import img8 from '../../../../../assets/slider/8.png'
 import img9 from '../../../../../assets/slider/9.png'
+import { useTranslation } from 'react-i18next'
 
 interface CircleImageProps {
    source: string
@@ -48,14 +49,24 @@ const CircleImage: React.FC<CircleImageProps> = ({
    </CircleImgWrapper>
 )
 const PreferenceContentStep1 = () => {
+   const { t } = useTranslation()
+
    const imagesData = [
       [
-         { source: img1, size: 100, name: 'Cristiano \nRonaldo' },
-         { source: img2, size: 100, name: 'Dwight\nD. Eisenhower' },
+         {
+            source: img1,
+            size: 100,
+            name: t('screens.preference.step_1.names.cristiano_ronaldo'),
+         },
+         {
+            source: img2,
+            size: 100,
+            name: t('screens.preference.step_1.names.dwight_d_eisenhower'),
+         },
          {
             source: img3,
             size: 120,
-            name: 'Oprah \nWinfrey',
+            name: t('screens.preference.step_1.names.oprah_winfrey'),
             style: { transform: [{ translateY: 10 }] },
          },
       ],
@@ -64,18 +75,20 @@ const PreferenceContentStep1 = () => {
             source: img4,
             size: 90,
             style: { transform: [{ translateY: -25 }] },
-            name: 'Stephen \nKing',
+            name: t('screens.preference.step_1.names.stephen_king'),
          },
          {
             source: img9,
             size: 140,
             glow: true,
-            name: 'Choose \n your own \npreference',
+            name: t(
+               'screens.preference.step_1.names.choose_your_own_preference'
+            ),
          },
          {
             source: img5,
             size: 90,
-            name: 'Marilyn \nMonroe',
+            name: t('screens.preference.step_1.names.marilyn_monroe'),
          },
       ],
       [
@@ -83,17 +96,17 @@ const PreferenceContentStep1 = () => {
             source: img6,
             size: 120,
             style: { transform: [{ translateY: -30 }] },
-            name: 'Frida \nKahlo',
+            name: t('screens.preference.step_1.names.frida_kahlo'),
          },
          {
             source: img7,
             size: 90,
-            name: 'Quentin \nTarantino',
+            name: t('screens.preference.step_1.names.quentin_tarantino'),
          },
          {
             source: img8,
             size: 100,
-            name: 'Albert \nEinstein',
+            name: t('screens.preference.step_1.names.albert_einstein'),
             style: { transform: [{ translateY: -20 }] },
          },
       ],

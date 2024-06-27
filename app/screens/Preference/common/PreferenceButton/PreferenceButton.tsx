@@ -5,6 +5,7 @@ import {
    PreferenceBtnText,
    PreferenceButtonContainer,
 } from './styled'
+import { useTranslation } from 'react-i18next'
 
 const PreferenceButton = ({
    label = '',
@@ -13,6 +14,7 @@ const PreferenceButton = ({
    loading = false,
 }) => {
    const [dots, setDots] = useState('')
+   const { t } = useTranslation()
 
    useEffect(() => {
       if (loading) {
@@ -36,7 +38,10 @@ const PreferenceButton = ({
       <PreferenceButtonContainer onPress={onPress} isDisabled={isDisabled}>
          <GlowEffect>
             {loading ? (
-               <LoadingText>Loading{dots}</LoadingText>
+               <LoadingText>
+                  {t('common.loading')}
+                  {dots}
+               </LoadingText>
             ) : (
                <PreferenceBtnText>{label}</PreferenceBtnText>
             )}

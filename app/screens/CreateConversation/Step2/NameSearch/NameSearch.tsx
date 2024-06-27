@@ -30,9 +30,7 @@ const NameSearch = ({ navigation }) => {
    const { t } = useTranslation()
 
    const validationSchema = Yup.object().shape({
-      name: Yup.string()
-         .required(t('validation_messages.required'))
-         .matches(/^[A-Za-zА-Яа-я\s]+$/, t('validation_messages.letterOnly')),
+      name: Yup.string().required(t('validation_messages.required')),
       description: Yup.string(),
    })
 

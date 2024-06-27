@@ -33,7 +33,7 @@ const translation = {
          empty: {
             title: 'Es ist ein bisschen leer hier…',
             subtitle_1: 'Tippen Sie auf das',
-            subtitle_2: `um Ihre faszinierende Reise in die Welt von 'Be > Closer' \n mit Ihren Lieblingsbekannten zu beginnen.`,
+            subtitle_2: `um Ihre faszinierende \n Reise in die Welt von 'Be > Closer' \n mit Ihren Lieblingsbekannten zu beginnen.`,
          },
       },
       create_conversation: {
@@ -72,6 +72,63 @@ const translation = {
       },
       privacy_and_security: {
          change_pass: 'Passwort ändern',
+      },
+      preference: {
+         step_1: {
+            title: 'Wählen wir Ihren ersten Gesprächspartner',
+            subtitle:
+               'Stellen Sie Ihre Präferenzen ein, und wir helfen Ihnen, einen Gesprächspartner zu finden. Wählen Sie Ihre Lieblingsfelder aus, und wir empfehlen Ihnen die besten Persönlichkeiten zum Plaudern!',
+            btn: 'Präferenzen festlegen',
+            names: {
+               cristiano_ronaldo: 'Cristiano \nRonaldo',
+               dwight_d_eisenhower: 'Dwight\nD. Eisenhower',
+               oprah_winfrey: 'Oprah \nWinfrey',
+               stephen_king: 'Stephen \nKing',
+               choose_your_own_preference:
+                  'Wählen \n Sie Ihre eigenen \nPräferenzen',
+               marilyn_monroe: 'Marilyn \nMonroe',
+               frida_kahlo: 'Frida \nKahlo',
+               quentin_tarantino: 'Quentin \nTarantino',
+               albert_einstein: 'Albert \nEinstein',
+            },
+         },
+         step_2: {
+            title: 'Wählen Sie Ihre Interessen',
+            btn: 'Präferenzen speichern',
+            tag_labels: {
+               sports: 'Sport',
+               film_television: 'Film & Fernsehen',
+               science: 'Wissenschaft',
+               music: 'Musik',
+               art: 'Kunst',
+               politics: 'Politik',
+               theatre: 'Theater',
+               health_medicine: 'Gesundheit & Medizin',
+               history_culture: 'Geschichte & Kultur',
+               journalism: 'Journalismus',
+               law_justice: 'Recht & Gerechtigkeit',
+               media: 'Medien',
+               exploration_adventure: 'Erkundung & Abenteuer',
+               technology: 'Technologie',
+               business: 'Wirtschaft',
+               education: 'Bildung',
+               philosophy: 'Philosophie',
+               comedy: 'Komödie',
+               design: 'Design',
+               culinary_arts: 'Kulinarische Künste',
+               literature: 'Literatur',
+               military: 'Militär',
+               fashion: 'Mode',
+               gaming: 'Spiele',
+               finance: 'Finanzen',
+            },
+            hint: 'Bitte wählen Sie bis zu 5 Themen aus, die Sie am meisten interessieren.',
+         },
+         step_3: {
+            title: 'Wählen Sie den Gesprächspartner',
+            btn: 'Ein Gespräch beginnen',
+         },
+         skipBtn: 'Jetzt überspringen',
       },
       change_password: {
          title: 'Passwort ändern',
@@ -131,6 +188,7 @@ const translation = {
       letterOnly: 'Nur Buchstaben sind erlaubt.',
    },
    common: {
+      loading: 'Laden',
       cancel: 'Abbrechen',
       delete: 'Löschen',
       create: 'Erstellen',

@@ -4,16 +4,19 @@ import {
    PreferenceStep1Title,
    PreferenceStep1TSubtitle,
 } from './styled'
+import { useTranslation } from 'react-i18next'
 
 const PreferenceStep1Text = () => {
-   const title = "Let's choose your first conversational partner "
-   const text =
-      "Set your preference, and we'll help you find  conversational partner. Select favorite fields, and we'll recommend top personalities for you to chat with!"
+   const { t } = useTranslation()
 
    return (
       <PreferenceStep1TextContainer>
-         <PreferenceStep1Title>{title}</PreferenceStep1Title>
-         <PreferenceStep1TSubtitle>{text}</PreferenceStep1TSubtitle>
+         <PreferenceStep1Title>
+            {t('screens.preference.step_1.title')}
+         </PreferenceStep1Title>
+         <PreferenceStep1TSubtitle>
+            {t('screens.preference.step_1.subtitle')}
+         </PreferenceStep1TSubtitle>
       </PreferenceStep1TextContainer>
    )
 }

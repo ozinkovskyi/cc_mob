@@ -11,12 +11,14 @@ import {
    addConversation,
    getSelectedInterlocutor,
 } from '../../../store/slices/conversationSlice'
+import { useTranslation } from 'react-i18next'
 
 const PreferenceStep3 = () => {
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
    const selectedInterlocutor = useAppSelector(getSelectedInterlocutor)
    const isDisabled = !selectedInterlocutor.id
    const dispatch = useAppDispatch()
+   const { t } = useTranslation()
 
    const handlePress = async () => {
       if (isDisabled) return
@@ -28,13 +30,13 @@ const PreferenceStep3 = () => {
    return (
       <PreferenceStep3Container>
          <PreferenceStep3Title>
-            Select Conversation Partner
+            {t('screens.preference.step_3.title')}
          </PreferenceStep3Title>
          <PreferenceInterlocutorsList />
          <PreferenceButtonWrapper>
             <PreferenceButton
                onPress={handlePress}
-               label={'Start a Conversation'}
+               label={t('screens.preference.step_3.btn')}
                isDisabled={isDisabled}
             />
          </PreferenceButtonWrapper>
