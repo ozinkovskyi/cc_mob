@@ -2,6 +2,7 @@ import i18n, { LanguageDetectorAsyncModule } from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import resources from './resources'
+import { getLocales } from 'expo-localization'
 
 const languageDetector: LanguageDetectorAsyncModule = {
    type: 'languageDetector',
@@ -10,15 +11,17 @@ const languageDetector: LanguageDetectorAsyncModule = {
       AsyncStorage.getItem('user-language')
          .then(language => {
             if (!language) {
-               const fallbackLanguage = 'en'
-               callback(fallbackLanguage)
+               const locales = getLocales()
+               const systemLanguage = locales[0].languageCode
+               callback(systemLanguage)
             } else {
                callback(language)
             }
          })
          .catch(error => {
             console.error('Error detecting language:', error)
-            const fallbackLanguage = 'en'
+            const locales = getLocales()
+            const fallbackLanguage = locales[0].languageCode
             callback(fallbackLanguage)
          })
    },

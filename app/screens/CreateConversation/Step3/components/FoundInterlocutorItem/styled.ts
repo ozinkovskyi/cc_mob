@@ -12,10 +12,6 @@ export const FoundInterlocutorContainer = styled(TouchableOpacity)`
    margin: 0 16px;
 `
 
-export const AvatarContainer = styled(View)`
-   padding: 6px 0 0 0;
-   margin-right: 10px;
-`
 
 export const FoundInterlocutorItemContent = styled(View)`
    flex: 1;

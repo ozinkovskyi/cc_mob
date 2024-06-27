@@ -13,6 +13,7 @@ import ToastMessage from './app/components/ToastMessage/ToastMessage'
 import GlobalModal from './app/components/Modals'
 import { I18nextProvider } from 'react-i18next'
 import i18n from './app/utils/i18n/i18n'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 SplashScreen.preventAutoHideAsync()
    .then(result =>
@@ -37,6 +38,23 @@ export default function App() {
       }
    }, [fontsLoaded])
 
+   useEffect(() => {
+      const logAllAsyncStorage = async () => {
+         try {
+            const keys = await AsyncStorage.getAllKeys()
+            const result = await AsyncStorage.multiGet(keys)
+
+            result.forEach(([key, value]) => {
+               console.log(`${key}: ${value}`)
+            })
+         } catch (error) {
+            console.error('Error fetching data from AsyncStorage', error)
+         }
+      }
+
+      logAllAsyncStorage()
+   }, [])
+   
    if (!appIsReady) return null
 
    return (

@@ -9,19 +9,26 @@ export const getInterlocutorsOptions = async (
    interlocutor: IInterlocutorOptionResponse
 ) => {
    try {
-      const { name, description } = interlocutor
+      const { name, description, userLanguage } = interlocutor
       return await api.get('/conversation/options', {
-         params: { name, ...(description && { description }) },
+         params: {
+            name,
+            ...(description && { description }),
+            ...(userLanguage && { userLanguage }),
+         },
       })
    } catch (e) {
       throw e
    }
 }
 
-export const getPreferenceOptions = async (preference: string[]) => {
+export const getPreferenceOptions = async (
+   preference: string[],
+   userLanguage: string
+) => {
    try {
       return await api.get('/conversation/preference', {
-         params: { preference },
+         params: { preference, userLanguage },
       })
    } catch (e) {
       throw e

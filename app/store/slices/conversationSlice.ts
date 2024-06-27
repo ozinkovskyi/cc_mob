@@ -96,13 +96,16 @@ export const getConversationsOptions = createAsyncThunk(
 
 export const getConversationPreferenceOptions = createAsyncThunk(
    'conversation/getConversationPreferenceOptions',
-   async (preference: string[], { rejectWithValue }) => {
+   async (
+      { preference, userLanguage }: { preference: string[]; userLanguage: string },
+      { rejectWithValue }
+   ) => {
       try {
-         const response = await getPreferenceOptions(preference)
+         const response = await getPreferenceOptions(preference, userLanguage)
          return response.data
       } catch (e: any) {
-         if (e.status === 400) {
-            return rejectWithValue(e.data.message)
+         if (e.response && e.response.status === 400) {
+            return rejectWithValue(e.response.data.message)
          }
 
          if (e instanceof Error) {

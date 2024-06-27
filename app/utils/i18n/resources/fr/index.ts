@@ -33,7 +33,7 @@ const translation = {
          empty: {
             title: 'C’est un peu vide ici…',
             subtitle_1: 'Appuyez sur',
-            subtitle_2: `pour commencer votre fascinant \n voyage dans le monde de 'Être > Plus proche' \n avec vos visages familiers préférés.`,
+            subtitle_2: `pour commencer votre \n fascinant  voyage dans le monde \n de 'Être > Plus proche' avec \n vos visages familiers préférés.`,
          },
       },
       create_conversation: {

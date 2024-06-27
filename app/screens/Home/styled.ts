@@ -1,7 +1,8 @@
 import styled from 'styled-components/native'
-import { Image, ImageBackground, Text, View } from 'react-native'
+import { Dimensions, Image, ImageBackground, Text, View } from 'react-native'
 import theme from '../../../theme'
 
+const screenWidth = Dimensions.get('window').width
 export const HomeContainer = styled(ImageBackground)`
    background-color: ${theme.colors.background};
    padding: 40px 20px 48px 20px;
@@ -30,12 +31,12 @@ export const HomeTitleContainer = styled(View)`
 `
 
 export const HomeTitle = styled(Text)`
-   height: 30px;
-   width: 100%;
-   ${theme.typography.headline3};
-   ${theme.fonts.semiBold};
-   color: ${theme.colors.textSecondary};
-   margin: 0 0 16px 0;
+    width: ${screenWidth}px;
+    ${theme.typography.headline3};
+    ${theme.fonts.semiBold};
+    color: ${theme.colors.textSecondary};
+    text-align: center;
+    margin: 0 0 16px 0;
 `
 
 export const HomeSubtitle = styled(Text)`

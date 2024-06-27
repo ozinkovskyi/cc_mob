@@ -11,9 +11,11 @@ import {
    getConversationPreferenceOptions,
    selectConversationLoading,
 } from '../../../store/slices/conversationSlice'
+import useCurrentLanguage from '../../../utils/hooks/useCurrentLanguage'
 
 const PreferenceStep2 = () => {
    const [selectedLabels, setSelectedLabels] = useState<string[]>([])
+   const userLanguage = useCurrentLanguage()
    const isLoading = useAppSelector(selectConversationLoading)
    const dispatch = useAppDispatch()
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
@@ -35,7 +37,12 @@ const PreferenceStep2 = () => {
    const handlePress = async () => {
       try {
          if (isDisabled) return
-         await dispatch(getConversationPreferenceOptions(selectedLabels))
+         await dispatch(
+            getConversationPreferenceOptions({
+               preference: selectedLabels,
+               userLanguage: userLanguage,
+            })
+         )
          navigation.navigate(SCREENS_NAME.PREFERENCE_STEP_3)
       } catch (e) {
          console.error(e)

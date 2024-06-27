@@ -5,12 +5,19 @@ import LanguageListItem from '../LanguageListItem/LanguageListItem'
 import { useTranslation } from 'react-i18next'
 import { useAppSelector } from '../../../hooks'
 import { getSearchText } from '../../../store/slices/searchSlice'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 const LanguageList = () => {
    const searchText = useAppSelector(getSearchText)
    const { i18n } = useTranslation()
-   const handleChangeLanguage = (lngCode: string) => {
-      i18n.changeLanguage(lngCode)
+
+   const handleChangeLanguage = async (lngCode: string) => {
+      try {
+         await AsyncStorage.setItem('user-language', lngCode)
+         i18n.changeLanguage(lngCode)
+      } catch (error) {
+         console.error('Failed to save the data to the storage', error)
+      }
    }
 
    const filteredLanguages = LANGUAGES.filter(

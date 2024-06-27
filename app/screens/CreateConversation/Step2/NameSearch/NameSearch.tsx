@@ -21,10 +21,12 @@ import {
    NameSearchFormContainer,
 } from './styled'
 import { useTranslation } from 'react-i18next'
+import useCurrentLanguage from '../../../../utils/hooks/useCurrentLanguage'
 
 const NameSearch = ({ navigation }) => {
    const focusRef = useRef(null)
    const dispatch = useAppDispatch()
+   const userLanguage = useCurrentLanguage()
    const { t } = useTranslation()
 
    const validationSchema = Yup.object().shape({
@@ -60,7 +62,9 @@ const NameSearch = ({ navigation }) => {
          }
 
          try {
-            const res = await dispatch(getConversationsOptions(data)).unwrap()
+            const res = await dispatch(
+               getConversationsOptions({ ...data, userLanguage })
+            ).unwrap()
             if (res.error) {
                setError('name', {
                   type: 'manual',

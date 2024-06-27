@@ -39,7 +39,8 @@
     "plugins": [
       "@react-native-google-signin/google-signin",
       "expo-dev-client",
-      "expo-apple-authentication"
+      "expo-apple-authentication",
+      "expo-localization"
     ],
     "extra": {
       "eas": {

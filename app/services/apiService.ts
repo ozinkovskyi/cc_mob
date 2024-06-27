@@ -1,8 +1,8 @@
 import axios, { AxiosResponse } from 'axios'
 import { getAccessToken, setAccessToken } from './authService'
 import { AuthResponse } from '../models/response/authResponse'
+import { API_URL } from '@env'
 
-const API_URL = 'https://api.becloser.me/api'
 const api = axios.create({
    baseURL: API_URL,
 })
