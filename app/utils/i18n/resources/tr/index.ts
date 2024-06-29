@@ -6,6 +6,47 @@ const translation = {
       no_results: 'Sonuç bulunamadı',
    },
    screens: {
+      guided_tour: {
+         slice_1: {
+            title: 'Be Closer’a Hoş Geldiniz',
+            text: 'Yapay zeka tarafından gerçekçi bir şekilde simüle edilen sürükleyici sohbetler için tercih ettiğiniz ünlüyü seçin',
+         },
+         slice_2: {
+            title: 'Gerçekten ilginizi çeken sohbetler',
+            text: 'İlgi alanlarınıza göre uyarlanmış büyüleyici tartışmalara dalın. Gerçekten ilginizi çeken, ilham veren ve deneyiminizi zenginleştiren konuları keşfedin',
+            messages: {
+               message_1: {
+                  text: 'Hayatımı yeni teknolojiler yaratmaya, elektriğin gücünü keşfetmeye ve evrenin sırlarını çözmeye adadım. Buluşlarım insanlığın yararına olup, bilim ve teknoloji aracılığıyla dünyayı daha iyi bir yer haline getirmeyi hayal ettim.',
+               },
+               message_2: {
+                  text: 'Neden mucit olmaya karar verdiniz?',
+               },
+               message_3: {
+                  text: 'Küçük yaştan beri teknoloji, mekanizmalar ve elektrikten büyülenmiştim.',
+               },
+            },
+         },
+         slice_3: {
+            title: 'Sadece Sizin İçin Önemli Alıntılar',
+            text: 'Ünlü kişiyle yaptığınız konuşmalar sırasında değerli mesajları Favorilere kaydedin ve daha sonra kolayca erişin',
+            messages: {
+               message_1: {
+                  text: 'Eğitim, dünyayı değiştirmek için kullanabileceğiniz en güçlü silahtır.',
+                  author: 'Nelson Mandela',
+               },
+               message_2: {
+                  text: 'Paraya olan açgözlülük, onu başaramamanın en kesin yoludur. Ancak, işinizin doğruluğunu bilmekten gelen tatmin için hizmet ederseniz, para kendiliğinden bol miktarda ortaya çıkacaktır.',
+                  author: 'Henry Ford',
+               },
+               message_3: {
+                  text: 'Bütün yetişkinler bir zamanlar çocuktu, ama sadece birkaç tanesi bunu hatırlar.',
+                  author: 'Antoine de Saint-Exupéry',
+               },
+            },
+         },
+         skipBtn: 'Atla',
+         btn: 'Başla',
+      },
       signup: {
          title: 'Hesap oluştur',
          subtitle: 'Zaten bir hesabınız var mı?',

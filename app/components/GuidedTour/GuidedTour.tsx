@@ -9,34 +9,30 @@ import GuidedTourContent2 from './components/GuidedTourContent2/GuidedTourConten
 import GuidedTourContent3 from './components/GuidedTourContent3/GuidedTourContent3'
 import logo from '../../assets/img/logo.png'
 import GuidedTourFooter from './components/GuidedTourFooter/GuidedTourFooter'
+import { useTranslation } from 'react-i18next'
 
 const GuidedTourCarousel = () => {
    const [curPage, setCurPage] = useState(0)
    const { width } = Dimensions.get('window')
+   const { t } = useTranslation()
 
    const data = [
       <GuidedTourSlide
          key="1"
-         title={'Welcome to \nBe Closer'}
-         text={
-            'Select your preferred celebrity for immersive conversations, authentically simulated by artificial intelligence'
-         }
+         title={t('screens.guided_tour.slice_1.title')}
+         text={t('screens.guided_tour.slice_1.text')}
          content={<GuidedTourContent1 />}
       />,
       <GuidedTourSlide
          key="2"
-         title={'Conversations that truly interest you'}
-         text={
-            'Dive into captivating discussions tailored to your interests. Explore topics that truly intrigue, inspire, and enrich your experience'
-         }
+         title={t('screens.guided_tour.slice_2.title')}
+         text={t('screens.guided_tour.slice_2.text')}
          content={<GuidedTourContent2 />}
       />,
       <GuidedTourSlide
          key="3"
-         title={'Important Quotes Just for You'}
-         text={
-            'Save valuable messages in Favorites during your conversations with the famous personality for easy access later'
-         }
+         title={t('screens.guided_tour.slice_3.title')}
+         text={t('screens.guided_tour.slice_3.text')}
          content={<GuidedTourContent3 />}
       />,
    ]

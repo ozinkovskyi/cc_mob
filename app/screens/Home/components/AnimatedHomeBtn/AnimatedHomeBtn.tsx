@@ -54,7 +54,6 @@ const AnimatedHomeBtn = () => {
       t('home.hero_labels.writers'),
       t('home.hero_labels.cinematographers'),
       t('home.hero_labels.fashionDesigners'),
-      t('home.hero_labels.makeupArtists'),
       t('home.hero_labels.publicSpeakers'),
       t('home.hero_labels.environmentalists'),
       t('home.hero_labels.philanthropists'),

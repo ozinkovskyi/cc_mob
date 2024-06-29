@@ -6,6 +6,47 @@ const translation = {
       no_results: 'Brak wyników',
    },
    screens: {
+      guided_tour: {
+         slice_1: {
+            title: 'Witamy w Be Closer',
+            text: 'Wybierz swoją ulubioną gwiazdę do immersyjnych rozmów, autentycznie symulowanych przez sztuczną inteligencję',
+         },
+         slice_2: {
+            title: 'Rozmowy, które Cię naprawdę interesują',
+            text: 'Zanurz się w fascynujących dyskusjach dostosowanych do Twoich zainteresowań. Odkrywaj tematy, które Cię naprawdę intrygują, inspirują i wzbogacają Twoje doświadczenie',
+            messages: {
+               message_1: {
+                  text: 'Poświęciłem swoje życie tworzeniu nowych technologii, badaniu mocy elektryczności i rozwiązywaniu tajemnic wszechświata. Moje wynalazki są przeznaczone dla dobra ludzkości, a ja marzyłem o uczynieniu świata lepszym miejscem dzięki nauce i technologii.',
+               },
+               message_2: {
+                  text: 'Dlaczego zdecydowałeś się zostać wynalazcą?',
+               },
+               message_3: {
+                  text: 'Od najmłodszych lat fascynowała mnie technologia, mechanizmy i elektryczność.',
+               },
+            },
+         },
+         slice_3: {
+            title: 'Ważne cytaty tylko dla Ciebie',
+            text: 'Zapisuj cenne wiadomości w Ulubionych podczas swoich rozmów ze znaną osobą, aby później łatwo do nich wrócić',
+            messages: {
+               message_1: {
+                  text: 'Edukacja jest najpotężniejszą bronią, jakiej możesz użyć, aby zmienić świat.',
+                  author: 'Nelson Mandela',
+               },
+               message_2: {
+                  text: 'Chciwość na pieniądze jest najpewniejszym sposobem, by ich nie zdobyć. Ale jeśli służysz dla samej służby, dla satysfakcji płynącej z wiedzy o słuszności swojej pracy, pieniądze pojawią się same w obfitości.',
+                  author: 'Henry Ford',
+               },
+               message_3: {
+                  text: 'Wszyscy dorośli byli kiedyś dziećmi, ale tylko nieliczni o tym pamiętają.',
+                  author: 'Antoine de Saint-Exupéry',
+               },
+            },
+         },
+         skipBtn: 'Pomiń',
+         btn: 'Rozpocznij',
+      },
       signup: {
          title: 'Utwórz konto',
          subtitle: 'Masz już konto?',

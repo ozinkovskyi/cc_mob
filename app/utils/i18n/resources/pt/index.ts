@@ -6,6 +6,47 @@ const translation = {
       no_results: 'Nenhum resultado encontrado',
    },
    screens: {
+      guided_tour: {
+         slice_1: {
+            title: 'Bem-vindo ao Be Closer',
+            text: 'Selecione seu famoso preferido para conversas imersivas, simuladas de forma autêntica por inteligência artificial',
+         },
+         slice_2: {
+            title: 'Conversas que importam',
+            text: 'Mergulhe em discussões cativantes adaptadas aos seus interesses. Explore tópicos que realmente intrigam, inspiram e enriquecem sua experiência',
+            messages: {
+               message_1: {
+                  text: 'Dediquei minha vida à criação de novas tecnologias, explorando o poder da eletricidade e resolvendo os mistérios do universo. Minhas invenções são destinadas ao benefício da humanidade, e eu sonhava em fazer do mundo um lugar melhor através da ciência e da tecnologia.',
+               },
+               message_2: {
+                  text: 'Por que você decidiu se tornar um inventor?',
+               },
+               message_3: {
+                  text: 'Desde jovem, eu era fascinado por tecnologia, mecanismos e eletricidade.',
+               },
+            },
+         },
+         slice_3: {
+            title: 'Citações importantes só para você',
+            text: 'Salve mensagens valiosas em Favoritos durante suas conversas com a personalidade famosa para fácil acesso posteriormente',
+            messages: {
+               message_1: {
+                  text: 'A educação é a arma mais poderosa que você pode usar para mudar o mundo.',
+                  author: 'Nelson Mandela',
+               },
+               message_2: {
+                  text: 'A ganância pelo dinheiro é a maneira mais certa de não alcançá-lo. Mas se você serve pelo prazer de servir, pela satisfação que vem de saber a retidão do seu trabalho, o dinheiro aparecerá em abundância por conta própria.',
+                  author: 'Henry Ford',
+               },
+               message_3: {
+                  text: 'Todos os adultos foram um dia crianças, mas poucos se lembram disso.',
+                  author: 'Antoine de Saint-Exupéry',
+               },
+            },
+         },
+         skipBtn: 'Pular',
+         btn: 'Começar',
+      },
       signup: {
          title: 'Criar uma conta',
          subtitle: 'Já tem uma conta?',

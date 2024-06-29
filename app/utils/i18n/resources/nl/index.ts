@@ -6,6 +6,47 @@ const translation = {
       no_results: 'Geen resultaten gevonden',
    },
    screens: {
+      guided_tour: {
+         slice_1: {
+            title: 'Welkom bij Be Closer',
+            text: 'Kies je favoriete beroemdheid voor meeslepende gesprekken, authentiek gesimuleerd door kunstmatige intelligentie',
+         },
+         slice_2: {
+            title: 'Gesprekken die je echt interesseren',
+            text: 'Duik in boeiende discussies die zijn afgestemd op jouw interesses. Verken onderwerpen die je echt intrigeren, inspireren en je ervaring verrijken',
+            messages: {
+               message_1: {
+                  text: 'Ik heb mijn leven gewijd aan het creëren van nieuwe technologieën, het verkennen van de kracht van elektriciteit en het oplossen van de mysteries van het universum. Mijn uitvindingen zijn bedoeld voor het welzijn van de mensheid en ik droomde ervan de wereld een betere plek te maken door wetenschap en technologie.',
+               },
+               message_2: {
+                  text: 'Waarom besloot je uitvinder te worden?',
+               },
+               message_3: {
+                  text: 'Vanaf jonge leeftijd was ik gefascineerd door technologie, mechanismen en elektriciteit.',
+               },
+            },
+         },
+         slice_3: {
+            title: 'Belangrijke citaten speciaal voor jou',
+            text: 'Bewaar waardevolle berichten in Favorieten tijdens je gesprekken met de beroemde persoonlijkheid voor gemakkelijke toegang later',
+            messages: {
+               message_1: {
+                  text: 'Onderwijs is het krachtigste wapen dat je kunt gebruiken om de wereld te veranderen.',
+                  author: 'Nelson Mandela',
+               },
+               message_2: {
+                  text: 'Hebzucht naar geld is de zekerste manier om het niet te bereiken. Maar als je dient om te dienen, voor de voldoening die komt van het weten van de rechtvaardigheid van je werk, zal geld in overvloed verschijnen.',
+                  author: 'Henry Ford',
+               },
+               message_3: {
+                  text: 'Alle volwassenen waren ooit kinderen, maar slechts enkelen herinneren zich dat.',
+                  author: 'Antoine de Saint-Exupéry',
+               },
+            },
+         },
+         skipBtn: 'Overslaan',
+         btn: 'Begin',
+      },
       signup: {
          title: 'Maak een account aan',
          subtitle: 'Heb je al een account?',

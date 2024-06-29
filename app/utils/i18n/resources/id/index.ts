@@ -6,6 +6,47 @@ const translation = {
       no_results: 'Tidak ada hasil ditemukan',
    },
    screens: {
+      guided_tour: {
+         slice_1: {
+            title: 'Selamat Datang di \nBe Closer',
+            text: 'Pilih selebriti favorit Anda untuk percakapan mendalam, yang disimulasikan secara autentik oleh kecerdasan buatan',
+         },
+         slice_2: {
+            title: 'Percakapan yang benar-benar menarik bagi Anda',
+            text: 'Terjunlah ke dalam diskusi yang menarik yang disesuaikan dengan minat Anda. Jelajahi topik-topik yang benar-benar memikat, menginspirasi, dan memperkaya pengalaman Anda',
+            messages: {
+               message_1: {
+                  text: 'Saya mendedikasikan hidup saya untuk menciptakan teknologi baru, menjelajahi kekuatan listrik, dan memecahkan misteri alam semesta. Penemuan saya dimaksudkan untuk kepentingan umat manusia, dan saya bermimpi membuat dunia menjadi tempat yang lebih baik melalui ilmu pengetahuan dan teknologi.',
+               },
+               message_2: {
+                  text: 'Mengapa Anda memutuskan untuk menjadi penemu?',
+               },
+               message_3: {
+                  text: 'Sejak kecil, saya terpesona oleh teknologi, mekanisme, dan listrik.',
+               },
+            },
+         },
+         slice_3: {
+            title: 'Kutipan Penting Hanya untuk Anda',
+            text: 'Simpan pesan berharga di Favorit selama percakapan Anda dengan tokoh terkenal untuk akses mudah nanti',
+            messages: {
+               message_1: {
+                  text: 'Pendidikan adalah senjata paling kuat yang dapat Anda gunakan untuk mengubah dunia.',
+                  author: 'Nelson Mandela',
+               },
+               message_2: {
+                  text: 'Keserakahan akan uang adalah cara pasti untuk tidak mencapainya. Tetapi jika Anda melayani untuk melayani, untuk kepuasan yang datang dari mengetahui kebenaran pekerjaan Anda, uang akan muncul dalam jumlah banyak dengan sendirinya.',
+                  author: 'Henry Ford',
+               },
+               message_3: {
+                  text: 'Semua orang dewasa pernah menjadi anak-anak, tetapi hanya sedikit dari mereka yang mengingatnya.',
+                  author: 'Antoine de Saint-Exupéry',
+               },
+            },
+         },
+         skipBtn: 'Lewati',
+         btn: 'Mulai',
+      },
       signup: {
          title: 'Buat akun',
          subtitle: 'Sudah punya akun?',

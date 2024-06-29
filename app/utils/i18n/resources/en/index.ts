@@ -6,6 +6,47 @@ const translation = {
       no_results: 'No results found',
    },
    screens: {
+      guided_tour: {
+         slice_1: {
+            title: 'Welcome to Be Closer',
+            text: 'Select your preferred celebrity for immersive conversations, authentically simulated by artificial intelligence',
+         },
+         slice_2: {
+            title: 'Conversations that truly interest you',
+            text: 'Dive into captivating discussions tailored to your interests. Explore topics that truly intrigue, inspire, and enrich your experience',
+            messages: {
+               message_1: {
+                  text: 'I have dedicated my life to creating new technologies, exploring the power of electricity, and solving the mysteries of the universe. My inventions are meant for the benefit of humanity, and I dreamed of making the world a better place through science and technology.',
+               },
+               message_2: {
+                  text: 'Why did you decide to become an inventor?',
+               },
+               message_3: {
+                  text: 'From a young age, I was fascinated by technology, mechanisms, and electricity.',
+               },
+            },
+         },
+         slice_3: {
+            title: 'Important Quotes Just for You',
+            text: 'Save valuable messages in Favorites during your conversations with the famous personality for easy access later',
+            messages: {
+               message_1: {
+                  text: 'Education is the most powerful weapon which you can use to change the world.',
+                  author: 'Nelson Mandela',
+               },
+               message_2: {
+                  text: 'Greed for money is the surest way not to achieve it. But if you serve for the sake of serving, for the satisfaction that comes from knowing the righteousness of your work, money will appear in abundance on its own.',
+                  author: 'Henry Ford',
+               },
+               message_3: {
+                  text: 'All grown-ups were once children, but only a few of them remember it.',
+                  author: 'Antoine de Saint-Exupéry',
+               },
+            },
+         },
+         skipBtn: 'Skip',
+         btn: 'Get Started',
+      },
       signup: {
          title: 'Create an account',
          subtitle: 'Already have an account?',

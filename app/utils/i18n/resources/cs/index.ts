@@ -6,6 +6,47 @@ const translation = {
       no_results: 'Nebyly nalezeny žádné výsledky',
    },
    screens: {
+      guided_tour: {
+         slice_1: {
+            title: 'Vítejte v Be Closer',
+            text: 'Vyberte si svého oblíbeného slavného pro pohlcující rozhovory, autenticky simulované umělou inteligencí',
+         },
+         slice_2: {
+            title: 'Rozhovory, které vás opravdu zajímají',
+            text: 'Ponořte se do poutavých diskusí přizpůsobených vašim zájmům. Objevujte témata, která vás opravdu zajímají, inspirují a obohacují vaše zážitky',
+            messages: {
+               message_1: {
+                  text: 'Věnoval jsem svůj život vytváření nových technologií, zkoumání síly elektřiny a řešení záhad vesmíru. Mé vynálezy jsou určeny pro prospěch lidstva a snil jsem o tom, že díky vědě a technice učiním svět lepším místem.',
+               },
+               message_2: {
+                  text: 'Proč jste se rozhodl stát se vynálezcem?',
+               },
+               message_3: {
+                  text: 'Od mládí mě fascinovaly technologie, mechanismy a elektřina.',
+               },
+            },
+         },
+         slice_3: {
+            title: 'Důležité citáty jen pro vás',
+            text: 'Ukládejte si cenné zprávy do oblíbených během svých rozhovorů se slavnou osobností pro snadný přístup později',
+            messages: {
+               message_1: {
+                  text: 'Vzdělání je nejmocnější zbraň, kterou můžete použít ke změně světa.',
+                  author: 'Nelson Mandela',
+               },
+               message_2: {
+                  text: 'Chamtivost po penězích je nejjistější způsob, jak jich nedosáhnout. Ale pokud sloužíte pro uspokojení, které přichází z vědomí správnosti vaší práce, peníze se objeví samy o sobě v hojném množství.',
+                  author: 'Henry Ford',
+               },
+               message_3: {
+                  text: 'Všichni dospělí byli kdysi dětmi, ale jen málokdo si to pamatuje.',
+                  author: 'Antoine de Saint-Exupéry',
+               },
+            },
+         },
+         skipBtn: 'Přeskočit',
+         btn: 'Začít',
+      },
       signup: {
          title: 'Vytvořit účet',
          subtitle: 'Již máte účet?',

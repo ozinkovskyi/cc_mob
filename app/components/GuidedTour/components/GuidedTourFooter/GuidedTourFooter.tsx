@@ -11,9 +11,11 @@ import {
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../../../models/navigation'
 import { SCREENS_NAME } from '../../../../../constants'
+import { useTranslation } from 'react-i18next'
 
 const GuidedTourFooter = ({ curPage }) => {
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
+   const { t } = useTranslation()
    const isLastPage = curPage === 2
 
    const handlePress = () => {
@@ -26,12 +28,14 @@ const GuidedTourFooter = ({ curPage }) => {
          {isLastPage ? (
             <GetStartedBtn onPress={handlePress}>
                <GlowEffect>
-                  <GetStartedBtnText>Get started</GetStartedBtnText>
+                  <GetStartedBtnText>
+                     {t('screens.guided_tour.btn')}
+                  </GetStartedBtnText>
                </GlowEffect>
             </GetStartedBtn>
          ) : (
             <SkipBtn onPress={handlePress}>
-               <SkipBtnText>Skip</SkipBtnText>
+               <SkipBtnText>{t('screens.guided_tour.skipBtn')}</SkipBtnText>
             </SkipBtn>
          )}
       </GuidedTourFooterContainer>

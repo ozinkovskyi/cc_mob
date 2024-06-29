@@ -6,6 +6,47 @@ const translation = {
       no_results: 'Keine Ergebnisse gefunden',
    },
    screens: {
+      guided_tour: {
+         slice_1: {
+            title: 'Willkommen bei Be Closer',
+            text: 'Wählen Sie Ihren bevorzugten Prominenten für immersive Gespräche, authentisch simuliert durch künstliche Intelligenz',
+         },
+         slice_2: {
+            title: 'Gespräche, die Sie wirklich interessieren',
+            text: 'Tauchen Sie ein in fesselnde Diskussionen, die auf Ihre Interessen zugeschnitten sind. Entdecken Sie Themen, die Sie wirklich faszinieren, inspirieren und Ihre Erfahrung bereichern',
+            messages: {
+               message_1: {
+                  text: 'Ich habe mein Leben der Schaffung neuer Technologien, der Erforschung der Kraft der Elektrizität und der Lösung der Geheimnisse des Universums gewidmet. Meine Erfindungen sind zum Wohle der Menschheit bestimmt, und ich träumte davon, die Welt durch Wissenschaft und Technologie zu einem besseren Ort zu machen.',
+               },
+               message_2: {
+                  text: 'Warum haben Sie sich entschieden, Erfinder zu werden?',
+               },
+               message_3: {
+                  text: 'Schon von klein auf war ich von Technologie, Mechanismen und Elektrizität fasziniert.',
+               },
+            },
+         },
+         slice_3: {
+            title: 'Wichtige Zitate nur für Sie',
+            text: 'Speichern Sie wertvolle Nachrichten in den Favoriten während Ihrer Gespräche mit der berühmten Persönlichkeit für einen einfachen Zugriff später',
+            messages: {
+               message_1: {
+                  text: 'Bildung ist die mächtigste Waffe, die Sie verwenden können, um die Welt zu verändern.',
+                  author: 'Nelson Mandela',
+               },
+               message_2: {
+                  text: 'Gier nach Geld ist der sicherste Weg, es nicht zu erreichen. Aber wenn Sie dienen, um zu dienen, für die Befriedigung, die aus dem Wissen um die Rechtschaffenheit Ihrer Arbeit kommt, wird Geld im Überfluss von selbst erscheinen.',
+                  author: 'Henry Ford',
+               },
+               message_3: {
+                  text: 'Alle Erwachsenen waren einmal Kinder, aber nur wenige von ihnen erinnern sich daran.',
+                  author: 'Antoine de Saint-Exupéry',
+               },
+            },
+         },
+         skipBtn: 'Überspringen',
+         btn: 'Loslegen',
+      },
       signup: {
          title: 'Ein Konto erstellen',
          subtitle: 'Haben Sie bereits ein Konto?',

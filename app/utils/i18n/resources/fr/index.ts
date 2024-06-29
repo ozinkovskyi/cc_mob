@@ -6,6 +6,47 @@ const translation = {
       no_results: 'Aucun résultat trouvé',
    },
    screens: {
+      guided_tour: {
+         slice_1: {
+            title: 'Bienvenue chez Be Closer',
+            text: 'Sélectionnez votre célébrité préférée pour des conversations immersives, simulées de manière authentique par intelligence artificielle',
+         },
+         slice_2: {
+            title: 'Des conversations qui vous intéressent vraiment',
+            text: 'Plongez dans des discussions captivantes adaptées à vos intérêts. Explorez des sujets qui vous intriguent, vous inspirent et enrichissent votre expérience',
+            messages: {
+               message_1: {
+                  text: 'J’ai consacré ma vie à créer de nouvelles technologies, à explorer la puissance de l’électricité et à percer les mystères de l’univers. Mes inventions sont destinées au bénéfice de l’humanité et j’ai rêvé de rendre le monde meilleur grâce à la science et à la technologie.',
+               },
+               message_2: {
+                  text: 'Pourquoi avez-vous décidé de devenir inventeur ?',
+               },
+               message_3: {
+                  text: 'Depuis mon plus jeune âge, j’étais fasciné par la technologie, les mécanismes et l’électricité.',
+               },
+            },
+         },
+         slice_3: {
+            title: 'Citations importantes juste pour vous',
+            text: 'Enregistrez des messages précieux dans les favoris lors de vos conversations avec la personnalité célèbre pour y accéder facilement plus tard',
+            messages: {
+               message_1: {
+                  text: 'L’éducation est l’arme la plus puissante que vous puissiez utiliser pour changer le monde.',
+                  author: 'Nelson Mandela',
+               },
+               message_2: {
+                  text: 'La cupidité pour l’argent est le moyen le plus sûr de ne pas l’obtenir. Mais si vous servez pour servir, pour la satisfaction qui vient de savoir la justesse de votre travail, l’argent apparaîtra en abondance de lui-même.',
+                  author: 'Henry Ford',
+               },
+               message_3: {
+                  text: 'Tous les adultes ont été des enfants, mais seulement quelques-uns s’en souviennent.',
+                  author: 'Antoine de Saint-Exupéry',
+               },
+            },
+         },
+         skipBtn: 'Passer',
+         btn: 'Commencer',
+      },
       signup: {
          title: 'Créer un compte',
          subtitle: 'Vous avez déjà un compte?',

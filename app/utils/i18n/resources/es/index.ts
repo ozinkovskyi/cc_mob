@@ -6,6 +6,47 @@ const translation = {
       no_results: 'No se encontraron resultados',
    },
    screens: {
+      guided_tour: {
+         slice_1: {
+            title: 'Bienvenido a Be Closer',
+            text: 'Elige tu celebridad preferida para conversaciones inmersivas, simuladas de forma auténtica por inteligencia artificial',
+         },
+         slice_2: {
+            title: 'Conversaciones que realmente te interesan',
+            text: 'Sumérgete en discusiones cautivadoras adaptadas a tus intereses. Explora temas que realmente te intrigan, inspiran y enriquecen tu experiencia',
+            messages: {
+               message_1: {
+                  text: 'He dedicado mi vida a crear nuevas tecnologías, explorar el poder de la electricidad y resolver los misterios del universo. Mis invenciones están destinadas al beneficio de la humanidad y soñé con hacer del mundo un lugar mejor a través de la ciencia y la tecnología.',
+               },
+               message_2: {
+                  text: '¿Por qué decidiste convertirte en inventor?',
+               },
+               message_3: {
+                  text: 'Desde joven, me fascinaba la tecnología, los mecanismos y la electricidad.',
+               },
+            },
+         },
+         slice_3: {
+            title: 'Citas importantes solo para ti',
+            text: 'Guarda mensajes valiosos en Favoritos durante tus conversaciones con la personalidad famosa para un fácil acceso posterior',
+            messages: {
+               message_1: {
+                  text: 'La educación es el arma más poderosa que puedes usar para cambiar el mundo.',
+                  author: 'Nelson Mandela',
+               },
+               message_2: {
+                  text: 'La codicia por el dinero es la forma más segura de no conseguirlo. Pero si sirves por servir, por la satisfacción que proviene de conocer la rectitud de tu trabajo, el dinero aparecerá en abundancia por sí mismo.',
+                  author: 'Henry Ford',
+               },
+               message_3: {
+                  text: 'Todos los adultos fueron una vez niños, pero solo unos pocos lo recuerdan.',
+                  author: 'Antoine de Saint-Exupéry',
+               },
+            },
+         },
+         skipBtn: 'Saltar',
+         btn: 'Comenzar',
+      },
       signup: {
          title: 'Crear una cuenta',
          subtitle: '¿Ya tienes una cuenta?',
@@ -221,7 +262,7 @@ const translation = {
          'Crea una cuenta o inicia sesión con las opciones a continuación',
       appleBtn: 'Continuar con Apple',
       googleBtn: 'Continuar con Google',
-      emailBtn: 'Continuar con correo electrónico',
+      emailBtn: 'Continuar con correo',
       hero_labels: {
          influencers: 'Influencers',
          artists: 'Artistas',

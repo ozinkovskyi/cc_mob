@@ -6,6 +6,47 @@ const translation = {
       no_results: 'Nessun risultato trovato',
    },
    screens: {
+      guided_tour: {
+         slice_1: {
+            title: 'Benvenuti in Be Closer',
+            text: 'Seleziona la tua celebrità preferita per conversazioni coinvolgenti, simulate autenticamente dall’intelligenza artificiale',
+         },
+         slice_2: {
+            title: 'Conversazioni che ti interessano davvero',
+            text: 'Immergiti in discussioni affascinanti su misura per i tuoi interessi. Esplora argomenti che ti intrigano, ispirano e arricchiscono la tua esperienza',
+            messages: {
+               message_1: {
+                  text: 'Ho dedicato la mia vita a creare nuove tecnologie, esplorare il potere dell’elettricità e risolvere i misteri dell’universo. Le mie invenzioni sono destinate al beneficio dell’umanità e ho sognato di rendere il mondo un posto migliore attraverso la scienza e la tecnologia.',
+               },
+               message_2: {
+                  text: 'Perché hai deciso di diventare un inventore?',
+               },
+               message_3: {
+                  text: 'Sin da giovane, ero affascinato dalla tecnologia, dai meccanismi e dall’elettricità.',
+               },
+            },
+         },
+         slice_3: {
+            title: 'Citazioni importanti solo per te',
+            text: 'Salva messaggi preziosi nei Preferiti durante le tue conversazioni con la celebrità per un facile accesso successivo',
+            messages: {
+               message_1: {
+                  text: 'L’educazione è l’arma più potente che puoi usare per cambiare il mondo.',
+                  author: 'Nelson Mandela',
+               },
+               message_2: {
+                  text: 'L’avidità per il denaro è il modo più sicuro per non ottenerlo. Ma se servi per servire, per la soddisfazione che deriva dalla consapevolezza della giustizia del tuo lavoro, i soldi appariranno in abbondanza da soli.',
+                  author: 'Henry Ford',
+               },
+               message_3: {
+                  text: 'Tutti i grandi erano una volta bambini, ma solo pochi di loro lo ricordano.',
+                  author: 'Antoine de Saint-Exupéry',
+               },
+            },
+         },
+         skipBtn: 'Salta',
+         btn: 'Inizia',
+      },
       signup: {
          title: 'Crea un account',
          subtitle: 'Hai già un account?',
