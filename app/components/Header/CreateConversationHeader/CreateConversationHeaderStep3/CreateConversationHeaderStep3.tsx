@@ -19,6 +19,8 @@ import { SCREENS_NAME } from '../../../../../constants'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../../../models/navigation'
 import { useTranslation } from 'react-i18next'
+import { getInterlocutorResponse } from '../../../../store/slices/messageSlice'
+import useCurrentLanguage from '../../../../utils/hooks/useCurrentLanguage'
 
 const CreateConversationHeaderStep3 = memo(() => {
    const { id, name, description } = useAppSelector(getSelectedInterlocutor)
@@ -27,6 +29,7 @@ const CreateConversationHeaderStep3 = memo(() => {
    const err = useAppSelector(selectConversationError)
    const { t } = useTranslation()
    const dispatch = useAppDispatch()
+   const userLanguage = useCurrentLanguage()
 
    const handlePress = async () => {
       try {
@@ -40,6 +43,13 @@ const CreateConversationHeaderStep3 = memo(() => {
             navigation.navigate(SCREENS_NAME.CONVERSATION, {
                conversationId: res.id,
             })
+            const initMessage = `Use ${userLanguage} language for answer. Introduce yourself in an interesting and personalized way, just as this renowned individual would. Capture their unique style and character. Please put in your best effort to provide the most engaging and authentic opening possible.`
+            await dispatch(
+               getInterlocutorResponse({
+                  conversationId: res.id,
+                  text: initMessage,
+               })
+            )
          }
       } catch (error) {
          console.error('Error adding conversation:', error)
