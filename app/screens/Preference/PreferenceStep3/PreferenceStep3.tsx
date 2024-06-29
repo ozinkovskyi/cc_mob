@@ -12,6 +12,8 @@ import {
    getSelectedInterlocutor,
 } from '../../../store/slices/conversationSlice'
 import { useTranslation } from 'react-i18next'
+import { getInterlocutorResponse } from '../../../store/slices/messageSlice'
+import useCurrentLanguage from '../../../utils/hooks/useCurrentLanguage'
 
 const PreferenceStep3 = () => {
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
@@ -19,6 +21,7 @@ const PreferenceStep3 = () => {
    const isDisabled = !selectedInterlocutor.id
    const dispatch = useAppDispatch()
    const { t } = useTranslation()
+   const userLanguage = useCurrentLanguage()
 
    const handlePress = async () => {
       if (isDisabled) return
@@ -26,6 +29,13 @@ const PreferenceStep3 = () => {
       navigation.navigate(SCREENS_NAME.CONVERSATION, {
          conversationId: res.id,
       })
+      const initMessage = `Use ${userLanguage} language for answer. Introduce yourself in an interesting and personalized way, just as this renowned individual would. Capture their unique style and character. Please put in your best effort to provide the most engaging and authentic opening possible.`
+      await dispatch(
+         getInterlocutorResponse({
+            conversationId: res.id,
+            text: initMessage,
+         })
+      )
    }
    return (
       <PreferenceStep3Container>

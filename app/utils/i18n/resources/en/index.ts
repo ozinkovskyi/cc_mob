@@ -132,7 +132,7 @@ const translation = {
                albert_einstein: 'Albert \nEinstein',
             },
          },
-         step2: {
+         step_2: {
             title: 'Choose your interests',
             btn: 'Save preferences',
             tag_labels: {
