@@ -24,6 +24,9 @@ import {
 } from './styled'
 import { copyIco, deleteSmallIco, followIco } from '../../../../../Svg/SvgIcons'
 import { useTranslation } from 'react-i18next'
+import Analytics from '../../../../../../utils/analitycs/AnalyticsService'
+import { InteractionEvents } from '../../../../../../utils/analitycs/constants'
+import { selectUser } from '../../../../../../store/slices/userSlice'
 
 const MessageContext = ({ onClose, style, messageProps }) => {
    const { isLiked, messageRef, messageStyle, ...props } = messageProps
@@ -33,10 +36,17 @@ const MessageContext = ({ onClose, style, messageProps }) => {
       createdAt: messageCreatedAt,
       id: message_id,
    } = useAppSelector(getSelectedMessage) || {}
+   const user = useAppSelector(selectUser)
    const interlocutor_name = useAppSelector(getSelectedInterlocutorName)
    const dispatch = useAppDispatch()
    const { t } = useTranslation()
+
    const handleCopy = () => {
+      Analytics.track(InteractionEvents.CTA_MESSAGE_COPIED, {
+         user_id: user?.id,
+         user_email: user?.email,
+         user_is_activated: user?.isActivated,
+      })
       Clipboard.setStringAsync(props.text).then(() => {
          Toast.show({
             type: 'success',
@@ -59,6 +69,11 @@ const MessageContext = ({ onClose, style, messageProps }) => {
             messageCreatedAt,
          })
       ).then(() => dispatch(fetchLikedMessages()))
+      Analytics.track(InteractionEvents.CTA_TO_LIKED_CREATED, {
+         user_id: user?.id,
+         user_email: user?.email,
+         user_is_activated: user?.isActivated,
+      })
       Toast.show({
          type: 'success',
          text1: t('toast_messages.forwarded_to_liked'),
@@ -75,6 +90,11 @@ const MessageContext = ({ onClose, style, messageProps }) => {
                messageId: message_id,
             })
          ).unwrap()
+         Analytics.track(InteractionEvents.CTA_MESSAGE_DELETED, {
+            user_id: user?.id,
+            user_email: user?.email,
+            user_is_activated: user?.isActivated,
+         })
       } catch (error) {
          console.error('Error removing message:', error)
       }

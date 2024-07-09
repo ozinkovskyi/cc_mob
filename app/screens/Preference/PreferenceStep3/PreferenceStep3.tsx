@@ -14,6 +14,9 @@ import {
 import { useTranslation } from 'react-i18next'
 import { getInterlocutorResponse } from '../../../store/slices/messageSlice'
 import useCurrentLanguage from '../../../utils/hooks/useCurrentLanguage'
+import Analytics from '../../../utils/analitycs/AnalyticsService'
+import { InteractionEvents } from '../../../utils/analitycs/constants'
+import { selectUser } from '../../../store/slices/userSlice'
 
 const PreferenceStep3 = () => {
    const navigation = useNavigation<NavigationProp<RootStackParamList>>()
@@ -22,10 +25,16 @@ const PreferenceStep3 = () => {
    const dispatch = useAppDispatch()
    const { t } = useTranslation()
    const userLanguage = useCurrentLanguage()
+   const user = useAppSelector(selectUser)
 
    const handlePress = async () => {
       if (isDisabled) return
       const res = await dispatch(addConversation(selectedInterlocutor)).unwrap()
+      Analytics.track(InteractionEvents.CTA_CONVERSATION_CREATED, {
+         user_id: user?.id,
+         user_email: user?.email,
+         user_is_activated: user?.isActivated,
+      })
       navigation.navigate(SCREENS_NAME.CONVERSATION, {
          conversationId: res.id,
       })

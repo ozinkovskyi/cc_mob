@@ -4,11 +4,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import { routes } from './routes'
 import { SCREENS_NAME } from '../../constants'
 import { isAuthenticated } from '../services/authService'
+import useSessionAnalytics from '../utils/hooks/useSessionAnalytics'
 
 const Stack = createNativeStackNavigator()
 
 const AppNavigator: React.FC = () => {
    const [initialRoute, setInitialRoute] = useState<string | null>(null)
+   useSessionAnalytics()
 
    useEffect(() => {
       const determineInitialRoute = async () => {

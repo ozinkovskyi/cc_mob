@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import theme from '../../../../theme'
-import { useAppDispatch } from '../../../hooks'
+import { useAppDispatch, useAppSelector } from '../../../hooks'
 import {
    addMessage,
    getInterlocutorResponse,
@@ -14,11 +14,16 @@ import {
    SendIconContainer,
 } from './styled'
 import { useTranslation } from 'react-i18next'
+import Analytics from '../../../utils/analitycs/AnalyticsService'
+import { InteractionEvents } from '../../../utils/analitycs/constants'
+import { selectUser } from '../../../store/slices/userSlice'
+import { shallowEqual } from 'react-redux'
 
 const ConversationInput = ({ conversationId }) => {
    const [messageContent, setMessageContent] = useState<string>('')
    const dispatch = useAppDispatch()
    const { t } = useTranslation()
+   const user = useAppSelector(selectUser, shallowEqual)
 
    const handleMessageSubmit = async () => {
       if (messageContent.trim() && conversationId) {
@@ -26,6 +31,11 @@ const ConversationInput = ({ conversationId }) => {
             await dispatch(
                addMessage({ conversationId, text: messageContent.trim() })
             )
+            Analytics.track(InteractionEvents.CTA_MESSAGE_CREATED, {
+               user_id: user?.id,
+               user_email: user?.email,
+               user_is_activated: user?.isActivated,
+            })
             setMessageContent('')
             await dispatch(
                getInterlocutorResponse({ conversationId, text: messageContent })

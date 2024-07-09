@@ -104,6 +104,15 @@ export const checkMail = async (email: string) => {
    }
 }
 
+export const getUser = async () => {
+   try {
+      return await api.get(`/user`, {})
+   } catch (e) {
+      console.error(e)
+      return await Promise.reject(e)
+   }
+}
+
 export const deleteUser = async (): Promise<AxiosResponse> => {
    try {
       return await api.delete('/user')

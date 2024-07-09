@@ -1,5 +1,6 @@
 import {
    deleteUser,
+   getUser,
    login,
    loginApple,
    logout,
@@ -45,6 +46,11 @@ export const loginUser = createAsyncThunk<
    } catch (error: any) {
       return rejectWithValue(error.response?.data)
    }
+})
+
+export const fetchUser = createAsyncThunk('user/fetchUser', async () => {
+   const response = await getUser()
+   return response.data
 })
 
 export const loginAppleUser = createAsyncThunk<
@@ -140,6 +146,19 @@ const userSlice = createSlice({
             state.loading = false
             state.error = action.payload
          })
+         .addCase(fetchUser.pending, state => {
+            state.loading = true
+            state.error = null
+         })
+         .addCase(fetchUser.fulfilled, (state, action) => {
+            state.user = action.payload
+            state.loading = false
+            state.error = null
+         })
+         .addCase(fetchUser.rejected, (state, action: any) => {
+            state.loading = false
+            state.error = action.payload
+         })
          .addCase(loginAppleUser.pending, state => {
             state.loading = true
             state.error = null
@@ -184,5 +203,6 @@ const userSlice = createSlice({
 export const { clearError } = userSlice.actions
 export const selectLoading = (state: IGlobalState) => state.user.loading
 export const selectError = (state: IGlobalState) => state.user.error
+export const selectUser = (state: IGlobalState) => state.user.user
 
 export default userSlice.reducer

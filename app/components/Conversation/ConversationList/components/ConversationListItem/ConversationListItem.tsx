@@ -37,6 +37,9 @@ import {
 import { openModal } from '../../../../../store/slices/modalSlice.ts'
 import { clearMessages } from '../../../../../store/slices/messageSlice'
 import { useTranslation } from 'react-i18next'
+import Analytics from '../../../../../utils/analitycs/AnalyticsService'
+import { InteractionEvents } from '../../../../../utils/analitycs/constants'
+import { selectUser } from '../../../../../store/slices/userSlice'
 
 interface Props {
    conversation: IConversation
@@ -60,6 +63,7 @@ const ConversationListItem: React.FC<Props> = memo(
       const isEdit = useAppSelector(getIsEdit)
       const { label } = stringAvatar(name)
       const { t } = useTranslation()
+      const user = useAppSelector(selectUser)
 
       const handlePress = () => {
          dispatch(clearMessages())
@@ -70,6 +74,11 @@ const ConversationListItem: React.FC<Props> = memo(
       const handleDelete = async () => {
          try {
             await dispatch(removeConversation(id)).unwrap()
+            Analytics.track(InteractionEvents.CTA_CONVERSATION_DELETED, {
+               user_id: user?.id,
+               user_email: user?.email,
+               user_is_activated: user?.isActivated,
+            })
          } catch (error) {
             console.error('Error removing conversation:', error)
          }

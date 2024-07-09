@@ -21,6 +21,9 @@ import { RootStackParamList } from '../../../../models/navigation'
 import { useTranslation } from 'react-i18next'
 import { getInterlocutorResponse } from '../../../../store/slices/messageSlice'
 import useCurrentLanguage from '../../../../utils/hooks/useCurrentLanguage'
+import Analytics from '../../../../utils/analitycs/AnalyticsService'
+import { InteractionEvents } from '../../../../utils/analitycs/constants'
+import { selectUser } from '../../../../store/slices/userSlice'
 
 const CreateConversationHeaderStep3 = memo(() => {
    const { id, name, description } = useAppSelector(getSelectedInterlocutor)
@@ -30,6 +33,7 @@ const CreateConversationHeaderStep3 = memo(() => {
    const { t } = useTranslation()
    const dispatch = useAppDispatch()
    const userLanguage = useCurrentLanguage()
+   const user = useAppSelector(selectUser)
 
    const handlePress = async () => {
       try {
@@ -37,6 +41,11 @@ const CreateConversationHeaderStep3 = memo(() => {
             const res = await dispatch(
                addConversation({ id, name, description })
             ).unwrap()
+            Analytics.track(InteractionEvents.CTA_CONVERSATION_CREATED, {
+               user_id: user?.id,
+               user_email: user?.email,
+               user_is_activated: user?.isActivated,
+            })
             dispatch(setIsDisabled(true))
             navigation.goBack()
             navigation.goBack()

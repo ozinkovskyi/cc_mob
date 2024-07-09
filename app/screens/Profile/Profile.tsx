@@ -6,7 +6,7 @@ import {
    ProfileInputText,
 } from './styled'
 import { useAppDispatch, useAppSelector } from '../../hooks'
-import { deleteAccount } from '../../store/slices/userSlice'
+import { deleteAccount, selectUser } from '../../store/slices/userSlice'
 import * as Yup from 'yup'
 import { shallowEqual } from 'react-redux'
 import {
@@ -28,6 +28,8 @@ import { ModalTypes, SCREENS_NAME } from '../../../constants'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../models/navigation'
 import { useTranslation } from 'react-i18next'
+import Analytics from '../../utils/analitycs/AnalyticsService'
+import { UserEvents } from '../../utils/analitycs/constants'
 
 interface FormFields {
    username: string
@@ -41,6 +43,7 @@ const Profile = () => {
    const { username, bio } = useAppSelector(selectProfile, shallowEqual)
    const { dismissKeyboard } = useOutsideClick()
    const { t } = useTranslation()
+   const user = useAppSelector(selectUser, shallowEqual)
    const validationSchema = Yup.object({
       username: Yup.string().max(30, 'Name can be at most 30 characters.'),
       bio: Yup.string(),
@@ -95,7 +98,13 @@ const Profile = () => {
 
    const handleDelete = async () => {
       try {
+         Analytics.track(UserEvents.DELETE_ACCOUNT, {
+            user_id: user?.id,
+            user_email: user?.email,
+            user_is_activated: user?.isActivated,
+         })
          await dispatch(deleteAccount()).unwrap()
+
          navigation.navigate(SCREENS_NAME.HOME)
       } catch (e) {
          console.error(e)

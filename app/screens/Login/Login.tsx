@@ -23,6 +23,8 @@ import {
 import { useFocusEffect } from '@react-navigation/native'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useTranslation } from 'react-i18next'
+import Analytics from '../../utils/analitycs/AnalyticsService'
+import { UserEvents } from '../../utils/analitycs/constants'
 
 const Login = ({ navigation }) => {
    const [showPassword, setShowPassword] = useState<boolean>(false)
@@ -60,7 +62,16 @@ const Login = ({ navigation }) => {
             ? SCREENS_NAME.MAIN
             : SCREENS_NAME.PREFERENCE_STEP_1
 
-         await dispatch(loginUser({ email, password })).unwrap()
+         const { user } = await dispatch(
+            loginUser({ email, password })
+         ).unwrap()
+
+         Analytics.track(UserEvents.LOGIN, {
+            user_id: user?.id,
+            user_email: user?.email,
+            user_is_activated: user?.isActivated,
+         })
+         Analytics.identify(user?.id)
 
          navigation.reset({
             index: 0,

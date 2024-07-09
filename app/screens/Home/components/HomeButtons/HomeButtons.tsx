@@ -14,6 +14,8 @@ import {
 import { useAppDispatch, useAppSelector } from '../../../../hooks'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useTranslation } from 'react-i18next'
+import Analytics from '../../../../utils/analitycs/AnalyticsService'
+import { UserEvents } from '../../../../utils/analitycs/constants'
 
 const HomeButtons = () => {
    const [isOpen, setIsOpen] = useState(false)
@@ -32,8 +34,21 @@ const HomeButtons = () => {
                ],
             })
 
-         await dispatch(loginAppleUser({ identityToken, fullName })).unwrap()
+         const { user } = await dispatch(
+            loginAppleUser({ identityToken, fullName })
+         ).unwrap()
+
          const firstLoggedIn = await AsyncStorage.getItem('firstLoggedIn')
+
+         Analytics.track(
+            firstLoggedIn ? UserEvents.LOGIN : UserEvents.SIGN_UP,
+            {
+               user_id: user?.id,
+               user_email: user?.email,
+               user_is_activated: user?.isActivated,
+            }
+         )
+         Analytics.identify(user?.id)
 
          navigation.reset({
             index: 0,

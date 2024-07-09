@@ -20,6 +20,9 @@ import {
 } from '../../../../../store/slices/likedSlice'
 import { openModal } from '../../../../../store/slices/modalSlice.ts'
 import { useTranslation } from 'react-i18next'
+import Analytics from '../../../../../utils/analitycs/AnalyticsService'
+import { InteractionEvents } from '../../../../../utils/analitycs/constants'
+import { selectUser } from '../../../../../store/slices/userSlice'
 
 const LikedMessageContextModal = ({
    visible,
@@ -30,11 +33,17 @@ const LikedMessageContextModal = ({
    const { messageRef, messageStyle, ...props } = messageProps
    const dispatch = useAppDispatch()
    const likedId = useAppSelector(getSelectedLikedMessageId)
+   const user = useAppSelector(selectUser)
    const { t } = useTranslation()
 
    if (!visible) return null
 
    const handleCopy = () => {
+      Analytics.track(InteractionEvents.CTA_LIKED_MESSAGE_COPIED, {
+         user_id: user?.id,
+         user_email: user?.email,
+         user_is_activated: user?.isActivated,
+      })
       Clipboard.setStringAsync(props.text).then(() => {
          Toast.show({
             type: 'success',
@@ -50,6 +59,11 @@ const LikedMessageContextModal = ({
       try {
          if (likedId) {
             await dispatch(removeLikedMessage(likedId)).unwrap()
+            Analytics.track(InteractionEvents.CTA_TO_LIKED_DELETED, {
+               user_id: user?.id,
+               user_email: user?.email,
+               user_is_activated: user?.isActivated,
+            })
          }
       } catch (error) {
          console.error('Error removing liked message:', error)

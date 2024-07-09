@@ -23,6 +23,8 @@ import {
 } from './styled'
 import { useFocusEffect } from '@react-navigation/native'
 import { useTranslation } from 'react-i18next'
+import Analytics from '../../utils/analitycs/AnalyticsService'
+import { UserEvents } from '../../utils/analitycs/constants'
 
 const Signup = ({ navigation }) => {
    const { t } = useTranslation()
@@ -54,8 +56,15 @@ const Signup = ({ navigation }) => {
    const onSubmit = async data => {
       try {
          const { email, password } = data
-         await dispatch(registerUser({ email, password })).unwrap()
+         const { user } = await dispatch(
+            registerUser({ email, password })
+         ).unwrap()
 
+         Analytics.track(UserEvents.SIGN_UP, {
+            user_id: user?.id,
+            user_email: user?.email,
+            user_is_activated: user?.isActivated,
+         })
          navigation.reset({
             index: 0,
             routes: [

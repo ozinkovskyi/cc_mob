@@ -14,9 +14,14 @@ import { ModalTypes } from '../../../../../../../constants'
 import { useAppDispatch, useAppSelector } from '../../../../../../hooks'
 import { ILikedMessage } from '../../../../../../models/storeModels/ILiked'
 import { useTranslation } from 'react-i18next'
+import Analytics from '../../../../../../utils/analitycs/AnalyticsService'
+import { InteractionEvents } from '../../../../../../utils/analitycs/constants'
+import { selectUser } from '../../../../../../store/slices/userSlice'
+import { shallowEqual } from 'react-redux'
 
 const LikeHeart = ({ messageId }) => {
    const likedMessages = useAppSelector(getLikedMessages)
+   const user = useAppSelector(selectUser, shallowEqual)
    const dispatch = useAppDispatch()
    const { t } = useTranslation()
 
@@ -47,6 +52,11 @@ const LikeHeart = ({ messageId }) => {
          if (likedId) {
             await dispatch(removeLikedMessage(likedId)).then(() => {
                dispatch(fetchLikedMessages())
+            })
+            Analytics.track(InteractionEvents.CTA_TO_LIKED_DELETED, {
+               user_id: user?.id,
+               user_email: user?.email,
+               user_is_activated: user?.isActivated,
             })
          }
       } catch (error) {
