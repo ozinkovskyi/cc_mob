@@ -21,6 +21,12 @@
     "production": {}
   },
   "submit": {
-    "production": {}
+    "production": {
+      "ios": {
+        "appleId": "a_way_wr@icloud.com",
+        "ascAppId": "6557075843",
+        "appleTeamId": "V78M4U66X6"
+      }
+    }
   }
 }
