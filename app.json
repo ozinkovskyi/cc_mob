@@ -2,7 +2,7 @@
   "expo": {
     "name": "Be Closer",
     "slug": "cc_mob",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./app/assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -17,6 +17,7 @@
     "ios": {
       "usesAppleSignIn": true,
       "bundleIdentifier": "me.becloser.app",
+      "buildNumber": "2",
       "infoPlist": {
         "UIAppFonts": [
           "Manrope-Regular.ttf",
@@ -43,6 +44,13 @@
       "expo-localization"
     ],
     "extra": {
+      "API_URL": "https://api.becloser.me/api",
+      "BE_CLOSER_IOS_CLIENT_ID": "865462534653-j5n85udmf1abc8oinios47759rh6265n.apps.googleusercontent.com",
+      "APPLE_ID": "a_way_wr@icloud.com",
+      "ASC_APP_ID": "6557075843",
+      "APPLE_TEAM_ID": "V78M4U66X6",
+      "PROJECT_ID": "cb9fff6d-1234-4e57-b6bc-52ddebd091c6",
+      "BUNDLE_ID": "me.becloser.app",
       "eas": {
         "projectId": "cb9fff6d-1234-4e57-b6bc-52ddebd091c6"
       }

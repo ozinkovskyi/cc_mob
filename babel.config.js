@@ -8,8 +8,15 @@ module.exports = function (api) {
             {
                moduleName: '@env',
                path: '.env',
-               blacklist: null,
-               whitelist: null,
+               allowlist: [
+                  'API_URL',
+                  'BE_CLOSER_IOS_CLIENT_ID',
+                  'APPLE_ID',
+                  'ASC_APP_ID',
+                  'APPLE_TEAM_ID',
+                  'PROJECT_ID',
+                  'BUNDLE_ID',
+               ],
                safe: false,
                allowUndefined: true,
             },
