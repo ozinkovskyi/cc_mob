@@ -17,7 +17,7 @@ const appJson = {
    expo: {
       name: 'Be Closer',
       slug: 'cc_mob',
-      version: '1.0.1',
+      version: '1.0.3',
       orientation: 'portrait',
       icon: './app/assets/icon.png',
       userInterfaceStyle: 'dark',
@@ -30,7 +30,7 @@ const appJson = {
       ios: {
          usesAppleSignIn: true,
          bundleIdentifier: BUNDLE_ID,
-         buildNumber: '3',
+         buildNumber: '2',
          infoPlist: {
             UIAppFonts: [
                'Manrope-Regular.ttf',
