@@ -25,7 +25,6 @@ const FoundInterlocutorItem = ({ id, name, description, img = '' }) => {
       dispatch(selectInterlocutor({ name, description, id }))
       dispatch(setIsDisabled(false))
    }
-   console.log(description.length, 'description.length')
    useEffect(() => {
       return () => {
          dispatch(setIsDisabled(true))
