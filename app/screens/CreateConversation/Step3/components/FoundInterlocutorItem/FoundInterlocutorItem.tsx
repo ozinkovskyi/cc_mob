@@ -25,13 +25,12 @@ const FoundInterlocutorItem = ({ id, name, description, img = '' }) => {
       dispatch(selectInterlocutor({ name, description, id }))
       dispatch(setIsDisabled(false))
    }
-
+   console.log(description.length, 'description.length')
    useEffect(() => {
       return () => {
          dispatch(setIsDisabled(true))
       }
    }, [dispatch])
-
    return (
       <FoundInterlocutorContainer isSelected={isSelected} onPress={handlePress}>
          <InterlocutorAvatar img={img} label={label} />
@@ -39,7 +38,9 @@ const FoundInterlocutorItem = ({ id, name, description, img = '' }) => {
             <DescriptionContainer>
                <MessageTitleText>{name}</MessageTitleText>
             </DescriptionContainer>
-            <LastMessageText numberOfLines={2}>{description}</LastMessageText>
+            <LastMessageText numberOfLines={2}>
+               {description.length < 40 ? `\n` : ''}
+            </LastMessageText>
          </FoundInterlocutorItemContent>
       </FoundInterlocutorContainer>
    )
