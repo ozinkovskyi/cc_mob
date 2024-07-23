@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { useAppDispatch, useAppSelector } from '../../../../../hooks'
 import {
+   clearError,
    getSelectedInterlocutor,
    selectInterlocutor,
    setIsDisabled,
@@ -22,6 +23,7 @@ const FoundInterlocutorItem = ({ id, name, description, img = '' }) => {
    const { label } = stringAvatar(name)
 
    const handlePress = async () => {
+      dispatch(clearError())
       dispatch(selectInterlocutor({ name, description, id }))
       dispatch(setIsDisabled(false))
    }
@@ -38,7 +40,7 @@ const FoundInterlocutorItem = ({ id, name, description, img = '' }) => {
                <MessageTitleText>{name}</MessageTitleText>
             </DescriptionContainer>
             <LastMessageText numberOfLines={2}>
-               {description.length < 40 ? `\n` : ''}
+               {description.length < 45 ? `${description}\n` : description}
             </LastMessageText>
          </FoundInterlocutorItemContent>
       </FoundInterlocutorContainer>
