@@ -140,8 +140,9 @@ const MessageContext = ({ onClose, style, messageProps }) => {
             >
                {menuItems.map(({ label, icon, onPress }, index) => {
                   if (
-                     messageProps.role === 'user' &&
-                     label === t('common.to_liked')
+                     (messageProps.role === 'user' &&
+                        label === t('common.to_liked')) ||
+                     (isLiked && label === t('common.to_liked'))
                   ) {
                      return null
                   }
