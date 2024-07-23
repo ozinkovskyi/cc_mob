@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef } from 'react'
 import LikedEmpty from '../../components/Liked/LikedEmpty/LikedEmpty'
 import LikedMessage from '../../components/Liked/LikedMessage/LikedMessage'
 import { useAppDispatch, useAppSelector } from '../../hooks'
@@ -28,6 +28,16 @@ const Liked = () => {
       dispatch(fetchLikedMessages())
    }, [dispatch])
 
+   const handleContentSizeChange = useCallback(() => {
+      if (scrollViewRef.current && likedList.length) {
+         scrollViewRef.current.scrollToEnd({ animated: false })
+      }
+   }, [likedList])
+
+   useEffect(() => {
+      handleContentSizeChange()
+   }, [handleContentSizeChange])
+
    if (!likedList.length && loading)
       return (
          <KeyboardAvoidingContainer
@@ -47,7 +57,11 @@ const Liked = () => {
          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
          keyboardVerticalOffset={Platform.OS === 'ios' ? 65 : 0}
       >
-         <LikedContainer ref={scrollViewRef} isEdit={isEdit}>
+         <LikedContainer
+            ref={scrollViewRef}
+            isEdit={isEdit}
+            onContentSizeChange={handleContentSizeChange}
+         >
             {likedList.map(msg => (
                <LikedMessage
                   key={msg.id}
