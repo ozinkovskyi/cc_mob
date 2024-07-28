@@ -55,7 +55,9 @@ const MessageContent: React.FC<IMessageContentProps> = ({
                      paddingRight: text.length <= 40 ? 38 : 0,
                   }}
                >
-                  {searchText ? highlightSearchText(text, searchText) : text + `${`  `}\u200B`}
+                  {searchText
+                     ? highlightSearchText(text, searchText)
+                     : text + `${`  `}\u200B`}
                </MessageText>
                <DateText>{formattedDate(date)}</DateText>
                {isOpen && <LikeHeart messageId={messageId} />}

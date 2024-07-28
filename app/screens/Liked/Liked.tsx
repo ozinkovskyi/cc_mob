@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import LikedEmpty from '../../components/Liked/LikedEmpty/LikedEmpty'
 import LikedMessage from '../../components/Liked/LikedMessage/LikedMessage'
 import { useAppDispatch, useAppSelector } from '../../hooks'
@@ -11,11 +11,13 @@ import { KeyboardAvoidingContainer, LikedContainer } from './styled'
 import { useScrollToRef } from '../../utils/hooks/useScrollToRef'
 import SearchBar from '../../components/SearchBar/SearchBar'
 import { getIsSearch } from '../../store/slices/searchSlice'
-import { Platform, ScrollView } from 'react-native'
+import { Platform, RefreshControl, ScrollView } from 'react-native'
 import { getIsEdit } from '../../store/slices/conversationSlice'
 import LikedSkeleton from '../../components/Skeletons/LikedSkeleton/LikedSkeleton'
+import * as Haptics from 'expo-haptics'
 
 const Liked = () => {
+   const [refreshing, setRefreshing] = useState<boolean>(false)
    const isSearch = useAppSelector(getIsSearch)
    const likedList = useAppSelector(getLikedMessages)
    const loading = useAppSelector(getSelectedLikedLoading)
@@ -37,6 +39,12 @@ const Liked = () => {
    useEffect(() => {
       handleContentSizeChange()
    }, [handleContentSizeChange])
+
+   const onRefresh = useCallback(() => {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+      setRefreshing(true)
+      dispatch(fetchLikedMessages()).finally(() => setRefreshing(false))
+   }, [dispatch])
 
    if (!likedList.length && loading)
       return (
@@ -61,6 +69,9 @@ const Liked = () => {
             ref={scrollViewRef}
             isEdit={isEdit}
             onContentSizeChange={handleContentSizeChange}
+            refreshControl={
+               <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }
          >
             {likedList.map(msg => (
                <LikedMessage

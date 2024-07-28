@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { Platform, ScrollView } from 'react-native'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { Platform, RefreshControl, ScrollView } from 'react-native'
 import {
    fetchMessages,
    selectInterlocutorLoading,
@@ -23,6 +23,7 @@ import SearchBar from '../../components/SearchBar/SearchBar'
 import Message from '../../components/Message/Message'
 import TypingIndicator from '../../components/TypingIndicator/TypingIndicator'
 import bgImg from '../../assets/img/bg_dialogs.png'
+import * as Haptics from 'expo-haptics'
 
 type ConversationScreenRouteProp = RouteProp<RootStackParamList, 'CONVERSATION'>
 
@@ -30,6 +31,7 @@ const Conversation = () => {
    const {
       params: { conversationId },
    } = useRoute<ConversationScreenRouteProp>()
+   const [refreshing, setRefreshing] = useState<boolean>(false)
    const [hasScrolledInitially, setHasScrolledInitially] =
       useState<boolean>(false)
    const isSearch = useAppSelector(getIsSearch)
@@ -57,6 +59,14 @@ const Conversation = () => {
       }
    }
 
+   const onRefresh = useCallback(() => {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+      setRefreshing(true)
+      dispatch(fetchMessages(conversationId)).finally(() =>
+         setRefreshing(false)
+      )
+   }, [conversationId, dispatch])
+
    return (
       <KeyboardAvoidingContainer
          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -66,6 +76,12 @@ const Conversation = () => {
             <MessageScrollContainer
                ref={scrollViewRef}
                onContentSizeChange={handleContentSizeChange}
+               refreshControl={
+                  <RefreshControl
+                     refreshing={refreshing}
+                     onRefresh={onRefresh}
+                  />
+               }
             >
                {list.map(msg => (
                   <Message
