@@ -1,4 +1,4 @@
-import { useAppSelector } from '../../../hooks'
+import { useAppDispatch, useAppSelector } from '../../../hooks'
 import React, { memo, useCallback, useMemo, useState } from 'react'
 import ConversationListItem from './components/ConversationListItem/ConversationListItem'
 import ConversationEmptyState from './components/ConversationEmptyState/ConversationEmptyState'
@@ -7,20 +7,25 @@ import {
    getSearchText,
 } from '../../../store/slices/searchSlice'
 import {
+   fetchConversations,
    getConversationsList,
    selectConversationLoading,
 } from '../../../store/slices/conversationSlice'
 import { ConversationListContainer, SearchEmptyState } from './styled'
 import ChatsSkeleton from '../../Skeletons/ChatsSkeleton/ChatsSkeleton'
 import { useTranslation } from 'react-i18next'
+import { RefreshControl } from 'react-native'
+import * as Haptics from 'expo-haptics'
 
 const ConversationsList = memo(() => {
+   const [refreshing, setRefreshing] = useState(false)
    const [openSwipeableId, setOpenSwipeableId] = useState(null)
    const filteredList = useAppSelector(getConversationFilteredList)
    const list = useAppSelector(getConversationsList)
    const loading = useAppSelector(selectConversationLoading)
    const searchText = useAppSelector(getSearchText)
    const { t } = useTranslation()
+   const dispatch = useAppDispatch()
 
    const handleSwipeableOpen = useCallback(
       id => {
@@ -57,11 +62,25 @@ const ConversationsList = memo(() => {
       handleSwipeableOpen,
    ])
 
+   const onRefresh = useCallback(() => {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+      setRefreshing(true)
+      dispatch(fetchConversations()).finally(() => setRefreshing(false))
+   }, [dispatch])
+
    if (!loading && !filteredList.length && !list.length) {
       return <ConversationEmptyState />
    }
 
-   return <ConversationListContainer>{listContent}</ConversationListContainer>
+   return (
+      <ConversationListContainer
+         refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+         }
+      >
+         {listContent}
+      </ConversationListContainer>
+   )
 })
 
 export default ConversationsList
