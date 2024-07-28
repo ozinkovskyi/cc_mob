@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import {
+   DotsText,
    GlowEffect,
    LoadingText,
+   LoadingWrapper,
    PreferenceBtnText,
    PreferenceButtonContainer,
 } from './styled'
@@ -38,10 +40,10 @@ const PreferenceButton = ({
       <PreferenceButtonContainer onPress={onPress} isDisabled={isDisabled}>
          <GlowEffect>
             {loading ? (
-               <LoadingText>
-                  {t('common.loading')}
-                  {dots}
-               </LoadingText>
+               <LoadingWrapper>
+                  <LoadingText>{t('common.loading')}</LoadingText>
+                  <DotsText>{dots}</DotsText>
+               </LoadingWrapper>
             ) : (
                <PreferenceBtnText>{label}</PreferenceBtnText>
             )}

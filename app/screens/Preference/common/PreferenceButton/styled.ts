@@ -1,5 +1,5 @@
 import styled from 'styled-components/native'
-import { Animated, Platform, TouchableOpacity } from 'react-native'
+import { Animated, Platform, TouchableOpacity, View } from 'react-native'
 import theme from '../../../../../theme'
 
 export const PreferenceButtonContainer = styled(TouchableOpacity)<{
@@ -52,7 +52,15 @@ export const PreferenceBtnText = styled(Animated.Text)`
    text-align: center;
 `
 
+export const LoadingWrapper = styled(View)`
+   flex-direction: row;
+   width: 100%;
+`
 export const LoadingText = styled(PreferenceBtnText)`
-   width: 75px;
+   width: auto;
+   text-align: left;
+`
+export const DotsText = styled(PreferenceBtnText)`
+   width: 21px;
    text-align: left;
 `
