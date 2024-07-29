@@ -13,6 +13,7 @@ import ToastMessage from './app/components/ToastMessage/ToastMessage'
 import GlobalModal from './app/components/Modals'
 import { I18nextProvider } from 'react-i18next'
 import i18n from './app/utils/i18n/i18n'
+import requestTrackingPermission from './AppTracking'
 
 SplashScreen.preventAutoHideAsync()
    .then(result =>
@@ -36,6 +37,10 @@ export default function App() {
          setTimeout(() => SplashScreen.hideAsync(), 500)
       }
    }, [fontsLoaded])
+
+   useEffect(() => {
+      requestTrackingPermission()
+   }, [])
 
    if (!appIsReady) return null
 
