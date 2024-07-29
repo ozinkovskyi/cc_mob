@@ -55,6 +55,7 @@ const appJson = {
          'expo-dev-client',
          'expo-apple-authentication',
          'expo-localization',
+         "expo-notifications",
       ],
       extra: {
          API_URL,

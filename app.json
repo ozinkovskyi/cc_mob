@@ -41,7 +41,8 @@
       "@react-native-google-signin/google-signin",
       "expo-dev-client",
       "expo-apple-authentication",
-      "expo-localization"
+      "expo-localization",
+      "expo-notifications"
     ],
     "extra": {
       "API_URL": "https://api.becloser.me/api",
