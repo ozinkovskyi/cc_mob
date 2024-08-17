@@ -52,7 +52,7 @@ const translation = {
          subtitle: 'Masz już konto?',
          loginLinkLabel: 'Zaloguj się',
          btn: 'Kontynuuj',
-         hint: 'Hasło musi zawierać co najmniej 8 znaków',
+         hint: 'Hasło musi zawierać co najmniej 8 znaków, w tym co najmniej jedną wielką literę i jeden znak specjalny.',
       },
       login: {
          title: 'Zaloguj się',

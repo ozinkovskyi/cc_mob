@@ -52,7 +52,7 @@ const translation = {
          subtitle: 'Already have an account?',
          loginLinkLabel: 'Login',
          btn: 'Continue',
-         hint: 'Password must contain at least 8 characters',
+         hint: 'Password must contain at least 8 characters and include at least one uppercase letter and one special character.',
       },
       login: {
          title: 'Log in',

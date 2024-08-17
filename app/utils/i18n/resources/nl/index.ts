@@ -52,7 +52,7 @@ const translation = {
          subtitle: 'Heb je al een account?',
          loginLinkLabel: 'Inloggen',
          btn: 'Doorgaan',
-         hint: 'Wachtwoord moet minimaal 8 tekens bevatten',
+         hint: 'Wachtwoord moet minimaal 8 tekens bevatten en ten minste één hoofdletter en één speciaal teken bevatten.',
       },
       login: {
          title: 'Inloggen',

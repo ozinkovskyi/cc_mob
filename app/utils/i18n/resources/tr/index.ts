@@ -52,7 +52,7 @@ const translation = {
          subtitle: 'Zaten bir hesabınız var mı?',
          loginLinkLabel: 'Giriş yap',
          btn: 'Devam et',
-         hint: 'Şifre en az 8 karakter içermelidir',
+         hint: 'Şifre en az 8 karakter içermeli ve en az bir büyük harf ve bir özel karakter içermelidir.',
       },
       login: {
          title: 'Giriş yap',

@@ -52,7 +52,7 @@ const translation = {
          subtitle: 'Již máte účet?',
          loginLinkLabel: 'Přihlásit se',
          btn: 'Pokračovat',
-         hint: 'Heslo musí obsahovat alespoň 8 znaků',
+         hint: 'Heslo musí obsahovat alespoň 8 znaků a zahrnovat alespoň jedno velké písmeno a jeden speciální znak.',
       },
       login: {
          title: 'Přihlásit se',

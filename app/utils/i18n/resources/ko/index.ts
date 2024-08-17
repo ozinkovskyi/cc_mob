@@ -52,7 +52,7 @@ const translation = {
          subtitle: '이미 계정이 있으신가요?',
          loginLinkLabel: '로그인',
          btn: '계속',
-         hint: '비밀번호는 최소 8자 이상이어야 합니다',
+         hint: '비밀번호는 최소 8자 이상이어야 하며 대문자와 특수 문자가 하나 이상 포함되어야 합니다.',
       },
       login: {
          title: '로그인',

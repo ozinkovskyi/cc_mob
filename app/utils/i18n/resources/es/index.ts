@@ -52,7 +52,7 @@ const translation = {
          subtitle: '¿Ya tienes una cuenta?',
          loginLinkLabel: 'Iniciar sesión',
          btn: 'Continuar',
-         hint: 'La contraseña debe contener al menos 8 caracteres',
+         hint: 'La contraseña debe tener al menos 8 caracteres e incluir al menos una letra mayúscula y un carácter especial.',
       },
       login: {
          title: 'Iniciar sesión',

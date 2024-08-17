@@ -52,7 +52,7 @@ const translation = {
          subtitle: 'Sudah punya akun?',
          loginLinkLabel: 'Masuk',
          btn: 'Lanjutkan',
-         hint: 'Kata sandi harus mengandung setidaknya 8 karakter',
+         hint: 'Kata sandi harus mengandung setidaknya 8 karakter dan menyertakan setidaknya satu huruf kapital dan satu karakter khusus.',
       },
       login: {
          title: 'Masuk',

@@ -52,7 +52,7 @@ const translation = {
          subtitle: 'Haben Sie bereits ein Konto?',
          loginLinkLabel: 'Anmelden',
          btn: 'Weiter',
-         hint: 'Das Passwort muss mindestens 8 Zeichen enthalten',
+         hint: 'Das Passwort muss mindestens 8 Zeichen lang sein und mindestens einen Großbuchstaben und ein Sonderzeichen enthalten.',
       },
       login: {
          title: 'Anmelden',

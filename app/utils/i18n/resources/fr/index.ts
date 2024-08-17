@@ -52,7 +52,7 @@ const translation = {
          subtitle: 'Vous avez déjà un compte?',
          loginLinkLabel: 'Connexion',
          btn: 'Continuer',
-         hint: 'Le mot de passe doit contenir au moins 8 caractères',
+         hint: 'Le mot de passe doit contenir au moins 8 caractères et inclure au moins une lettre majuscule et un caractère spécial.',
       },
       login: {
          title: 'Connexion',
