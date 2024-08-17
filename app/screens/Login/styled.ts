@@ -23,3 +23,11 @@ export const BtnWrapper = styled(View)`
    width: 100%;
    padding: 0 0 32px 0;
 `
+
+export const Link = styled(Text)`
+   text-align: center;
+   margin: 16px 0;
+   ${theme.typography.body5};
+   ${theme.fonts.bold};
+   color: ${theme.colors.textSecondary};
+`

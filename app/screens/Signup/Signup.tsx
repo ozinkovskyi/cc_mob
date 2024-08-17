@@ -165,9 +165,7 @@ const Signup = ({ navigation }) => {
             {errors.password && (
                <ErrorFormText>{errors.password.message}</ErrorFormText>
             )}
-            <HintContainer>
-               {t('validation_messages.passLength', { count: 8 })}
-            </HintContainer>
+            <HintContainer>{t('screens.signup.hint')}</HintContainer>
             <Link>
                {t('screens.signup.subtitle')}{' '}
                <LinkText

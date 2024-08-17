@@ -1,10 +1,12 @@
 import styled from 'styled-components/native'
 import theme from '../../../../theme'
-import { Text } from 'react-native'
+import { Dimensions, Text } from 'react-native'
+
+const height = Dimensions.get('window').height
 
 export const Link = styled(Text)`
    text-align: center;
-   margin: 16px 0;
+   margin: ${height <= 812 ? '0 0 -4px 0' : '16px 0'};
    ${theme.typography.body5};
    ${theme.fonts.bold};
    color: ${theme.colors.textSecondary};

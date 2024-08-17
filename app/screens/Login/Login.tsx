@@ -12,11 +12,12 @@ import * as Yup from 'yup'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { FormInput } from '../../components/common/Form/FormInput'
 import { ErrorFormText } from '../../components/common/Form/ErrorFormText'
-import { Link, LinkText } from '../../components/common/Form/Link'
+import { LinkText } from '../../components/common/Form/Link'
 import { SCREENS_NAME } from '../../../constants'
 import {
    BtnWrapper,
    ForgotPassContainer,
+   Link,
    LoginContainer,
    LoginFormContainer,
 } from './styled'
