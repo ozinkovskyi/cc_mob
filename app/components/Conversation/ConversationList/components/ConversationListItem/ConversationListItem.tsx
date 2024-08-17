@@ -40,6 +40,7 @@ import { useTranslation } from 'react-i18next'
 import Analytics from '../../../../../utils/analitycs/AnalyticsService'
 import { InteractionEvents } from '../../../../../utils/analitycs/constants'
 import { selectUser } from '../../../../../store/slices/userSlice'
+import { toggleSearch } from '../../../../../store/slices/searchSlice'
 
 interface Props {
    conversation: IConversation
@@ -66,6 +67,7 @@ const ConversationListItem: React.FC<Props> = memo(
       const user = useAppSelector(selectUser)
 
       const handlePress = () => {
+         dispatch(toggleSearch(false))
          dispatch(clearMessages())
          dispatch(selectInterlocutor({ name, description, id }))
          navigation.navigate(SCREENS_NAME.CONVERSATION, { conversationId: id })

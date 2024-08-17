@@ -23,6 +23,7 @@ import {
 } from './styled'
 import { SearchType, SearchTypes } from '../../../../constants'
 import { useTranslation } from 'react-i18next'
+import useCurrentLanguage from '../../../utils/hooks/useCurrentLanguage'
 
 interface Props {
    placeholder?: string
@@ -38,6 +39,8 @@ const InputSearch: React.FC<Props> = ({ placeholder = '', searchType }) => {
    const searchText = useAppSelector(getSearchText)
    const dispatch = useAppDispatch()
    const { t } = useTranslation()
+   const [shouldRecalculate, setShouldRecalculate] = useState(false)
+   const userLanguage = useCurrentLanguage()
 
    const [cancelContainerWidth, setCancelContainerWidth] = useState(0)
    const paddings = 32
@@ -71,7 +74,7 @@ const InputSearch: React.FC<Props> = ({ placeholder = '', searchType }) => {
                useNativeDriver: true,
             }),
          ]).start()
-      } else if (!open && isSearch) {
+      } else if (!open && !searchText) {
          dispatch(toggleSearch(false))
          Animated.parallel([
             Animated.timing(widthAnim, {
@@ -87,6 +90,10 @@ const InputSearch: React.FC<Props> = ({ placeholder = '', searchType }) => {
          ]).start()
       }
    }
+
+   useEffect(() => {
+      setShouldRecalculate(true)
+   }, [userLanguage])
 
    useEffect(() => {
       dispatch(setFilteredConversationList(filteredList))
@@ -150,6 +157,11 @@ const InputSearch: React.FC<Props> = ({ placeholder = '', searchType }) => {
             onLayout={event => {
                const { width } = event.nativeEvent.layout
                setCancelContainerWidth(width)
+
+               if (shouldRecalculate) {
+                  setCancelContainerWidth(width)
+                  setShouldRecalculate(false)
+               }
             }}
             style={{
                opacity:
@@ -163,7 +175,14 @@ const InputSearch: React.FC<Props> = ({ placeholder = '', searchType }) => {
                onPress={() => {
                   Keyboard.dismiss()
                   handleSearch('')
-                  handleAnimation(false)
+                  if (
+                     searchType === SearchTypes.CONVERSATION ||
+                     searchType === SearchTypes.LANGUAGE
+                  ) {
+                     handleAnimation(false)
+                  } else {
+                     dispatch(toggleSearch(false))
+                  }
                }}
             >
                <CancelText>{t('common.cancel')}</CancelText>
