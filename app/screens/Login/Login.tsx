@@ -26,6 +26,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useTranslation } from 'react-i18next'
 import Analytics from '../../utils/analitycs/AnalyticsService'
 import { UserEvents } from '../../utils/analitycs/constants'
+import { throttle } from 'lodash'
 
 const Login = ({ navigation }) => {
    const [showPassword, setShowPassword] = useState<boolean>(false)
@@ -121,6 +122,8 @@ const Login = ({ navigation }) => {
       }
    }, [])
 
+   const throttledSubmit = throttle(handleSubmit(onSubmit), 5000)
+
    return (
       <LoginContainer>
          <LoginFormContainer>
@@ -196,7 +199,7 @@ const Login = ({ navigation }) => {
          </LoginFormContainer>
          <BtnWrapper>
             <Button
-               onPress={handleSubmit(onSubmit)}
+               onPress={throttledSubmit}
                title={t('screens.login.btn')}
                loading={loading}
                borderRadius={'14'}

@@ -25,6 +25,7 @@ import { useFocusEffect } from '@react-navigation/native'
 import { useTranslation } from 'react-i18next'
 import Analytics from '../../utils/analitycs/AnalyticsService'
 import { UserEvents } from '../../utils/analitycs/constants'
+import { throttle } from 'lodash'
 
 const Signup = ({ navigation }) => {
    const { t } = useTranslation()
@@ -110,6 +111,8 @@ const Signup = ({ navigation }) => {
       }
    }, [])
 
+   const throttledSubmit = throttle(handleSubmit(onSubmit), 5000)
+
    return (
       <SignupContainer>
          <SignupFormContainer>
@@ -178,7 +181,7 @@ const Signup = ({ navigation }) => {
          </SignupFormContainer>
          <BtnWrapper>
             <Button
-               onPress={handleSubmit(onSubmit)}
+               onPress={throttledSubmit}
                title={t('screens.signup.btn')}
                loading={loading}
                borderRadius={'14'}

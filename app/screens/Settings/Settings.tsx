@@ -16,6 +16,7 @@ import { isAuthenticated } from '../../services/authService'
 import { useTranslation } from 'react-i18next'
 import Analytics from '../../utils/analitycs/AnalyticsService'
 import { UserEvents } from '../../utils/analitycs/constants'
+import { throttle } from 'lodash'
 
 const Settings = () => {
    const [isAuth, setIsAuth] = useState<boolean>(false)
@@ -41,6 +42,8 @@ const Settings = () => {
       }
    }
 
+   const throttledLogout = throttle(handleLogout, 5000)
+
    useEffect(() => {
       const checkAuth = async () => {
          const authStatus = await isAuthenticated()
@@ -61,7 +64,7 @@ const Settings = () => {
          </Row>
 
          <Button
-            onPress={handleLogout}
+            onPress={throttledLogout}
             title={t('screens.settings.logoutBtn')}
             loading={loading}
             borderRadius={'14'}
