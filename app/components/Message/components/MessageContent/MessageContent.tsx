@@ -39,7 +39,7 @@ const MessageContent: React.FC<IMessageContentProps> = ({
 }) => {
    const isOpen = isLiked && !isModal
    const searchText = useAppSelector(getSearchText)
-
+   const isShortLength = text.length < 16 ? 1 : 5
    return (
       <>
          <MessageTail role={role} />
@@ -57,7 +57,7 @@ const MessageContent: React.FC<IMessageContentProps> = ({
                >
                   {searchText
                      ? highlightSearchText(text, searchText)
-                     : text + `${`  `}\u200B`}
+                     : text + `${'  '.repeat(isShortLength)}\u200B`}
                </MessageText>
                <DateText>{formattedDate(date)}</DateText>
                {isOpen && <LikeHeart messageId={messageId} />}

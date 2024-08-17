@@ -31,8 +31,8 @@ const GuidedTourContent2 = () => {
          conversation_id: '3456cdef-7890-gh12-3456-78901cdef234',
          role: 'assistant',
          text: t('screens.guided_tour.slice_2.messages.message_3.text'),
-         createdAt: '2024-06-07T12:5:00.000Z',
-         updatedAt: '2024-06-07T12:5:00.000Z',
+         createdAt: '2024-06-07T12:05:00.000Z',
+         updatedAt: '2024-06-07T12:05:00.000Z',
       },
    ]
 
