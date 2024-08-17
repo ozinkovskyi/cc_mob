@@ -7,7 +7,7 @@ import {
    selectMessages,
 } from '../../store/slices/messageSlice'
 import { useAppDispatch, useAppSelector } from '../../hooks'
-import { RouteProp, useRoute } from '@react-navigation/native'
+import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native'
 import { RootStackParamList } from '../../models/navigation'
 import { fetchLikedMessages } from '../../store/slices/likedSlice'
 import {
@@ -20,14 +20,17 @@ import { getIsSearch } from '../../store/slices/searchSlice'
 import ConversationInput from '../../components/Conversation/ConversationInput/ConversationInput'
 import { useScrollToRef } from '../../utils/hooks/useScrollToRef'
 import SearchBar from '../../components/SearchBar/SearchBar'
-import Message from '../../components/Message/Message'
 import TypingIndicator from '../../components/TypingIndicator/TypingIndicator'
 import bgImg from '../../assets/img/bg_dialogs.png'
 import * as Haptics from 'expo-haptics'
+import MessagesSkeleton from '../../components/Skeletons/MessagesSkeleton/MessagesSkeleton'
+import Message from '../../components/Message/Message'
+import NetInfo from '@react-native-community/netinfo'
 
 type ConversationScreenRouteProp = RouteProp<RootStackParamList, 'CONVERSATION'>
 
 const Conversation = () => {
+   const [isConnected, setIsConnected] = useState<boolean>(true)
    const {
       params: { conversationId },
    } = useRoute<ConversationScreenRouteProp>()
@@ -41,6 +44,22 @@ const Conversation = () => {
    const scrollViewRef = useRef<ScrollView>(null)
    const { createRef, scrollToRef } = useScrollToRef()
    const dispatch = useAppDispatch()
+
+   useFocusEffect(
+      useCallback(() => {
+         dispatch(fetchMessages(conversationId))
+      }, [dispatch, conversationId])
+   )
+
+   useEffect(() => {
+      const unsubscribe = NetInfo.addEventListener(state => {
+         setIsConnected(state.isConnected)
+      })
+
+      return () => {
+         unsubscribe()
+      }
+   }, [])
 
    useEffect(() => {
       dispatch(fetchMessages(conversationId))
@@ -83,13 +102,18 @@ const Conversation = () => {
                   />
                }
             >
-               {list.map(msg => (
-                  <Message
-                     key={msg.id}
-                     message={msg}
-                     createScrollRef={createRef}
-                  />
-               ))}
+               {isConnected ? (
+                  list.map(msg => (
+                     <Message
+                        key={msg.id}
+                        message={msg}
+                        createScrollRef={createRef}
+                     />
+                  ))
+               ) : (
+                  <MessagesSkeleton />
+               )}
+
                {interlocutorLoading ? (
                   <TypingIndicatorContainer>
                      <TypingIndicator />
