@@ -107,7 +107,7 @@ const translation = {
       profile: {
          title: 'Profil',
          bio_optional: 'Biyografi (isteğe bağlı)',
-         hint_1: 'Adınızı ve isteğe bağlı bir profil fotoğrafı girin',
+         hint_1: 'Adınızı giriniz',
          hint_2:
             'Biyografinizde, sohbet partnerinizin sizinle ilgili neler öğrenmesini istediğinizi paylaşın. Bu, ihtiyaçlarınıza daha uygun ve daha doğru yanıtlar vermeye yardımcı olacaktır',
       },

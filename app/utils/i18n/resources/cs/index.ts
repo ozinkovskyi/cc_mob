@@ -108,7 +108,7 @@ const translation = {
       profile: {
          title: 'Profil',
          bio_optional: 'Bio (nepovinné)',
-         hint_1: 'Zadejte své jméno a nepovinnou profilovou fotografii',
+         hint_1: 'Zadejte své jméno',
          hint_2:
             'V rámci svého bio se prosím podělte o to, co byste chtěli, aby váš konverzační partner o vás věděl. To pomůže poskytovat odpovědi, které jsou lépe přizpůsobené a přesnější vašim potřebám',
       },

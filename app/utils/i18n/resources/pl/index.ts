@@ -107,7 +107,7 @@ const translation = {
       profile: {
          title: 'Profil',
          bio_optional: 'Bio (opcjonalnie)',
-         hint_1: 'Wprowadź swoje imię i opcjonalne zdjęcie profilowe',
+         hint_1: 'Wpisz swoje imię',
          hint_2:
             'W swoim bio, podziel się, co chciałbyś, aby twój rozmówca dowiedział się o tobie. Pomoże to w dostarczaniu lepiej dopasowanych i bardziej precyzyjnych odpowiedzi na twoje potrzeby',
       },
