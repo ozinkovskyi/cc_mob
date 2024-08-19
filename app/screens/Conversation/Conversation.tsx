@@ -102,7 +102,7 @@ const Conversation = () => {
                   />
                }
             >
-               {isConnected ? (
+               {isConnected || list.length ? (
                   list.map(msg => (
                      <Message
                         key={msg.id}
