@@ -17,7 +17,7 @@ const appJson = {
    expo: {
       name: 'Be Closer',
       slug: 'cc_mob',
-      version: '1.0.6',
+      version: '1.1.0',
       orientation: 'portrait',
       icon: './app/assets/icon.png',
       userInterfaceStyle: 'dark',
