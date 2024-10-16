@@ -17,7 +17,7 @@ export const HomeContentContainer = styled(View)`
 `
 
 export const Logo = styled(Image)`
-   margin: 44px 0 0 36px;
+   margin: 44px 0 0 0;
    width: 200px;
    height: 22px;
    object-fit: contain;

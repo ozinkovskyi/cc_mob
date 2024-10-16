@@ -1,5 +1,5 @@
 import React from 'react'
-import logo from '../../assets/img/logo_beta.png'
+import logo from '../../assets/img/logo.png'
 import bgImg from '../../assets/img/bg1.png'
 import PrivacyPolicy from '../../components/PrivacyPolicy/PrivacyPolicy'
 import HomeButtons from './components/HomeButtons/HomeButtons'
