@@ -1,15 +1,15 @@
 const translation = {
    search: {
       empty: 'Nebyly nalezeny žádné výsledky vyhledávání',
-      found: 'nalezená zpráva',
-      found_plural: 'nalezené zprávy',
+      found: 'nalezen výsledek',
+      found_plural: 'nalezeny výsledky',
       no_results: 'Nebyly nalezeny žádné výsledky',
    },
    screens: {
       guided_tour: {
          slice_1: {
             title: 'Vítejte v Be Closer',
-            text: 'Vyberte si svého oblíbeného slavného pro pohlcující rozhovory, autenticky simulované umělou inteligencí',
+            text: 'Vyberte si svého preferovaného partnera pro pohlcující rozhovory, autenticky simulovaného umělou inteligencí',
          },
          slice_2: {
             title: 'Rozhovory, které vás opravdu zajímají',

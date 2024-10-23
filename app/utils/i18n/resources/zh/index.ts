@@ -1,15 +1,15 @@
 const translation = {
    search: {
       empty: '未找到搜索结果',
-      found: '条消息被找到',
-      found_plural: '条消息被找到',
+      found: '找到结果',
+      found_plural: '找到的结果',
       no_results: '未找到结果',
    },
    screens: {
       guided_tour: {
          slice_1: {
             title: '欢迎来到Be Closer',
-            text: '选择您喜欢的名人进行沉浸式对话，由人工智能真实模拟',
+            text: '选择您喜欢的合作伙伴进行沉浸式对话，由人工智能真实模拟',
          },
          slice_2: {
             title: '真正让您感兴趣的对话',

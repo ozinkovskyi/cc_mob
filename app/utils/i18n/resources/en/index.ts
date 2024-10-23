@@ -1,15 +1,15 @@
 const translation = {
    search: {
       empty: 'No search results found',
-      found: 'message found',
-      found_plural: 'messages found',
+      found: 'result found',
+      found_plural: 'results found',
       no_results: 'No results found',
    },
    screens: {
       guided_tour: {
          slice_1: {
             title: 'Welcome to Be Closer',
-            text: 'Select your preferred celebrity for immersive conversations, authentically simulated by artificial intelligence',
+            text: 'Select your preferred partner for immersive conversations, authentically simulated by artificial intelligence',
          },
          slice_2: {
             title: 'Conversations that truly interest you',
@@ -28,7 +28,7 @@ const translation = {
          },
          slice_3: {
             title: 'Important Quotes Just for You',
-            text: 'Save valuable messages in Favorites during your conversations with the famous personality for easy access later',
+            text: 'Save valuable replies in Liked during your conversations with the AI model for easy access later',
             messages: {
                message_1: {
                   text: 'Education is the most powerful weapon which you can use to change the world.',
@@ -66,7 +66,7 @@ const translation = {
          empty: {
             title: 'Currently empty here',
             subtitle:
-               "To add a message to Liked, simply press and hold on the message,\n then select 'To Liked' from the context menu",
+               "To add a best replies to Liked, simply press and hold on the reply,\n then select 'To Liked' from the context menu",
          },
       },
       chats: {
@@ -74,19 +74,19 @@ const translation = {
          empty: {
             title: 'It’s a bit empty here…',
             subtitle_1: 'Tap the',
-            subtitle_2: `to start your fascinating \n journey in the world of 'Be > Closer' \n with your favorite familiar faces.`,
+            subtitle_2: `to start your conversation \n with your favorite AI models.`,
          },
       },
       create_conversation: {
          step_2: {
             title: 'Create Conversation',
             subtitle_1:
-               'Enter the first and last name or nickname of the person you want to communicate with.',
+               'Enter the first and last name or nickname of the person/character the AI model will simulate.',
             subtitle_2:
-               'For optimal search results, please provide a description',
+               'For optimal search results, please provide a description. If your choice is specific, include additional details for accuracy.',
          },
          step_3: {
-            title: 'Select Your Partner',
+            title: 'Select Your AI Model',
          },
          matches_found: 'matches found',
          match_found: 'match found',
@@ -109,16 +109,16 @@ const translation = {
          bio_optional: 'Bio (optional)',
          hint_1: 'Enter your name',
          hint_2:
-            "Within your bio, kindly share what you'd like your \n conversation partner to learn about you. This will aid in\n delivering responses that are better tailored and more precise\n to your needs",
+            "Within your bio, kindly share what you'd like your \n AI models to learn about you. This will aid in\n delivering responses that are better tailored and more precise\n to your needs",
       },
       privacy_and_security: {
          change_pass: 'Change password',
       },
       preference: {
          step_1: {
-            title: "Let's choose your first conversational partner",
+            title: "Let's choose your first conversational AI partner",
             subtitle:
-               "Set your preference, and we'll help you find a conversational partner. Select favorite fields, and we'll recommend top personalities for you to chat with!",
+               "Set your preference, and we'll help you choose conversational AI partner. Select favorite fields, and we'll recommend top personalities for you to chat with!",
             btn: 'Set your preferences',
             names: {
                cristiano_ronaldo: 'Cristiano \nRonaldo',
@@ -165,7 +165,7 @@ const translation = {
             hint: 'Please select up to 5 topics that interest you most.',
          },
          step_3: {
-            title: 'Select Conversation Partner',
+            title: 'Select AI Conversation Partner',
             btn: 'Start a Conversation',
          },
          skipBtn: 'Skip for now',
@@ -255,7 +255,7 @@ const translation = {
       waitingForNetwork: 'Waiting for Network',
    },
    home: {
-      title: 'The AI chathub for engagement with',
+      title: 'The AI Chatbot to know more about',
       subtitle: 'Create account or log in with options below',
       appleBtn: 'Continue in with Apple',
       googleBtn: 'Continue in with Google',
@@ -327,13 +327,14 @@ const translation = {
    },
    modals: {
       delete_chat: {
-         title: 'Delete Chat',
-         subtitle: 'Are you sure you want to delete the chat with {{name}}?',
+         title: 'Delete Conversation',
+         subtitle:
+            'Are you sure you want to delete the conversation with {{name}}?',
       },
       delete_liked: {
          title: 'Delete Liked',
          subtitle:
-            'Are you sure you want to delete this message from the liked list?',
+            'Are you sure you want to delete this reply from the liked list?',
       },
       delete_account: {
          title: 'Delete Account',

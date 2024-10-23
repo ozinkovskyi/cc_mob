@@ -1,15 +1,15 @@
 const translation = {
    search: {
-      empty: 'Nessun risultato trovato',
-      found: 'messaggio trovato',
-      found_plural: 'messaggi trovati',
+      empty: 'Nessun risultato di ricerca trovato',
+      found: 'risultato trovato',
+      found_plural: 'risultati trovati',
       no_results: 'Nessun risultato trovato',
    },
    screens: {
       guided_tour: {
          slice_1: {
             title: 'Benvenuti in Be Closer',
-            text: 'Seleziona la tua celebrità preferita per conversazioni coinvolgenti, simulate autenticamente dall’intelligenza artificiale',
+            text: "Seleziona il tuo partner preferito per conversazioni immersive, autenticamente simulate dall'intelligenza artificiale",
          },
          slice_2: {
             title: 'Conversazioni che ti interessano davvero',

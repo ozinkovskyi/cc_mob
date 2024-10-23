@@ -1,8 +1,8 @@
 const translation = {
    search: {
       empty: 'Результаты поиска не найдены',
-      found: 'сообщение найдено',
-      found_plural: 'сообщения найдены',
+      found: 'найден результат',
+      found_plural: 'найдены результаты',
       no_results: 'Результаты не найдены',
    },
    screens: {

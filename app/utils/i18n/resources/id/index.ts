@@ -1,15 +1,15 @@
 const translation = {
    search: {
       empty: 'Tidak ada hasil pencarian ditemukan',
-      found: 'pesan ditemukan',
-      found_plural: 'pesan ditemukan',
+      found: 'hasil ditemukan',
+      found_plural: 'hasil ditemukan',
       no_results: 'Tidak ada hasil ditemukan',
    },
    screens: {
       guided_tour: {
          slice_1: {
             title: 'Selamat Datang di \nBe Closer',
-            text: 'Pilih selebriti favorit Anda untuk percakapan mendalam, yang disimulasikan secara autentik oleh kecerdasan buatan',
+            text: 'Pilih mitra pilihan Anda untuk percakapan imersif, yang secara autentik disimulasikan oleh kecerdasan buatan',
          },
          slice_2: {
             title: 'Percakapan yang benar-benar menarik bagi Anda',

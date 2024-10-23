@@ -1,15 +1,15 @@
 const translation = {
    search: {
-      empty: 'Arama sonuçları bulunamadı',
-      found: 'mesaj bulundu',
-      found_plural: 'mesaj bulundu',
+      empty: 'Arama sonucu bulunamadı',
+      found: 'sonuç bulundu',
+      found_plural: 'sonuçlar bulundu',
       no_results: 'Sonuç bulunamadı',
    },
    screens: {
       guided_tour: {
          slice_1: {
             title: 'Be Closer’a Hoş Geldiniz',
-            text: 'Yapay zeka tarafından gerçekçi bir şekilde simüle edilen sürükleyici sohbetler için tercih ettiğiniz ünlüyü seçin',
+            text: 'Yapay zeka tarafından otantik olarak simüle edilen sürükleyici sohbetler için tercih ettiğiniz partneri seçin',
          },
          slice_2: {
             title: 'Gerçekten ilginizi çeken sohbetler',

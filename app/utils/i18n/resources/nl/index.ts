@@ -1,15 +1,15 @@
 const translation = {
    search: {
       empty: 'Geen zoekresultaten gevonden',
-      found: 'bericht gevonden',
-      found_plural: 'berichten gevonden',
+      found: 'resultaat gevonden',
+      found_plural: 'resultaten gevonden',
       no_results: 'Geen resultaten gevonden',
    },
    screens: {
       guided_tour: {
          slice_1: {
             title: 'Welkom bij Be Closer',
-            text: 'Kies je favoriete beroemdheid voor meeslepende gesprekken, authentiek gesimuleerd door kunstmatige intelligentie',
+            text: 'Kies je favoriete partner voor meeslepende gesprekken, authentiek gesimuleerd door kunstmatige intelligentie',
          },
          slice_2: {
             title: 'Gesprekken die je echt interesseren',

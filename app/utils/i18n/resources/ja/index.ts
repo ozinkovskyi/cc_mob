@@ -1,15 +1,15 @@
 const translation = {
    search: {
-      empty: '検索結果が見つかりません',
-      found: '件のメッセージが見つかりました',
-      found_plural: '件のメッセージが見つかりました',
-      no_results: '結果が見つかりません',
+      empty: '検索結果が見つかりませんでした',
+      found: '結果が見つかりました',
+      found_plural: '結果が見つかりました',
+      no_results: '結果が見つかりませんでした',
    },
    screens: {
       guided_tour: {
          slice_1: {
             title: 'Be Closerへようこそ',
-            text: '人工知能によって本格的にシミュレートされた没入型会話のために、あなたの好きな有名人を選んでください',
+            text: '没入感のある会話のために、お好みのパートナーを選択してください。AIによってリアルにシミュレートされます',
          },
          slice_2: {
             title: 'あなたが本当に興味を持つ会話',
