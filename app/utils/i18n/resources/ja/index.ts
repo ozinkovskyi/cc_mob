@@ -190,6 +190,9 @@ const translation = {
       },
    },
    conversation: {
+      date: {
+         today: '今日',
+      },
       placeholder: 'メッセージ',
    },
    settings: {

@@ -189,6 +189,9 @@ const translation = {
       },
    },
    conversation: {
+      date: {
+         today: '오늘',
+      },
       placeholder: '메시지',
    },
    settings: {

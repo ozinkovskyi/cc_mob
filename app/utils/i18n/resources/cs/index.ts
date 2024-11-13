@@ -192,6 +192,9 @@ const translation = {
       },
    },
    conversation: {
+      date: {
+         today: 'Dnes',
+      },
       placeholder: 'Zpráva',
    },
    settings: {

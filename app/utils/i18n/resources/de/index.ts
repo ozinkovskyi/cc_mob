@@ -9,7 +9,7 @@ const translation = {
       guided_tour: {
          slice_1: {
             title: 'Willkommen bei Be Closer',
-            text:  'Wählen Sie Ihren bevorzugten Partner für immersive Gespräche, authentisch simuliert durch künstliche Intelligenz',
+            text: 'Wählen Sie Ihren bevorzugten Partner für immersive Gespräche, authentisch simuliert durch künstliche Intelligenz',
          },
          slice_2: {
             title: 'Gespräche, die Sie wirklich interessieren',
@@ -192,6 +192,9 @@ const translation = {
       },
    },
    conversation: {
+      date: {
+         today: 'Heute',
+      },
       placeholder: 'Nachricht',
    },
    settings: {

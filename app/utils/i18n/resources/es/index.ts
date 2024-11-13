@@ -192,6 +192,9 @@ const translation = {
       },
    },
    conversation: {
+      date: {
+         today: 'Hoy',
+      },
       placeholder: 'Mensaje',
    },
    settings: {

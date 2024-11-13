@@ -17,7 +17,7 @@
     "ios": {
       "usesAppleSignIn": true,
       "bundleIdentifier": "me.becloser.app",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "infoPlist": {
         "UIAppFonts": [
           "Manrope-Regular.ttf",

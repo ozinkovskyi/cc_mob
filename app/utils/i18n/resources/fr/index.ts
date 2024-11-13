@@ -192,6 +192,9 @@ const translation = {
       },
    },
    conversation: {
+      date: {
+         today: "Aujourd'hui",
+      },
       placeholder: 'Message',
    },
    settings: {

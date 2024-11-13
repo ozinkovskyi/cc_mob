@@ -16,7 +16,9 @@ export const ImageContainer = styled(ImageBackground)`
    flex: 1;
 `
 
-export const MessageScrollContainer = styled(ScrollView)``
+export const MessageScrollContainer = styled(ScrollView)`
+   padding: 8px 0 0 0;
+`
 
 export const TypingIndicatorContainer = styled(View)`
    margin: 15px 10px;

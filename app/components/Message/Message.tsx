@@ -13,9 +13,10 @@ import { MessageWrapper } from './styled'
 interface Props {
    createScrollRef: any
    message: IMessage
+   onLayout: any
 }
 
-const Message = ({ message, createScrollRef }: Props) => {
+const Message = ({ message, createScrollRef, onLayout }: Props) => {
    const { id, text, createdAt: date, role } = message
    const [menuVisible, setMenuVisible] = useState<boolean>(false)
    const [modalStyle, setModalStyle] = useState(null)
@@ -93,7 +94,13 @@ const Message = ({ message, createScrollRef }: Props) => {
    }
 
    return (
-      <MessageWrapper ref={scrollRef}>
+      <MessageWrapper
+         ref={scrollRef}
+         onLayout={event => {
+            const { y } = event.nativeEvent.layout
+            onLayout(message.id, y) // Pass the y-coordinate back to the parent
+         }}
+      >
          <MessageContent {...messageProps} />
          <MessageContextModal
             visible={menuVisible}

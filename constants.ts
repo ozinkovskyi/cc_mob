@@ -1,3 +1,45 @@
+import {
+   arSA,
+   cs,
+   de,
+   enUS,
+   es,
+   faIR,
+   fr,
+   id,
+   it,
+   ja,
+   ko,
+   nl,
+   pl,
+   pt,
+   ru,
+   tr,
+   uk,
+   zhCN,
+} from 'date-fns/locale'
+
+export const locales = {
+   en: enUS, // English (United States)
+   ar: arSA, // Arabic (Saudi Arabia)
+   zh: zhCN, // Chinese (Simplified)
+   cs: cs, // Czech
+   uk: uk, // Ukrainian
+   nl: nl, // Dutch
+   fr: fr, // French
+   de: de, // German
+   id: id, // Indonesian
+   it: it, // Italian
+   ja: ja, // Japanese
+   ko: ko, // Korean
+   fa: faIR, // Persian (Iran)
+   pl: pl, // Polish
+   pt: pt, // Portuguese
+   ru: ru, // Russian
+   es: es, // Spanish
+   tr: tr, // Turkish
+}
+
 export const SCREENS_NAME = {
    LOGIN: 'LOGIN',
    SIGNUP: 'SIGNUP',

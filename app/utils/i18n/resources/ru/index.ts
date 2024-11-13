@@ -125,7 +125,8 @@ const translation = {
                dwight_d_eisenhower: 'Дуайт\nД. Эйзенхауэр',
                oprah_winfrey: 'Опра \nУинфри',
                stephen_king: 'Стивен \nКинг',
-               choose_your_own_preference: 'Кто-либо \n из ваших \nпредпочтений',
+               choose_your_own_preference:
+                  'Кто-либо \n из ваших \nпредпочтений',
                marilyn_monroe: 'Мэрилин \nМонро',
                frida_kahlo: 'Фрида \nКало',
                quentin_tarantino: 'Квентин \nТарантино',
@@ -191,6 +192,9 @@ const translation = {
       },
    },
    conversation: {
+      date: {
+         today: 'Сегодня',
+      },
       placeholder: 'Сообщение',
    },
    settings: {

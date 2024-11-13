@@ -190,6 +190,9 @@ const translation = {
       },
    },
    conversation: {
+      date: {
+         today: 'اليوم',
+      },
       placeholder: 'الرسالة',
    },
    settings: {

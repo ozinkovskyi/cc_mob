@@ -191,6 +191,9 @@ const translation = {
       },
    },
    conversation: {
+      date: {
+         today: 'Hari ini',
+      },
       placeholder: 'Pesan',
    },
    settings: {

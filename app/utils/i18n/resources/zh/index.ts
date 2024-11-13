@@ -52,7 +52,7 @@ const translation = {
          subtitle: '已经有账户？',
          loginLinkLabel: '登录',
          btn: '继续',
-         hint: "密码必须至少包含 8 个字符，并包含至少一个大写字母和一个特殊字符。"
+         hint: '密码必须至少包含 8 个字符，并包含至少一个大写字母和一个特殊字符。',
       },
       login: {
          title: '登录',
@@ -188,6 +188,9 @@ const translation = {
       },
    },
    conversation: {
+      date: {
+         today: '今天',
+      },
       placeholder: '消息',
    },
    settings: {
