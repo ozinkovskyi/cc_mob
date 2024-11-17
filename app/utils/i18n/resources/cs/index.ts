@@ -79,6 +79,12 @@ const translation = {
          },
       },
       create_conversation: {
+         warning: {
+            part_1: 'Tento obsah může porušovat naše',
+            terms_of_use: 'podmínky použití',
+            usage_policies: 'zásady používání',
+            part_2: 'nebo',
+         },
          step_2: {
             title: 'Vytvořit konverzaci',
             subtitle_1:

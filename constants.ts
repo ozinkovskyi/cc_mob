@@ -134,3 +134,7 @@ export const LANGUAGES = [
    { label: 'Spanish', code: 'es', native: 'Español', rtl: false },
    { label: 'Turkish', code: 'tr', native: 'Türkçe', rtl: false },
 ]
+
+export const ERR_MESSAGES = {
+   VIOLATED_ERROR: 'Violated error',
+}

@@ -79,6 +79,12 @@ const translation = {
          },
       },
       create_conversation: {
+         warning: {
+            part_1: 'このコンテンツは当社の',
+            terms_of_use: '利用規約',
+            usage_policies: '使用ポリシー',
+            part_2: 'または',
+         },
          step_2: {
             title: '会話を作成',
             subtitle_1:

@@ -17,6 +17,7 @@ const colors = {
    placeholder: '#363636',
    backdrop: '#121212', // ::TODO:: change to relevant color
    highlight: '#DDB416',
+   warning: '#FA792F',
 }
 
 const fonts = {

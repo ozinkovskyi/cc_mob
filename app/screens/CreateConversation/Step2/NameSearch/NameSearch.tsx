@@ -1,13 +1,18 @@
 import React, { useEffect, useRef } from 'react'
-import { Keyboard, TouchableWithoutFeedback } from 'react-native'
+import { Keyboard, Linking, TouchableWithoutFeedback } from 'react-native'
 import { useAppDispatch } from '../../../../hooks'
 import theme from '../../../../../theme'
 import { Controller, useForm } from 'react-hook-form'
 import * as Yup from 'yup'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { FormInput } from '../../../../components/common/Form/FormInput'
-import { ErrorFormText } from '../../../../components/common/Form/ErrorFormText'
-import { SCREENS_NAME } from '../../../../../constants'
+import {
+   ErrorFormText,
+   UnderlinedWarningFormText,
+   WarningFormContainer,
+   WarningFormText,
+} from '../../../../components/common/Form/ErrorFormText'
+import { ERR_MESSAGES, LINKS, SCREENS_NAME } from '../../../../../constants'
 import {
    clearError,
    getConversationsOptions,
@@ -22,6 +27,8 @@ import {
 } from './styled'
 import { useTranslation } from 'react-i18next'
 import useCurrentLanguage from '../../../../utils/hooks/useCurrentLanguage'
+import { warnIco } from '../../../../components/Svg/SvgIcons'
+import { SvgXml } from 'react-native-svg'
 
 const NameSearch = ({ navigation }) => {
    const focusRef = useRef(null)
@@ -48,6 +55,7 @@ const NameSearch = ({ navigation }) => {
          description: '',
       },
    })
+   const isViolatedErr = errors?.name?.message === ERR_MESSAGES.VIOLATED_ERROR
 
    useEffect(() => {
       const onSubmit = async data => {
@@ -104,6 +112,48 @@ const NameSearch = ({ navigation }) => {
       dispatch(clearError())
    }, [dispatch])
 
+   const openURL = url => {
+      Linking.canOpenURL(url).then(supported => {
+         if (supported) {
+            Linking.openURL(url).catch(e => console.error(e))
+         } else {
+            console.log("Don't know how to open URI: " + url)
+         }
+      })
+   }
+
+   const renderErrorContent = () => {
+      if (errors.name) {
+         return isViolatedErr ? (
+            <WarningFormContainer>
+               <SvgXml xml={warnIco} />
+               <WarningFormText>
+                  {t('screens.create_conversation.warning.part_1')}{' '}
+                  <UnderlinedWarningFormText
+                     onPress={() => openURL(LINKS.TERMS_AND_CONDITIONS)}
+                  >
+                     {t('screens.create_conversation.warning.terms_of_use')}
+                  </UnderlinedWarningFormText>{' '}
+                  {t('screens.create_conversation.warning.part_2')}{' '}
+                  <UnderlinedWarningFormText
+                     onPress={() => openURL(LINKS.PRIVACY_POLICY)}
+                  >
+                     {t('screens.create_conversation.warning.usage_policies')}
+                  </UnderlinedWarningFormText>
+               </WarningFormText>
+            </WarningFormContainer>
+         ) : (
+            <ErrorFormText>{errors.name.message}</ErrorFormText>
+         )
+      }
+
+      return (
+         <InputTitleContainer>
+            {t('screens.create_conversation.step_2.subtitle_2')}
+         </InputTitleContainer>
+      )
+   }
+
    return (
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
          <ImageContainer>
@@ -158,13 +208,7 @@ const NameSearch = ({ navigation }) => {
                         />
                      )}
                   />
-                  {errors.name ? (
-                     <ErrorFormText>{errors.name.message}</ErrorFormText>
-                  ) : (
-                     <InputTitleContainer>
-                        {t('screens.create_conversation.step_2.subtitle_2')}
-                     </InputTitleContainer>
-                  )}
+                  {renderErrorContent()}
                </NameSearchFormContainer>
             </NameSearchContainer>
          </ImageContainer>

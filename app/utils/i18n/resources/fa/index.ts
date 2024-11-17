@@ -78,6 +78,12 @@ const translation = {
          },
       },
       create_conversation: {
+         warning: {
+            part_1: 'این محتوا ممکن است با',
+            terms_of_use: 'شرایط استفاده',
+            usage_policies: 'سیاست‌های استفاده',
+            part_2: 'یا',
+         },
          step_2: {
             title: 'ایجاد گفتگو',
             subtitle_1:

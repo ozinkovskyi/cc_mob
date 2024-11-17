@@ -78,6 +78,12 @@ const translation = {
          },
       },
       create_conversation: {
+         warning: {
+            part_1: 'Deze inhoud kan onze',
+            terms_of_use: 'gebruiksvoorwaarden',
+            usage_policies: 'gebruiksbeleid',
+            part_2: 'of',
+         },
          step_2: {
             title: 'Conversatie Aanmaken',
             subtitle_1:

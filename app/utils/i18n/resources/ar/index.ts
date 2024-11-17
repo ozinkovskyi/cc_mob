@@ -78,6 +78,12 @@ const translation = {
          },
       },
       create_conversation: {
+         warning: {
+            part_1: 'قد ينتهك هذا المحتوى',
+            terms_of_use: 'شروط الاستخدام',
+            usage_policies: 'سياسات الاستخدام',
+            part_2: 'أو',
+         },
          step_2: {
             title: 'إنشاء محادثة',
             subtitle_1:

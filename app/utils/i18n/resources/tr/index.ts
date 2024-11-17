@@ -78,6 +78,12 @@ const translation = {
          },
       },
       create_conversation: {
+         warning: {
+            part_1: 'Bu içerik, şu kurallarımızı ihlal edebilir:',
+            terms_of_use: 'kullanım şartları',
+            usage_policies: 'kullanım politikaları',
+            part_2: 'veya',
+         },
          step_2: {
             title: 'Sohbet Oluştur',
             subtitle_1:

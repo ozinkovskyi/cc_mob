@@ -27,6 +27,7 @@ import {
    PayloadAction,
 } from '@reduxjs/toolkit'
 import { IGlobalState } from '../../models/storeModels'
+import { ERR_MESSAGES } from '../../../constants'
 
 const initInterlocutor = {
    name: '',
@@ -82,6 +83,10 @@ export const getConversationsOptions = createAsyncThunk(
          const response = await getInterlocutorsOptions(interlocutor)
          return response.data
       } catch (e: any) {
+         if (e.response?.data?.message === ERR_MESSAGES.VIOLATED_ERROR) {
+            return rejectWithValue(e.response.data.message)
+         }
+
          if (e.status === 400) {
             return rejectWithValue(e.data.message)
          }
@@ -97,7 +102,10 @@ export const getConversationsOptions = createAsyncThunk(
 export const getConversationPreferenceOptions = createAsyncThunk(
    'conversation/getConversationPreferenceOptions',
    async (
-      { preference, userLanguage }: { preference: string[]; userLanguage: string },
+      {
+         preference,
+         userLanguage,
+      }: { preference: string[]; userLanguage: string },
       { rejectWithValue }
    ) => {
       try {

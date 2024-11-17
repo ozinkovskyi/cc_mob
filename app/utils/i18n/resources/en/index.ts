@@ -78,6 +78,12 @@ const translation = {
          },
       },
       create_conversation: {
+         warning: {
+            part_1: 'This content may violate our',
+            terms_of_use: 'terms of use',
+            usage_policies: 'usage policies',
+            part_2: 'or',
+         },
          step_2: {
             title: 'Create Conversation',
             subtitle_1:

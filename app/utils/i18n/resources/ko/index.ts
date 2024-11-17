@@ -78,6 +78,12 @@ const translation = {
          },
       },
       create_conversation: {
+         warning: {
+            part_1: '이 콘텐츠는 당사의',
+            terms_of_use: '이용 약관',
+            usage_policies: '사용 정책',
+            part_2: '또는',
+         },
          step_2: {
             title: '대화 만들기',
             subtitle_1: '통화하고 싶은 사람의 이름 또는 닉네임을 입력하세요.',

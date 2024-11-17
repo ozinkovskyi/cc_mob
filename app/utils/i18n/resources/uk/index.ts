@@ -78,6 +78,12 @@ const translation = {
          },
       },
       create_conversation: {
+         warning: {
+            part_1: 'Цей контент може порушувати наші',
+            terms_of_use: 'умови використання',
+            usage_policies: 'політику використання',
+            part_2: 'або',
+         },
          step_2: {
             title: 'Створити розмову',
             subtitle_1:

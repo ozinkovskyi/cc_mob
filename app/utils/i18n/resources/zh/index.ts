@@ -79,6 +79,12 @@ const translation = {
          },
       },
       create_conversation: {
+         warning: {
+            part_1: '此内容可能违反我们的',
+            terms_of_use: '使用条款',
+            usage_policies: '使用政策',
+            part_2: '或',
+         },
          step_2: {
             title: '创建对话',
             subtitle_1: '输入您想要与之沟通的人的名字或昵称。',

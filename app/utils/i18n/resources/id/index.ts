@@ -78,6 +78,12 @@ const translation = {
          },
       },
       create_conversation: {
+         warning: {
+            part_1: 'Konten ini mungkin melanggar',
+            terms_of_use: 'ketentuan penggunaan',
+            usage_policies: 'kebijakan penggunaan',
+            part_2: 'atau',
+         },
          step_2: {
             title: 'Buat Percakapan',
             subtitle_1:
