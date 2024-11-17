@@ -116,7 +116,7 @@ const translation = {
       },
       preference: {
          step_1: {
-            title: "Let's choose your first conversational AI partner",
+            title: "Let's choose your first ideal AI partner",
             subtitle:
                "Set your preference, and we'll help you choose conversational AI partner. Select favorite fields, and we'll recommend top personalities for you to chat with!",
             btn: 'Set your preferences',
@@ -126,6 +126,7 @@ const translation = {
                oprah_winfrey: 'Oprah \nWinfrey',
                stephen_king: 'Stephen \nKing',
                choose_your_own_preference: 'Choose \n your own \npreference',
+               anyone_from_your_idols: 'Anyone\n from your\n idols',
                marilyn_monroe: 'Marilyn \nMonroe',
                frida_kahlo: 'Frida \nKahlo',
                quentin_tarantino: 'Quentin \nTarantino',

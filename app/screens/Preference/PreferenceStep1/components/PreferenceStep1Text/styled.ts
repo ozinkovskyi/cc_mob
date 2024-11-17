@@ -12,9 +12,10 @@ export const PreferenceStep1Title = styled(Text)`
    text-align: center;
    align-self: start;
    margin: 0 0 24px 0;
+   width: 100%;
 `
 export const PreferenceStep1TSubtitle = styled(Text)`
    ${theme.typography.body5};
    ${theme.fonts.medium};
-   text-align: left;
+   text-align: center;
 `

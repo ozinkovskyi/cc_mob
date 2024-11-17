@@ -1,22 +1,17 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
+   AnimatedRow,
    CircleImg,
    CircleImgText,
    CircleImgWrapper,
    GlowEffect,
    GuidedTourContent1Container,
-   Row,
 } from './styled'
-import img1 from '../../../../assets/slider/1.png'
-import img2 from '../../../../assets/slider/2.png'
-import img3 from '../../../../assets/slider/3.png'
-import img4 from '../../../../assets/slider/4.png'
-import img5 from '../../../../assets/slider/5.png'
-import img6 from '../../../../assets/slider/6.png'
-import img7 from '../../../../assets/slider/7.png'
-import img8 from '../../../../assets/slider/8.png'
 import img9 from '../../../../assets/slider/9.png'
 import { useTranslation } from 'react-i18next'
+import PreferenceButton from '../../../../screens/Preference/PreferenceStep1/components/PreferenceContentStep1/components/PreferenceButton'
+import { Animated, Dimensions, Easing } from 'react-native'
+import { screenWidth } from '../../../Header/LikedHeader/styled'
 
 interface CircleImageProps {
    source: string
@@ -24,6 +19,7 @@ interface CircleImageProps {
    name?: string
    glow?: boolean
    style?: object
+   topOffset?: number
 }
 
 const CircleImage: React.FC<CircleImageProps> = ({
@@ -32,8 +28,9 @@ const CircleImage: React.FC<CircleImageProps> = ({
    name,
    glow,
    style,
+   topOffset,
 }) => (
-   <CircleImgWrapper style={style}>
+   <CircleImgWrapper style={{ top: topOffset, ...style }}>
       {glow ? (
          <GlowEffect>
             <CircleImg source={source} size={size} />
@@ -49,84 +46,213 @@ const CircleImage: React.FC<CircleImageProps> = ({
    </CircleImgWrapper>
 )
 const GuidedTourContent1 = () => {
+   const [parentHeight, setParentHeight] = useState(471)
+   const topOffset = parentHeight / 2 - 70
    const { t } = useTranslation()
-   const imagesData = [
-      [
-         {
-            source: img1,
-            size: 100,
-            name: t('screens.preference.step_1.names.cristiano_ronaldo'),
-         },
-         {
-            source: img2,
-            size: 100,
-            name: t('screens.preference.step_1.names.dwight_d_eisenhower'),
-         },
-         {
-            source: img3,
-            size: 120,
-            name: t('screens.preference.step_1.names.oprah_winfrey'),
-            style: { transform: [{ translateY: 10 }] },
-         },
-      ],
-      [
-         {
-            source: img4,
-            size: 90,
-            style: { transform: [{ translateY: -25 }] },
-            name: t('screens.preference.step_1.names.stephen_king'),
-         },
-         {
-            source: img9,
-            size: 140,
-            glow: true,
-            name: t(
-               'screens.preference.step_1.names.choose_your_own_preference'
-            ),
-         },
-         {
-            source: img5,
-            size: 90,
-            name: t('screens.preference.step_1.names.marilyn_monroe'),
-         },
-      ],
-      [
-         {
-            source: img6,
-            size: 120,
-            style: { transform: [{ translateY: -30 }] },
-            name: t('screens.preference.step_1.names.frida_kahlo'),
-         },
-         {
-            source: img7,
-            size: 90,
-            name: t('screens.preference.step_1.names.quentin_tarantino'),
-         },
-         {
-            source: img8,
-            size: 100,
-            name: t('screens.preference.step_1.names.albert_einstein'),
-            style: { transform: [{ translateY: -20 }] },
-         },
-      ],
+   const { height: screenHeight } = Dimensions.get('window')
+
+   const preferences = [
+      {
+         rowIndex: 0,
+         items: [
+            { label: t('home.hero_labels.musicians') },
+            { label: t('home.hero_labels.photographers') },
+            { label: t('home.hero_labels.models') },
+            { label: t('home.hero_labels.writers') },
+            { label: t('home.hero_labels.actors') },
+            { label: t('home.hero_labels.historicalFigures') },
+            { label: t('home.hero_labels.musicians') },
+            { label: t('home.hero_labels.photographers') },
+            { label: t('home.hero_labels.models') },
+            { label: t('home.hero_labels.writers') },
+            { label: t('home.hero_labels.actors') },
+            { label: t('home.hero_labels.historicalFigures') },
+         ],
+      },
+      {
+         rowIndex: 1,
+         items: [
+            { label: t('home.hero_labels.fashionDesigners') },
+            { label: t('home.hero_labels.djs') },
+            { label: t('home.hero_labels.scientists') },
+            { label: t('home.hero_labels.journalists') },
+            { label: t('home.hero_labels.politicians') },
+            { label: t('home.hero_labels.youtubers') },
+            { label: t('home.hero_labels.fashionDesigners') },
+            { label: t('home.hero_labels.djs') },
+            { label: t('home.hero_labels.scientists') },
+            { label: t('home.hero_labels.journalists') },
+            { label: t('home.hero_labels.politicians') },
+            { label: t('home.hero_labels.youtubers') },
+         ],
+      },
+      {
+         rowIndex: 2,
+         items: [
+            { label: t('home.hero_labels.comedians') },
+            { label: t('home.hero_labels.chefs') },
+            { label: t('home.hero_labels.techInnovators') },
+            { label: t('home.hero_labels.comedians') },
+            { label: t('home.hero_labels.chefs') },
+            { label: t('home.hero_labels.techInnovators') },
+            { label: t('home.hero_labels.comedians') },
+            { label: t('home.hero_labels.chefs') },
+            { label: t('home.hero_labels.techInnovators') },
+            { label: t('home.hero_labels.comedians') },
+            { label: t('home.hero_labels.chefs') },
+            { label: t('home.hero_labels.techInnovators') },
+         ],
+      },
+      {
+         rowIndex: 3,
+         items: [
+            { label: t('home.hero_labels.athletes') },
+            { label: t('home.hero_labels.entrepreneurs') },
+            { label: t('home.hero_labels.dancers') },
+            { label: t('home.hero_labels.filmDirectors') },
+            { label: t('home.hero_labels.artists') },
+            { label: t('home.hero_labels.influencers') },
+            { label: t('home.hero_labels.athletes') },
+            { label: t('home.hero_labels.entrepreneurs') },
+            { label: t('home.hero_labels.dancers') },
+            { label: t('home.hero_labels.filmDirectors') },
+            { label: t('home.hero_labels.artists') },
+            { label: t('home.hero_labels.influencers') },
+         ],
+      },
+      {
+         rowIndex: 4,
+         items: [
+            { label: t('home.hero_labels.fictionalCharacters') },
+            { label: t('home.hero_labels.anyOfYourIdols') },
+            { label: t('home.hero_labels.bloggers') },
+            { label: t('home.hero_labels.authors') },
+            { label: t('home.hero_labels.fashionIcons') },
+            { label: t('home.hero_labels.activists') },
+            { label: t('home.hero_labels.fictionalCharacters') },
+            { label: t('home.hero_labels.anyOfYourIdols') },
+            { label: t('home.hero_labels.bloggers') },
+            { label: t('home.hero_labels.authors') },
+            { label: t('home.hero_labels.fashionIcons') },
+            { label: t('home.hero_labels.activists') },
+         ],
+      },
+      {
+         rowIndex: 5,
+         items: [
+            { label: t('home.hero_labels.businessLeaders') },
+            { label: t('home.hero_labels.professionalGamers') },
+            { label: t('home.hero_labels.podcasters') },
+            { label: t('home.hero_labels.visualArtists') },
+            { label: t('home.hero_labels.socialMediaStars') },
+            { label: t('home.hero_labels.radioPersonalities') },
+            { label: t('home.hero_labels.businessLeaders') },
+            { label: t('home.hero_labels.professionalGamers') },
+            { label: t('home.hero_labels.podcasters') },
+            { label: t('home.hero_labels.visualArtists') },
+            { label: t('home.hero_labels.socialMediaStars') },
+            { label: t('home.hero_labels.radioPersonalities') },
+         ],
+      },
+      {
+         rowIndex: 6,
+         items: [
+            { label: t('home.hero_labels.motivationalSpeakers') },
+            { label: t('home.hero_labels.illustrators') },
+            { label: t('home.hero_labels.graphicDesigners') },
+            { label: t('home.hero_labels.vloggers') },
+            { label: t('home.hero_labels.stagePerformers') },
+            { label: t('home.hero_labels.cinematographers') },
+            { label: t('home.hero_labels.motivationalSpeakers') },
+            { label: t('home.hero_labels.illustrators') },
+            { label: t('home.hero_labels.graphicDesigners') },
+            { label: t('home.hero_labels.vloggers') },
+            { label: t('home.hero_labels.stagePerformers') },
+            { label: t('home.hero_labels.cinematographers') },
+         ],
+      },
+      {
+         rowIndex: 7,
+         items: [
+            { label: t('home.hero_labels.publicSpeakers') },
+            { label: t('home.hero_labels.environmentalists') },
+            { label: t('home.hero_labels.philanthropists') },
+            { label: t('home.hero_labels.socialMediaStars') },
+            { label: t('home.hero_labels.authors') },
+            { label: t('home.hero_labels.athletes') },
+            { label: t('home.hero_labels.publicSpeakers') },
+            { label: t('home.hero_labels.environmentalists') },
+            { label: t('home.hero_labels.philanthropists') },
+            { label: t('home.hero_labels.socialMediaStars') },
+            { label: t('home.hero_labels.authors') },
+            { label: t('home.hero_labels.athletes') },
+         ],
+      },
    ]
 
+   const rowAnimations = useRef(
+      preferences.map(
+         (_, index) => new Animated.Value(index % 2 === 0 ? 0 : -screenWidth)
+      )
+   ).current
+   const itemWidth = 120 // Width of a single item (example)
+   const rowWidth = itemWidth * preferences[0].items.length * 2 // Total width of a row including duplication
+   const speed = 50 // Speed in pixels per second
+   const duration = (rowWidth / speed) * 2000 // Animation duration based on speed
+
+   useEffect(() => {
+      rowAnimations.forEach((anim, index) => {
+         const isOdd = index % 2 !== 0 // Check if the row is odd
+         const direction = isOdd ? 1 : -1 // Odd rows move right, even rows move left
+
+         const animateRow = () => {
+            Animated.timing(anim, {
+               toValue: direction * screenWidth, // Move the row
+               duration: duration, // Duration depends on the calculated speed
+               useNativeDriver: true,
+               easing: Easing.linear, // Constant speed
+            }).start(() => {
+               // Reset position for infinite loop
+               anim.setValue(direction * -screenWidth)
+               animateRow()
+            })
+         }
+
+         animateRow()
+      })
+   }, [rowAnimations, duration])
+
+   const visiblePreferences =
+      screenHeight <= 812 // Adjust this threshold based on the device
+         ? preferences.slice(0, preferences.length - 1) // Exclude last row on small devices
+         : preferences
+
    return (
-      <GuidedTourContent1Container>
-         {imagesData.map((row, rowIndex) => (
-            <Row key={rowIndex}>
-               {row.map((image, index) => (
-                  <CircleImage
-                     key={index}
-                     source={image.source}
-                     size={image.size}
-                     name={image.name}
-                     glow={image.glow}
-                     style={image.style}
-                  />
-               ))}
-            </Row>
-         ))}
+      <GuidedTourContent1Container
+         onLayout={event => {
+            const { height } = event.nativeEvent.layout
+            setParentHeight(height)
+         }}
+      >
+         {visiblePreferences.map(({ rowIndex, items }, index) => {
+            return (
+               <AnimatedRow
+                  key={rowIndex}
+                  style={{ transform: [{ translateX: rowAnimations[index] }] }}
+               >
+                  {items.map(({ label }, i) => (
+                     <PreferenceButton key={i} label={label} />
+                  ))}
+               </AnimatedRow>
+            )
+         })}
+         <CircleImage
+            source={img9}
+            size={140}
+            name={t('screens.preference.step_1.names.anyone_from_your_idols')}
+            glow={true}
+            topOffset={topOffset}
+         />
       </GuidedTourContent1Container>
    )
 }

@@ -125,6 +125,7 @@ const translation = {
                oprah_winfrey: 'اوپرا \nوینفری',
                stephen_king: 'استیون \nکینگ',
                choose_your_own_preference: 'انتخاب \n ترجیحات \nخود',
+               anyone_from_your_idols: 'هر کسی از بت‌های شما',
                marilyn_monroe: 'مرلین \nمونرو',
                frida_kahlo: 'فریدا \nکالو',
                quentin_tarantino: 'کوئنتین \nتارانتینو',

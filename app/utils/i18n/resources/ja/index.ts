@@ -126,6 +126,7 @@ const translation = {
                oprah_winfrey: 'オプラ \nウィンフリー',
                stephen_king: 'スティーヴン \nキング',
                choose_your_own_preference: '自分の \n好みを \n選ぶ',
+               anyone_from_your_idols: 'あなたのアイドルの中の誰か',
                marilyn_monroe: 'マリリン \nモンロー',
                frida_kahlo: 'フリーダ \nカーロ',
                quentin_tarantino: 'クエンティン \nタランティーノ',

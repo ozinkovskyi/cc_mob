@@ -1,17 +1,23 @@
-import { Image, Platform, Text, View } from 'react-native'
+import { Animated, Dimensions, Image, Platform, Text, View } from 'react-native'
 import styled from 'styled-components/native'
 import theme from '../../../../../../theme'
 
+const screenWidth = Dimensions.get('window').width
+
 export const PreferenceContentStep1Container = styled(View)`
-   flex: 1;
-   justify-content: center;
+   width: 100%;
    padding: 0 16px;
+   margin: 0 0 24px 0;
+   position: relative;
+   border: none;
+   overflow: hidden;
 `
 
-export const Row = styled(View)`
+export const AnimatedRow = styled(Animated.View)`
    flex-direction: row;
    justify-content: space-between;
    margin: 8px 0 0 0;
+   border: none;
 `
 
 export const CircleImg = styled(Image)<{ size: number }>`
@@ -21,6 +27,7 @@ export const CircleImg = styled(Image)<{ size: number }>`
 `
 
 export const CircleImgText = styled(Text)`
+   padding: 0 8px;
    ${theme.typography.body7};
    ${theme.fonts.semiBold};
    position: absolute;
@@ -29,7 +36,8 @@ export const CircleImgText = styled(Text)`
 `
 
 export const CircleImgWrapper = styled(View)`
-   position: relative;
+   position: absolute;
+   left: ${screenWidth / 2 - 70}px;
    align-items: center;
    justify-content: center;
 `
@@ -42,7 +50,7 @@ export const GlowEffect = styled(View)`
       shadow-color: #4C5678;
       shadow-offset: 0px 0px;
       shadow-opacity: 1;
-      shadow-radius: 8px;
+      shadow-radius: 18px;
       background-color: transparent;
     `,
    })}

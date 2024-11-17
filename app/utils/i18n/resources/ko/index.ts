@@ -124,6 +124,7 @@ const translation = {
                oprah_winfrey: '오프라 \n윈프리',
                stephen_king: '스티븐 \n킹',
                choose_your_own_preference: '자신의 \n선호도를 \n선택',
+               anyone_from_your_idols: '당신의 우상 중 누구든지',
                marilyn_monroe: '마릴린 \n먼로',
                frida_kahlo: '프리다 \n칼로',
                quentin_tarantino: '쿠엔틴 \n타란티노',

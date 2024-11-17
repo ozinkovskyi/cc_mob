@@ -127,6 +127,7 @@ const translation = {
                stephen_king: 'Stephen \nKing',
                choose_your_own_preference:
                   'Choisissez \n vos propres \npréférences',
+               anyone_from_your_idols: 'Quelqu’un de vos idoles',
                marilyn_monroe: 'Marilyn \nMonroe',
                frida_kahlo: 'Frida \nKahlo',
                quentin_tarantino: 'Quentin \nTarantino',

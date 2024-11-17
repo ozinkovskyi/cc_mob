@@ -125,6 +125,7 @@ const translation = {
                oprah_winfrey: '奥普拉 \n温弗瑞',
                stephen_king: '斯蒂芬 \n金',
                choose_your_own_preference: '选择 \n 你自己的 \n偏好',
+               anyone_from_your_idols: '您的偶像中的任何人',
                marilyn_monroe: '玛丽莲 \n梦露',
                frida_kahlo: '弗里达 \n卡洛',
                quentin_tarantino: '昆汀 \n塔伦蒂诺',
