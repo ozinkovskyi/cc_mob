@@ -126,18 +126,8 @@ const translation = {
             subtitle:
                'Встановіть свої уподобання, і ми допоможемо вам знайти співрозмовника. Виберіть улюблені галузі, і ми порекомендуємо найкращих особистостей для спілкування!',
             btn: 'Встановити уподобання',
-            names: {
-               cristiano_ronaldo: 'Кріштіану \nРоналду',
-               dwight_d_eisenhower: 'Дуайт\nД. Ейзенхауер',
-               oprah_winfrey: 'Опра \nВінфрі',
-               stephen_king: 'Стівен \nКінг',
-               choose_your_own_preference: 'Будь-хто \n з ваших \nуподобань',
-               anyone_from_your_idols: 'Будь-хто з ваших кумирів',
-               marilyn_monroe: 'Мерилін \nМонро',
-               frida_kahlo: 'Фріда \nКало',
-               quentin_tarantino: 'Квентін \nТарантіно',
-               albert_einstein: 'Альберт \nЕйнштейн',
-            },
+            choose_your_own_preference: 'Будь-хто \n з ваших \nуподобань',
+            anyone_from_your_idols: 'Будь-хто \n з ваших \nкумирів',
          },
          step_2: {
             title: 'Виберіть ваші інтереси',

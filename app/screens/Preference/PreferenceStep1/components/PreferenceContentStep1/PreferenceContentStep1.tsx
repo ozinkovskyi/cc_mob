@@ -234,7 +234,7 @@ const PreferenceContentStep1 = () => {
          <CircleImage
             source={img9}
             size={140}
-            name={t('screens.preference.step_1.names.anyone_from_your_idols')}
+            name={t('screens.preference.step_1.anyone_from_your_idols')}
             glow={true}
             topOffset={topOffset}
          />

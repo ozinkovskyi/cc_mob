@@ -127,18 +127,8 @@ const translation = {
             subtitle:
                'Nastavte své preference a my vám pomůžeme najít konverzačního partnera. Vyberte si oblíbené oblasti a doporučíme vám nejlepší osobnosti k povídání!',
             btn: 'Nastavit preference',
-            names: {
-               cristiano_ronaldo: 'Cristiano \nRonaldo',
-               dwight_d_eisenhower: 'Dwight\nD. Eisenhower',
-               oprah_winfrey: 'Oprah \nWinfrey',
-               stephen_king: 'Stephen \nKing',
-               choose_your_own_preference: 'Vyberte \n si své \npředvolby',
-               anyone_from_your_idols: 'Kdokoliv z vašich idolů',
-               marilyn_monroe: 'Marilyn \nMonroe',
-               frida_kahlo: 'Frida \nKahlo',
-               quentin_tarantino: 'Quentin \nTarantino',
-               albert_einstein: 'Albert \nEinstein',
-            },
+            choose_your_own_preference: 'Vyberte \n si své \npředvolby',
+            anyone_from_your_idols: 'Kdokoliv z vašich idolů',
          },
          step_2: {
             title: 'Vyberte si své zájmy',

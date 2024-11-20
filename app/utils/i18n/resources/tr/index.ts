@@ -126,18 +126,8 @@ const translation = {
             subtitle:
                'Tercihlerinizi ayarlayın, size sohbet ortağı bulmanıza yardımcı olalım. Favori alanlarınızı seçin ve sohbet etmek için en iyi kişileri önerelim!',
             btn: 'Tercihlerinizi ayarlayın',
-            names: {
-               cristiano_ronaldo: 'Cristiano \nRonaldo',
-               dwight_d_eisenhower: 'Dwight\nD. Eisenhower',
-               oprah_winfrey: 'Oprah \nWinfrey',
-               stephen_king: 'Stephen \nKing',
-               choose_your_own_preference: 'Kendi \n tercihlerinizi \n seçin',
-               anyone_from_your_idols: 'İdollerinizden herhangi biri',
-               marilyn_monroe: 'Marilyn \nMonroe',
-               frida_kahlo: 'Frida \nKahlo',
-               quentin_tarantino: 'Quentin \nTarantino',
-               albert_einstein: 'Albert \nEinstein',
-            },
+            choose_your_own_preference: 'Kendi \n tercihlerinizi \n seçin',
+            anyone_from_your_idols: 'İdollerinizden herhangi biri',
          },
          step_2: {
             title: 'İlgi alanlarınızı seçin',

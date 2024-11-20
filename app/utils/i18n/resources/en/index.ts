@@ -126,18 +126,8 @@ const translation = {
             subtitle:
                "Set your preference, and we'll help you choose conversational AI partner. Select favorite fields, and we'll recommend top personalities for you to chat with!",
             btn: 'Set your preferences',
-            names: {
-               cristiano_ronaldo: 'Cristiano \nRonaldo',
-               dwight_d_eisenhower: 'Dwight\nD. Eisenhower',
-               oprah_winfrey: 'Oprah \nWinfrey',
-               stephen_king: 'Stephen \nKing',
-               choose_your_own_preference: 'Choose \n your own \npreference',
-               anyone_from_your_idols: 'Anyone\n from your\n idols',
-               marilyn_monroe: 'Marilyn \nMonroe',
-               frida_kahlo: 'Frida \nKahlo',
-               quentin_tarantino: 'Quentin \nTarantino',
-               albert_einstein: 'Albert \nEinstein',
-            },
+            choose_your_own_preference: 'Choose \n your own \npreference',
+            anyone_from_your_idols: 'Anyone\n from your\n idols',
          },
          step_2: {
             title: 'Choose your interests',

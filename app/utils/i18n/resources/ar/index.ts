@@ -125,18 +125,8 @@ const translation = {
             subtitle:
                'حدد تفضيلاتك، وسنساعدك في العثور على شريك محادثة. اختر المجالات المفضلة لديك، وسنوصي بأبرز الشخصيات للتحدث معها!',
             btn: 'حدد تفضيلاتك',
-            names: {
-               cristiano_ronaldo: 'كريستيانو \nرونالدو',
-               dwight_d_eisenhower: 'دوايت\nد. أيزنهاور',
-               oprah_winfrey: 'أوبرا \nوينفري',
-               stephen_king: 'ستيفن \nكينغ',
-               choose_your_own_preference: 'اختر \n تفضيلاتك \nالخاصة',
-               anyone_from_your_idols: 'أي شخص من أصنامك',
-               marilyn_monroe: 'مارلين \nمونرو',
-               frida_kahlo: 'فريدا \nكالو',
-               quentin_tarantino: 'كوينتن \nتارانتينو',
-               albert_einstein: 'ألبرت \nأينشتاين',
-            },
+            choose_your_own_preference: 'اختر \n تفضيلاتك \nالخاصة',
+            anyone_from_your_idols: 'أي شخص من أصنامك',
          },
          step_2: {
             title: 'اختر اهتماماتك',

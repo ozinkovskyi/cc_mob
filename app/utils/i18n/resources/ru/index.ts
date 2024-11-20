@@ -126,19 +126,8 @@ const translation = {
             subtitle:
                'Установите свои предпочтения, и мы поможем вам найти собеседника. Выберите любимые области, и мы порекомендуем лучших личностей для общения!',
             btn: 'Установите ваши предпочтения',
-            names: {
-               cristiano_ronaldo: 'Криштиану \nРоналду',
-               dwight_d_eisenhower: 'Дуайт\nД. Эйзенхауэр',
-               oprah_winfrey: 'Опра \nУинфри',
-               stephen_king: 'Стивен \nКинг',
-               choose_your_own_preference:
-                  'Кто-либо \n из ваших \nпредпочтений',
-               anyone_from_your_idols: 'Кто угодно из ваших кумиров',
-               marilyn_monroe: 'Мэрилин \nМонро',
-               frida_kahlo: 'Фрида \nКало',
-               quentin_tarantino: 'Квентин \nТарантино',
-               albert_einstein: 'Альберт \nЭйнштейн',
-            },
+            choose_your_own_preference: 'Кто-либо \n из ваших \nпредпочтений',
+            anyone_from_your_idols: 'Кто угодно из ваших кумиров',
          },
          step_2: {
             title: 'Выберите ваши интересы',

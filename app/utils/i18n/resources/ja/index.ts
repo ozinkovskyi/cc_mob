@@ -126,18 +126,8 @@ const translation = {
             subtitle:
                'あなたの好みを設定して、対話相手を見つけるお手伝いをします。好きな分野を選んで、チャットするのに最適な人物を推薦します！',
             btn: '好みを設定する',
-            names: {
-               cristiano_ronaldo: 'クリスティアーノ \nロナウド',
-               dwight_d_eisenhower: 'ドワイト\nD. アイゼンハワー',
-               oprah_winfrey: 'オプラ \nウィンフリー',
-               stephen_king: 'スティーヴン \nキング',
-               choose_your_own_preference: '自分の \n好みを \n選ぶ',
-               anyone_from_your_idols: 'あなたのアイドルの中の誰か',
-               marilyn_monroe: 'マリリン \nモンロー',
-               frida_kahlo: 'フリーダ \nカーロ',
-               quentin_tarantino: 'クエンティン \nタランティーノ',
-               albert_einstein: 'アルバート \nアインシュタイン',
-            },
+            choose_your_own_preference: '自分の \n好みを \n選ぶ',
+            anyone_from_your_idols: 'あなたのアイドルの中の誰か',
          },
          step_2: {
             title: '興味を選ぶ',

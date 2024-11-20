@@ -124,18 +124,8 @@ const translation = {
             subtitle:
                '선호도를 설정하면 대화 상대를 찾는 데 도움이 됩니다. 선호하는 분야를 선택하면 대화할 수 있는 최고의 인물을 추천해 드립니다!',
             btn: '선호도 설정',
-            names: {
-               cristiano_ronaldo: '크리스티아누 \n호날두',
-               dwight_d_eisenhower: '드와이트\nD. 아이젠하워',
-               oprah_winfrey: '오프라 \n윈프리',
-               stephen_king: '스티븐 \n킹',
-               choose_your_own_preference: '자신의 \n선호도를 \n선택',
-               anyone_from_your_idols: '당신의 우상 중 누구든지',
-               marilyn_monroe: '마릴린 \n먼로',
-               frida_kahlo: '프리다 \n칼로',
-               quentin_tarantino: '쿠엔틴 \n타란티노',
-               albert_einstein: '알베르트 \n아인슈타인',
-            },
+            choose_your_own_preference: '자신의 \n선호도를 \n선택',
+            anyone_from_your_idols: '당신의 우상 중 누구든지',
          },
          step_2: {
             title: '관심사를 선택하세요',

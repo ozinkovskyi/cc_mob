@@ -125,18 +125,8 @@ const translation = {
             subtitle:
                'ترجیحات خود را تنظیم کنید و ما به شما کمک می‌کنیم یک شریک گفتگو پیدا کنید. زمینه‌های مورد علاقه خود را انتخاب کنید و ما بهترین شخصیت‌ها را برای گفتگو با شما توصیه خواهیم کرد!',
             btn: 'تنظیم ترجیحات',
-            names: {
-               cristiano_ronaldo: 'کریستیانو \nرونالدو',
-               dwight_d_eisenhower: 'دویت\nD. آیزنهاور',
-               oprah_winfrey: 'اوپرا \nوینفری',
-               stephen_king: 'استیون \nکینگ',
-               choose_your_own_preference: 'انتخاب \n ترجیحات \nخود',
-               anyone_from_your_idols: 'هر کسی از بت‌های شما',
-               marilyn_monroe: 'مرلین \nمونرو',
-               frida_kahlo: 'فریدا \nکالو',
-               quentin_tarantino: 'کوئنتین \nتارانتینو',
-               albert_einstein: 'آلبرت \nانیشتین',
-            },
+            choose_your_own_preference: 'انتخاب \n ترجیحات \nخود',
+            anyone_from_your_idols: 'هر کسی از بت‌های شما',
          },
          step_2: {
             title: 'علاقه‌های خود را انتخاب کنید',

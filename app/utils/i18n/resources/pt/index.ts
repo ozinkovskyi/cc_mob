@@ -127,18 +127,8 @@ const translation = {
             subtitle:
                'Defina suas preferências, e nós ajudaremos você a encontrar um parceiro de conversa. Selecione os campos favoritos e recomendamos as melhores personalidades para você conversar!',
             btn: 'Definir suas preferências',
-            names: {
-               cristiano_ronaldo: 'Cristiano \nRonaldo',
-               dwight_d_eisenhower: 'Dwight\nD. Eisenhower',
-               oprah_winfrey: 'Oprah \nWinfrey',
-               stephen_king: 'Stephen \nKing',
-               choose_your_own_preference: 'Escolha \n suas \npreferências',
-               anyone_from_your_idols: 'Qualquer um dos seus ídolos',
-               marilyn_monroe: 'Marilyn \nMonroe',
-               frida_kahlo: 'Frida \nKahlo',
-               quentin_tarantino: 'Quentin \nTarantino',
-               albert_einstein: 'Albert \nEinstein',
-            },
+            choose_your_own_preference: 'Escolha \n suas \npreferências',
+            anyone_from_your_idols: 'Qualquer um dos seus ídolos',
          },
          step_2: {
             title: 'Escolha seus interesses',
