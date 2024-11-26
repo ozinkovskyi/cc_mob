@@ -13,7 +13,8 @@ import ToastMessage from './app/components/ToastMessage/ToastMessage'
 import GlobalModal from './app/components/Modals'
 import { I18nextProvider } from 'react-i18next'
 import i18n from './app/utils/i18n/i18n'
-import { requestNotificationPermission } from './AppRequest'
+import NotificationService from './app/utils/notifications/NotificationService'
+import { AppState } from 'react-native'
 
 SplashScreen.preventAutoHideAsync()
    .then(result =>
@@ -39,7 +40,31 @@ export default function App() {
    }, [fontsLoaded])
 
    useEffect(() => {
-      requestNotificationPermission()
+      // Request notification permissions on app load
+      NotificationService.requestPermissions()
+
+      // Save interaction time on app load
+      NotificationService.saveLastInteraction()
+
+      // Periodically check for inactivity
+      const interval = setInterval(
+         () => {
+            NotificationService.checkInactivity()
+         },
+         60 * 60 * 1000
+      ) // Every hour
+
+      // Handle app state changes to track when user interacts with the app
+      const subscription = AppState.addEventListener('change', nextAppState => {
+         if (nextAppState === 'active') {
+            NotificationService.saveLastInteraction()
+         }
+      })
+
+      return () => {
+         clearInterval(interval) // Cleanup interval
+         subscription.remove() // Cleanup app state listener
+      }
    }, [])
 
    if (!appIsReady) return null
