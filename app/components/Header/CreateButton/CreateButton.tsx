@@ -1,6 +1,5 @@
 import React from 'react'
 import theme from '../../../../theme'
-import { SCREENS_NAME } from '../../../../constants'
 import { IconButton } from 'react-native-paper'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../../models/navigation'
@@ -26,7 +25,6 @@ const CreateButton = () => {
          icon={() => <CreateIcon />}
          size={24}
          iconColor={theme.colors.text}
-         onPress={() => navigation.navigate(SCREENS_NAME.CREATE_CONVERSATION)}
       />
    )
 }

@@ -189,3 +189,8 @@ export const subscribeIco_2 = `<svg width="14" height="15" viewBox="0 0 14 15" f
 <path d="M0 0H6.92197L13.4576 7.13246L6.92197 14.2649H0L6.56782 7.13246L0 0Z" fill="white"/>
 </svg>
 `
+
+export const createIco = `
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path d="M1.5 12H22.5M12 22.5V1.5" stroke="white" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`

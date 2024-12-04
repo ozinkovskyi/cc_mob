@@ -40,4 +40,5 @@ export type RootStackParamList = {
    CREATE_CONVERSATION_STEP_2_BY_NAME: undefined
    CREATE_CONVERSATION_STEP_2_BY_DESCRIPTION: undefined
    CREATE_CONVERSATION_STEP_3: undefined
+   CONNECT: undefined
 }

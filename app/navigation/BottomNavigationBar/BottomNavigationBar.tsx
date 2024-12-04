@@ -13,6 +13,8 @@ import { getSvgIco } from './BottomNavigationBarIcons'
 import ChatHeader from '../../components/Header/ChatHeader/ChatHeader'
 import LikedHeader from '../../components/Header/LikedHeader/LikedHeader'
 import { useTranslation } from 'react-i18next'
+import Connect from '../../screens/Connect/Connect'
+import CreateBtn from './components/CreateBtn/CreateBtn'
 
 const getTabBarIcon = ({ name }, isFocused = false) => {
    const ICON_NAV_NAMES = {
@@ -21,9 +23,13 @@ const getTabBarIcon = ({ name }, isFocused = false) => {
          focused: 'heartOutlineIco',
       },
       [SCREENS_NAME.CHATS]: { default: 'chatIco', focused: 'chatOutlineIco' },
+      [SCREENS_NAME.CONNECT]: {
+         default: 'connectIco',
+         focused: 'connectOutlineIco',
+      },
       [SCREENS_NAME.SETTINGS]: {
-         default: 'settingsOutlineIco',
-         focused: 'settingsIco',
+         default: 'settingsIco',
+         focused: 'settingsOutlineIco',
       },
    }
    const iconName = ICON_NAV_NAMES[name] || { default: '', focused: '' }
@@ -44,7 +50,7 @@ const screenOptions = ({ route }) => ({
          color={color}
       />
    ),
-   tabBarActiveTintColor: theme.colors.accentSecondary,
+   tabBarActiveTintColor: theme.colors.primary,
    tabBarInactiveTintColor: theme.colors.textSecondary,
    tabBarStyle: {
       backgroundColor: theme.colors.background,
@@ -84,6 +90,28 @@ const BottomNavigationBar = () => {
             headerStyle: {
                backgroundColor: theme.colors.background,
                height: 155,
+            },
+            headerShadowVisible: false,
+         },
+      },
+      {
+         name: 'CustomButton',
+         component: () => null, // Placeholder component
+         options: {
+            tabBarButton: () => <CreateBtn />,
+         },
+      },
+      {
+         name: SCREENS_NAME.CONNECT,
+         component: Connect,
+         options: {
+            title: 'Connect',
+            headerStyle: {
+               backgroundColor: theme.colors.background,
+            },
+            headerTintColor: theme.colors.background,
+            headerTitleStyle: {
+               fontWeight: 'bold',
             },
             headerShadowVisible: false,
          },

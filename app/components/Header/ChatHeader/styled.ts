@@ -25,6 +25,7 @@ export const ChatHeaderText = styled(Text)`
 
 export const CreateBtnWrapper = styled(View)`
    margin-right: -16px;
+   opacity: 0;
 `
 
 export const ChatHeaderLine = styled(View)`
