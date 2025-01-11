@@ -20,8 +20,8 @@ const BlurWrapper = styled(BlurView)`
 `
 
 const Btn = styled(View)`
-   background: rgba(54, 54, 54, 0.5);
-   height: 48px;
+   background: ${({ color }) => (color ? color : 'rgba(54, 54, 54, 0.5)')};
+   height: ${({ height }) => (height ? height : '48px')};
    justify-content: center;
    align-items: center;
    flex-direction: row;
@@ -43,6 +43,8 @@ const Button = ({
    style = {},
    borderRadius = '24',
    isDelete = false,
+   color = '',
+   height = 0,
 }) => {
    return (
       <BtnWrapper
@@ -54,7 +56,7 @@ const Button = ({
          }}
       >
          <BlurWrapper intensity={20}>
-            <Btn loading={loading} title={title}>
+            <Btn loading={loading} title={title} color={color} height={height}>
                {icon ? <SvgXml xml={icon} /> : null}
                <SignButtonText isDelete={isDelete}>{title}</SignButtonText>
             </Btn>

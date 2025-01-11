@@ -10,6 +10,8 @@ import conversationSlice from './slices/conversationSlice'
 import modalSlice from './slices/modalSlice.ts'
 import likedSlice from './slices/likedSlice'
 import reportSlice from './slices/reportSlice'
+import subscriptionSlice from './slices/subscriptionSlice'
+import pointsSlice from './slices/pointsSlice'
 
 const reducers = combineReducers({
    user: userSlice,
@@ -22,6 +24,8 @@ const reducers = combineReducers({
    settings: settingsSlice,
    modal: modalSlice,
    report: reportSlice,
+   subscription: subscriptionSlice,
+   points: pointsSlice,
 })
 
 const rootReducer = (
@@ -48,6 +52,7 @@ const store = configureStore({
                'report/setOnSubmitCallback',
                'password/setOnSubmitCallback',
                'conversation/setOnSubmitCallback',
+               'subscription/setOnSubmitCallback',
             ],
             // Ignore these paths in the state
             ignoredPaths: [
@@ -56,6 +61,7 @@ const store = configureStore({
                'report.callback',
                'password.callback',
                'conversation.callback',
+               'subscription.callback',
             ],
          },
       }),

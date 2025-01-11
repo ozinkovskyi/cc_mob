@@ -10,8 +10,13 @@ import {
 import { SvgXml } from 'react-native-svg'
 import { subscribeIco_1, subscribeIco_2 } from '../../Svg/SvgIcons'
 import { useTranslation } from 'react-i18next'
+import { SCREENS_NAME } from '../../../../constants'
+import { NavigationProp, useNavigation } from '@react-navigation/native'
+import { RootStackParamList } from '../../../models/navigation'
 
 const SubscriptionIcon = () => {
+   const [isDragging, setIsDragging] = useState<boolean>(false)
+   const navigation = useNavigation<NavigationProp<RootStackParamList>>()
    const { t } = useTranslation()
    const screenWidth = Dimensions.get('window').width
    const screenHeight = Dimensions.get('window').height
@@ -94,6 +99,7 @@ const SubscriptionIcon = () => {
       PanResponder.create({
          onStartShouldSetPanResponder: () => true,
          onPanResponderGrant: (_, gesture) => {
+            setIsDragging(false)
             // Calculate offset based on the current translation values
             translateX.stopAnimation(currentX => {
                translateY.stopAnimation(currentY => {
@@ -117,10 +123,22 @@ const SubscriptionIcon = () => {
                Math.min(gesture.moveY - offset.y, screenHeight - 58) // Maximum Y position (200px margin from the bottom)
             )
 
+            if (
+               !isDragging &&
+               (Math.abs(gesture.dx) > 10 || Math.abs(gesture.dy) > 10)
+            ) {
+               setIsDragging(true) // Mark as dragging if movement exceeds 10 pixels
+            }
+
             translateX.setValue(newX)
             translateY.setValue(newY)
          },
          onPanResponderRelease: (_, gesture) => {
+            if (!isDragging) {
+               // Handle click if no dragging occurred
+               navigation.navigate(SCREENS_NAME.SUBSCRIPTION)
+               return
+            }
             const finalX =
                gesture.moveX > screenWidth / 2
                   ? screenWidth - 58 - horizontalPadding

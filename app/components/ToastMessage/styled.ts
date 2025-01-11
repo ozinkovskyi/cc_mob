@@ -11,16 +11,29 @@ export const BlurWrapper = styled(BlurView)`
    overflow: hidden;
 `
 
-export const SuccessToastContainer = styled(View)`
+export const ToastContainer = styled(View)`
    height: 52px;
    padding: 0 16px;
    flex-direction: row;
    align-items: center;
 `
 
-export const SuccessToastText = styled(Text)`
+export const ToastText = styled(Text)`
    padding: 0 8px;
    ${theme.typography.body5};
    ${theme.fonts.medium};
    color: ${theme.colors.text};
+`
+
+export const ErrorToastText = styled(Text)`
+   padding: 0 8px;
+   ${theme.typography.body5};
+   ${theme.fonts.medium};
+   color: ${theme.colors.error};
+`
+export const WarnToastText = styled(Text)`
+   padding: 0 8px;
+   ${theme.typography.body5};
+   ${theme.fonts.medium};
+   color: ${theme.colors.warning};
 `

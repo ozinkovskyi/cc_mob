@@ -29,6 +29,7 @@ import PreferenceStep1 from '../screens/Preference/PreferenceStep1/PreferenceSte
 import PreferenceStep2 from '../screens/Preference/PreferenceStep2/PreferenceStep2'
 import PreferenceStep3 from '../screens/Preference/PreferenceStep3/PreferenceStep3'
 import RecoveryPassHeader from '../components/Header/RecoveryPassHeader/RecoveryPassHeader'
+import Subscription from '../screens/Subscription/Subscription'
 
 export const routes: IRoute[] = [
    {
@@ -256,5 +257,14 @@ export const routes: IRoute[] = [
       name: SCREENS_NAME.CREATE_CONVERSATION,
       component: CreateConversationNavigator,
       options: { headerShown: false, presentation: 'modal' },
+   },
+   {
+      name: SCREENS_NAME.SUBSCRIPTION,
+      component: Subscription,
+      options: {
+         title: '',
+         headerShown: false,
+         gestureDirection: 'vertical',
+      },
    },
 ]

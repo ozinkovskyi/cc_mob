@@ -5,7 +5,10 @@ const Connect = () => {
    return (
       <ConnectContainer>
          <Row>
-            <ConnectTitle>Connections</ConnectTitle>
+            <ConnectTitle>
+               This feature is temporarily unavailable. We are working to
+               restore it as soon as possible. Thank you for your patience.
+            </ConnectTitle>
          </Row>
       </ConnectContainer>
    )

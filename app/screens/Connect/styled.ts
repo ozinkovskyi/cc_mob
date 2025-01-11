@@ -6,11 +6,12 @@ export const ConnectContainer = styled(View)`
    padding: 0 16px 32px 16px;
    flex: 1;
    background-color: ${theme.colors.background};
-   justify-content: space-between;
+   justify-content: center;
 `
 
 export const ConnectTitle = styled(Text)`
-   ${theme.typography.headline1};
+   text-align: center;
+   ${theme.typography.body5};
    ${theme.fonts.bold};
 `
 

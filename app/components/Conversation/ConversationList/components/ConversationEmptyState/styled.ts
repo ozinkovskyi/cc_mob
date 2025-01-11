@@ -1,6 +1,8 @@
 import styled from 'styled-components/native'
-import { ImageBackground, Text, View } from 'react-native'
+import { Dimensions, ImageBackground, Text, View } from 'react-native'
 import theme from '../../../../../../theme'
+
+const screenWidth = Dimensions.get('window').width
 
 export const ConversationEmptyStateContainer = styled(View)`
    flex: 1;
@@ -10,12 +12,13 @@ export const ConversationEmptyStateContainer = styled(View)`
 `
 
 export const ImageContainer = styled(ImageBackground)`
-   padding: 0 0 20px 0;
+   padding: 0;
    background-color: ${theme.colors.background};
    width: 100%;
    height: 70%;
    position: absolute;
-   top: 20px;
+   bottom: -100px;
+   left: ${screenWidth / 5}px;
 `
 
 export const EmptyStateTitle = styled(Text)`

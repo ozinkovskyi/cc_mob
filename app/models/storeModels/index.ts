@@ -8,6 +8,8 @@ import { IConversationState } from './IConveration'
 import { IModalState } from './IModal'
 import { ILikedState } from './ILiked'
 import { IReportState } from './IReport'
+import { ISubscriptionState } from './ISubscriptionState'
+import { IPointsState } from './IPointsState'
 
 export interface IGlobalState {
    user: IUserState
@@ -20,4 +22,6 @@ export interface IGlobalState {
    modal: IModalState
    liked: ILikedState
    report: IReportState
+   subscription: ISubscriptionState
+   points: IPointsState
 }

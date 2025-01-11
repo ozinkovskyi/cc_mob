@@ -22,6 +22,7 @@ const MODALS = {
       () => import('./BaseDeleteModal/BaseDeleteModal')
    ),
    DELETE_PROFILE: lazy(() => import('./DeleteTextModal/DeleteTextModal')),
+   SUBSCRIPTION_NOT_FOUND: lazy(() => import('./InformModal/InformModal')),
 }
 
 const GlobalModal: FC = () => {
