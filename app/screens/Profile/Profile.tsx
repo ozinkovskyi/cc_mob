@@ -24,7 +24,7 @@ import Button from '../../components/common/Button'
 import useOutsideClick from '../../utils/hooks/useOutsideClick'
 import { TouchableWithoutFeedback } from 'react-native'
 import { openModal } from '../../store/slices/modalSlice.ts'
-import { ModalTypes, SCREENS_NAME } from '../../../constants'
+import { ModalTypes, PROFILE_BIO_MAX_LENGTH, SCREENS_NAME } from '../../../constants'
 import { NavigationProp, useNavigation } from '@react-navigation/native'
 import { RootStackParamList } from '../../models/navigation'
 import { useTranslation } from 'react-i18next'
@@ -46,7 +46,10 @@ const Profile = () => {
    const user = useAppSelector(selectUser, shallowEqual)
    const validationSchema = Yup.object({
       username: Yup.string().max(30, 'Name can be at most 30 characters.'),
-      bio: Yup.string(),
+      bio: Yup.string().max(
+         PROFILE_BIO_MAX_LENGTH,
+         `Bio must be ${PROFILE_BIO_MAX_LENGTH} characters or less.`,
+      ),
    })
 
    const {

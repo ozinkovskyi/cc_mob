@@ -155,3 +155,5 @@ export const POINTS_PURCHASE_OPTIONS = {
    LARGE: 250,
    EXTRA_LARGE: 550,
 } as const
+
+export const PROFILE_BIO_MAX_LENGTH = 280
